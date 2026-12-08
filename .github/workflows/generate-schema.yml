@@ -1,13 +1,23 @@
 name: Update library
 on:
-  schedule:
-    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
+      version:
+        type: string
+        required: false
+        default: ""
+        description: "Exact game version to generate schema for"
       force_update:
         type: boolean
         required: false
         description: "Force update the library"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: generate-schema
+  cancel-in-progress: false
 
 jobs:
   determine-version:
@@ -15,6 +25,7 @@ jobs:
     outputs:
       skip: ${{ steps.get-version.outputs.skip }}
       version: ${{ steps.get-version.outputs.version }}
+      branch: ${{ steps.get-version.outputs.branch }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -26,35 +37,62 @@ jobs:
           fetch-depth: 0
       - name: Check the APK version
         id: get-version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          FORCE_UPDATE: ${{ inputs.force_update }}
         run: |
-          # If current version is the same as the latest version, exit
-          latest_version=$(curl -s https://ba.pokeguy.dev/com.YostarJP.BlueArchive/version.txt)
+          set -euo pipefail
+          version_regex='^[0-9]+(\.[0-9]+)+$'
+
+          if [ -n "$INPUT_VERSION" ]; then
+            if [[ ! "$INPUT_VERSION" =~ $version_regex ]]; then
+              echo "::error::Invalid input version: ${INPUT_VERSION}"
+              exit 1
+            fi
+            latest_version="$INPUT_VERSION"
+          else
+            raw_version=$(curl -sS --fail --location --retry 3 --retry-all-errors --connect-timeout 15 --max-time 60 https://ba.pokeguy.dev/com.YostarJP.BlueArchive/version.txt)
+            latest_version="$raw_version"
+            while [[ "$latest_version" == *$'\r' || "$latest_version" == *$'\n' ]]; do
+              latest_version="${latest_version%[$'\r\n']}"
+            done
+            if [[ ! "$latest_version" =~ $version_regex ]]; then
+              echo "::error::Invalid fetched version: ${latest_version}"
+              exit 1
+            fi
+          fi
+
+          branch_name="feat/generate-schema-${latest_version}"
           echo "::notice title=Latest APK Version::$latest_version"
           # Skip this step if the version.txt file does not exist
           if [ ! -f version.txt ]; then
             echo "Version file not found."
             # Update the version.txt file with the latest version
-            echo "version=$latest_version" >> $GITHUB_OUTPUT
-            echo "skip=false" >> $GITHUB_OUTPUT
+            echo "version=$latest_version" >> "$GITHUB_OUTPUT"
+            echo "branch=$branch_name" >> "$GITHUB_OUTPUT"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # Exit 0 if env variable SKIP is true
-          if [ "${{ github.event.inputs.force_update }}" = "true" ]; then
+          # Force update when requested
+          if [ "$FORCE_UPDATE" = "true" ]; then
             echo "Forcing update..."
-            echo "skip=false" >> $GITHUB_OUTPUT
-            echo "version=$latest_version" >> $GITHUB_OUTPUT
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "version=$latest_version" >> "$GITHUB_OUTPUT"
+            echo "branch=$branch_name" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           current_version=$(cat version.txt)
           if [ "$current_version" = "$latest_version" ]; then
             echo "Current version is the same as the latest version: $current_version. Skipping..."
-            echo "skip=true" >> $GITHUB_OUTPUT
-            echo "version=$latest_version" >> $GITHUB_OUTPUT
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "version=$latest_version" >> "$GITHUB_OUTPUT"
+            echo "branch=$branch_name" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # Update the version.txt file with the latest version
-          echo "version=$latest_version" >> $GITHUB_OUTPUT
-          echo "skip=false" >> $GITHUB_OUTPUT
+          echo "version=$latest_version" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch_name" >> "$GITHUB_OUTPUT"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
   check-branch:
     runs-on: ubuntu-latest
@@ -65,22 +103,25 @@ jobs:
     steps:
       - name: Check if branch already exists
         id: check-branch
-        run: |
-          branch_name="chore/generate-schema-${{ needs.determine-version.outputs.version }}"
-          if gh api repos/${{ github.repository }}/branches/"$branch_name" --silent 2>/dev/null; then
-            echo "Branch $branch_name already exists. Skipping workflow."
-            echo "should_run=false" >> $GITHUB_OUTPUT
-          else
-            echo "Branch does not exist. Proceeding with schema generation."
-            echo "should_run=true" >> $GITHUB_OUTPUT
-          fi
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH_NAME: ${{ needs.determine-version.outputs.branch }}
+          REPO: ${{ github.repository }}
+        run: |
+          if gh api "repos/${REPO}/branches/${BRANCH_NAME}" --silent 2>/dev/null; then
+            echo "Branch ${BRANCH_NAME} already exists. Skipping workflow."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Branch does not exist. Proceeding with schema generation."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
 
   generate-schema:
     runs-on: ubuntu-latest
     needs: [determine-version, check-branch]
     if: needs.check-branch.outputs.should_run == 'true'
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -89,7 +130,9 @@ jobs:
           sparse-checkout-cone-mode: false
           fetch-depth: 0
       - name: Download decompiled zip file
-        run: curl -s https://ba.pokeguy.dev/com.YostarJP.BlueArchive/${{ needs.determine-version.outputs.version }}/decompiled.zip -o output.zip
+        env:
+          VERSION: ${{ needs.determine-version.outputs.version }}
+        run: curl -sS --fail --location --retry 3 --retry-all-errors --connect-timeout 15 --max-time 60 "https://ba.pokeguy.dev/com.YostarJP.BlueArchive/${VERSION}/decompiled.zip" -o output.zip
       - name: Unzip the file
         run: unzip output.zip -d output "DiffableCs/BlueArchive/**"
       - name: Setup Go
@@ -119,15 +162,24 @@ jobs:
           message: "feat(apk): generate schema for ${{ needs.determine-version.outputs.version }}"
           default_author: github_actions
           push: true
-          new_branch: feat/generate-schema-${{ needs.determine-version.outputs.version }}
+          new_branch: ${{ needs.determine-version.outputs.branch }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_CHAIN_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_CHAIN_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
       - name: Create pull request
-        run: |
-          version=${{ needs.determine-version.outputs.version }}
-          branch_name="feat/generate-schema-${version}"
-          gh pr create -B master -H $branch_name \
-                        --title 'feat(apk): generate schema for ${{ needs.determine-version.outputs.version }}' \
-                        --body '* Version: ${{ needs.determine-version.outputs.version }}'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          VERSION: ${{ needs.determine-version.outputs.version }}
+          BRANCH_NAME: ${{ needs.determine-version.outputs.branch }}
+        run: |
+          gh pr create -B master -H "$BRANCH_NAME" \
+                        --title "feat(apk): generate schema for ${VERSION}" \
+                        --body "* Version: ${VERSION}"
