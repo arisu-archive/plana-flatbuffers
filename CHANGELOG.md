@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.19.0](https://github.com/arisu-archive/plana-flatbuffers/compare/v0.18.0...v0.19.0) (2026-12-08)
+
+
+### Features
+
+* **apk:** generate schema for 1.75.479435 ([#85](https://github.com/arisu-archive/plana-flatbuffers/issues/85)) ([b81eae0](https://github.com/arisu-archive/plana-flatbuffers/commit/b81eae0c6f468f565e3061d68f7e3f987367a738))
+
+
+### Bug Fixes
+
+* **workflow:** correct URL for downloading decompiled zip file ([86877ee](https://github.com/arisu-archive/plana-flatbuffers/commit/86877ee5c630f9249ef25f320169f99d29148458))
+
 ## [0.18.0](https://github.com/arisu-archive/plana-flatbuffers/compare/v0.17.0...v0.18.0) (2026-10-28)
 
 
