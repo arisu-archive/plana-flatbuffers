@@ -1,0 +1,6 @@
+namespace FlatData;
+
+enum VoiceMailReadStatus: int {
+    Unread = 0,
+    Read = 1,
+}

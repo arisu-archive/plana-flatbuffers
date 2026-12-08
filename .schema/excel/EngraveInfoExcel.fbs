@@ -1,0 +1,13 @@
+include "EngraveStage.fbs";
+
+namespace MX.Data.Excel;
+
+table EngraveInfoExcel {
+    id: long;
+    engrave_stage: EngraveStage;
+    bg: string;
+    scenario: uint;
+    stage_name: uint;
+}
+
+root_type EngraveInfoExcel;

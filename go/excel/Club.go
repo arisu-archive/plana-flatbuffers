@@ -67,6 +67,7 @@ const (
 	ClubFoxSquad                   Club = 57
 	ClubDivingClub                 Club = 58
 	ClubClass183                   Club = 59
+	ClubAssemblyOfArts             Club = 60
 )
 
 var EnumNamesClub = map[Club]string{
@@ -130,6 +131,7 @@ var EnumNamesClub = map[Club]string{
 	ClubFoxSquad:                   "FoxSquad",
 	ClubDivingClub:                 "DivingClub",
 	ClubClass183:                   "Class183",
+	ClubAssemblyOfArts:             "AssemblyOfArts",
 }
 
 var EnumValuesClub = map[string]Club{
@@ -193,6 +195,7 @@ var EnumValuesClub = map[string]Club{
 	"FoxSquad":                   ClubFoxSquad,
 	"DivingClub":                 ClubDivingClub,
 	"Class183":                   ClubClass183,
+	"AssemblyOfArts":             ClubAssemblyOfArts,
 }
 
 func (v Club) String() string {

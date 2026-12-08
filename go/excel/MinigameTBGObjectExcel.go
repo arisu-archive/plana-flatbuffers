@@ -117,8 +117,32 @@ func (rcv *MinigameTBGObjectExcel) MutateObjectCostAmount(n int32) bool {
 	return rcv._tab.MutateInt32Slot(16, n)
 }
 
-func (rcv *MinigameTBGObjectExcel) Disposable() bool {
+func (rcv *MinigameTBGObjectExcel) SessionCostId() int64 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(18))
+	if o != 0 {
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *MinigameTBGObjectExcel) MutateSessionCostId(n int64) bool {
+	return rcv._tab.MutateInt64Slot(18, n)
+}
+
+func (rcv *MinigameTBGObjectExcel) SessionCostAmount() int32 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(20))
+	if o != 0 {
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *MinigameTBGObjectExcel) MutateSessionCostAmount(n int32) bool {
+	return rcv._tab.MutateInt32Slot(20, n)
+}
+
+func (rcv *MinigameTBGObjectExcel) Disposable() bool {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(22))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
 	}
@@ -126,11 +150,11 @@ func (rcv *MinigameTBGObjectExcel) Disposable() bool {
 }
 
 func (rcv *MinigameTBGObjectExcel) MutateDisposable(n bool) bool {
-	return rcv._tab.MutateBoolSlot(18, n)
+	return rcv._tab.MutateBoolSlot(22, n)
 }
 
 func (rcv *MinigameTBGObjectExcel) ReEncounterCost() bool {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(20))
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(24))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
 	}
@@ -138,11 +162,11 @@ func (rcv *MinigameTBGObjectExcel) ReEncounterCost() bool {
 }
 
 func (rcv *MinigameTBGObjectExcel) MutateReEncounterCost(n bool) bool {
-	return rcv._tab.MutateBoolSlot(20, n)
+	return rcv._tab.MutateBoolSlot(24, n)
 }
 
 func MinigameTBGObjectExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(9)
+	builder.StartObject(11)
 }
 func MinigameTBGObjectExcelAddUniqueId(builder *flatbuffers.Builder, uniqueId int64) {
 	builder.PrependInt64Slot(0, uniqueId, 0)
@@ -165,11 +189,17 @@ func MinigameTBGObjectExcelAddObjectCostId(builder *flatbuffers.Builder, objectC
 func MinigameTBGObjectExcelAddObjectCostAmount(builder *flatbuffers.Builder, objectCostAmount int32) {
 	builder.PrependInt32Slot(6, objectCostAmount, 0)
 }
+func MinigameTBGObjectExcelAddSessionCostId(builder *flatbuffers.Builder, sessionCostId int64) {
+	builder.PrependInt64Slot(7, sessionCostId, 0)
+}
+func MinigameTBGObjectExcelAddSessionCostAmount(builder *flatbuffers.Builder, sessionCostAmount int32) {
+	builder.PrependInt32Slot(8, sessionCostAmount, 0)
+}
 func MinigameTBGObjectExcelAddDisposable(builder *flatbuffers.Builder, disposable bool) {
-	builder.PrependBoolSlot(7, disposable, false)
+	builder.PrependBoolSlot(9, disposable, false)
 }
 func MinigameTBGObjectExcelAddReEncounterCost(builder *flatbuffers.Builder, reEncounterCost bool) {
-	builder.PrependBoolSlot(8, reEncounterCost, false)
+	builder.PrependBoolSlot(10, reEncounterCost, false)
 }
 func MinigameTBGObjectExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

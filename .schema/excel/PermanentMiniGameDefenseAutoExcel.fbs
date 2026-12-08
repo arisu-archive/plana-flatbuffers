@@ -1,0 +1,10 @@
+namespace MX.Data.Excel;
+
+table PermanentMiniGameDefenseAutoExcel {
+    mini_game_defense_stage_id: long;
+    main_leader_slot: long;
+    main_character_id: [long];
+    support_character_id: [long];
+}
+
+root_type PermanentMiniGameDefenseAutoExcel;

@@ -1,0 +1,12 @@
+namespace MX.Data.Excel;
+
+table VoiceMailContentExcel {
+    voice_mail_content_id: long;
+    voice_mail_id: long;
+    group_id: long;
+    localize_kr: string;
+    localize_jp: string;
+    voice_id: string;
+}
+
+root_type VoiceMailContentExcel;

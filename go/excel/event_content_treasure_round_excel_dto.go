@@ -19,6 +19,8 @@ type EventContentTreasureRoundExcelDto struct {
 	RewardID                 []int64 `json:"reward_id"`
 	RewardAmount             []int32 `json:"reward_amount"`
 	TreasureCellImagePath    string  `json:"treasure_cell_image_path"`
+	CertainOpenGoodsID       int64   `json:"certain_open_goods_id"`
+	CertainOpenChargeCount   int32   `json:"certain_open_charge_count"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -49,6 +51,8 @@ func (t *EventContentTreasureRoundExcelDto) MarshalModel(b *flatbuffers.Builder)
 	EventContentTreasureRoundExcelAddRewardId(b, rewardIDOffset)
 	EventContentTreasureRoundExcelAddRewardAmount(b, rewardAmountOffset)
 	EventContentTreasureRoundExcelAddTreasureCellImagePath(b, treasureCellImagePathOffset)
+	EventContentTreasureRoundExcelAddCertainOpenGoodsId(b, t.CertainOpenGoodsID)
+	EventContentTreasureRoundExcelAddCertainOpenChargeCount(b, t.CertainOpenChargeCount)
 	return EventContentTreasureRoundExcelEnd(b)
 }
 
@@ -79,6 +83,8 @@ func (t *EventContentTreasureRoundExcelDto) UnmarshalMessage(e *EventContentTrea
 		t.RewardAmount[i] = e.RewardAmount(i)
 	}
 	t.TreasureCellImagePath = string(e.TreasureCellImagePath())
+	t.CertainOpenGoodsID = e.CertainOpenGoodsId()
+	t.CertainOpenChargeCount = e.CertainOpenChargeCount()
 	return nil
 }
 

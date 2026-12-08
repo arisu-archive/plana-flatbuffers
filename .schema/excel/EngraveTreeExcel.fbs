@@ -1,4 +1,5 @@
 include "EngraveNodeType.fbs";
+include "EngraveStage.fbs";
 include "EquipmentOptionType.fbs";
 include "NodeGrade.fbs";
 
@@ -6,15 +7,17 @@ namespace MX.Data.Excel;
 
 table EngraveTreeExcel {
     id: long;
-    node_type: EngraveNodeType;
     node_index: int;
+    node_type: EngraveNodeType;
     is_unlock: bool;
-    pre_node_type: EngraveNodeType;
+    pre_node_type: [EngraveNodeType];
     pre_node_index: [int];
+    node_name: uint;
+    node_description: uint;
+    engrave_stage: EngraveStage;
     grade_type: NodeGrade;
     localize_etc_id: string;
     recipe: long;
-    max_level: long;
     learn_skill_slot: string;
     stat_type: [EquipmentOptionType];
     stat_value: [long];

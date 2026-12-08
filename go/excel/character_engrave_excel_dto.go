@@ -10,12 +10,9 @@ import (
 // CharacterEngraveExcelDto represents a FlatBuffers table.
 type CharacterEngraveExcelDto struct {
 	fbsutils.FlatBuffer
-	ID                    int64 `json:"id"`
-	UnlockAllNode         bool  `json:"unlock_all_node"`
-	NodeTreeID            int64 `json:"node_tree_id"`
-	NodeTreeEgo           int64 `json:"node_tree_ego"`
-	NodeTreeConsciousness int64 `json:"node_tree_consciousness"`
-	NodeTreeUnconscious   int64 `json:"node_tree_unconscious"`
+	ID            int64 `json:"id"`
+	UnlockAllNode bool  `json:"unlock_all_node"`
+	NodeTreeID    int64 `json:"node_tree_id"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -24,9 +21,6 @@ func (t *CharacterEngraveExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuff
 	CharacterEngraveExcelAddId(b, t.ID)
 	CharacterEngraveExcelAddUnlockAllNode(b, t.UnlockAllNode)
 	CharacterEngraveExcelAddNodeTreeId(b, t.NodeTreeID)
-	CharacterEngraveExcelAddNodeTreeEgo(b, t.NodeTreeEgo)
-	CharacterEngraveExcelAddNodeTreeConsciousness(b, t.NodeTreeConsciousness)
-	CharacterEngraveExcelAddNodeTreeUnconscious(b, t.NodeTreeUnconscious)
 	return CharacterEngraveExcelEnd(b)
 }
 
@@ -42,9 +36,6 @@ func (t *CharacterEngraveExcelDto) UnmarshalMessage(e *CharacterEngraveExcel) er
 	t.ID = e.Id()
 	t.UnlockAllNode = e.UnlockAllNode()
 	t.NodeTreeID = e.NodeTreeId()
-	t.NodeTreeEgo = e.NodeTreeEgo()
-	t.NodeTreeConsciousness = e.NodeTreeConsciousness()
-	t.NodeTreeUnconscious = e.NodeTreeUnconscious()
 	return nil
 }
 

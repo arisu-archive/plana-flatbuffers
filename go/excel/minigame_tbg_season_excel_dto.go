@@ -10,35 +10,38 @@ import (
 // MinigameTBGSeasonExcelDto represents a FlatBuffers table.
 type MinigameTBGSeasonExcelDto struct {
 	fbsutils.FlatBuffer
-	EventContentID           int64      `json:"event_content_id"`
-	ItemSlot                 int32      `json:"item_slot"`
-	DefaultEchelonHp         int32      `json:"default_echelon_hp"`
-	DefaultItemDiceID        int64      `json:"default_item_dice_id"`
-	EchelonSlot1CharacterID  int64      `json:"echelon_slot1_character_id"`
-	EchelonSlot2CharacterID  int64      `json:"echelon_slot2_character_id"`
-	EchelonSlot3CharacterID  int64      `json:"echelon_slot3_character_id"`
-	EchelonSlot4CharacterID  int64      `json:"echelon_slot4_character_id"`
-	EchelonSlot1Portrait     string     `json:"echelon_slot1_portrait"`
-	EchelonSlot2Portrait     string     `json:"echelon_slot2_portrait"`
-	EchelonSlot3Portrait     string     `json:"echelon_slot3_portrait"`
-	EchelonSlot4Portrait     string     `json:"echelon_slot4_portrait"`
-	EventUseCostType         ParcelType `json:"event_use_cost_type"`
-	EventUseCostID           int64      `json:"event_use_cost_id"`
-	EchelonRevivalCostType   ParcelType `json:"echelon_revival_cost_type"`
-	EchelonRevivalCostID     int64      `json:"echelon_revival_cost_id"`
-	EchelonRevivalCostAmount int32      `json:"echelon_revival_cost_amount"`
-	EnemyBossHp              int32      `json:"enemy_boss_hp"`
-	EnemyMinionHp            int32      `json:"enemy_minion_hp"`
-	AttackDamage             int32      `json:"attack_damage"`
-	CriticalAttackDamage     int32      `json:"critical_attack_damage"`
-	RoundItemSelectLimit     int32      `json:"round_item_select_limit"`
-	InstantClearRound        int32      `json:"instant_clear_round"`
-	MaxHp                    int32      `json:"max_hp"`
-	MapImagePath             string     `json:"map_image_path"`
-	MapNameLocalize          string     `json:"map_name_localize"`
-	StartThemaIndex          int32      `json:"start_thema_index"`
-	LoopThemaIndex           int32      `json:"loop_thema_index"`
-	MaxDicePlus              int32      `json:"max_dice_plus"`
+	EventContentID                  int64      `json:"event_content_id"`
+	ItemSlot                        int32      `json:"item_slot"`
+	DefaultEchelonHp                int32      `json:"default_echelon_hp"`
+	DefaultItemDiceID               int64      `json:"default_item_dice_id"`
+	EchelonSlot1CharacterID         int64      `json:"echelon_slot1_character_id"`
+	EchelonSlot2CharacterID         int64      `json:"echelon_slot2_character_id"`
+	EchelonSlot3CharacterID         int64      `json:"echelon_slot3_character_id"`
+	EchelonSlot4CharacterID         int64      `json:"echelon_slot4_character_id"`
+	EchelonSlot1Portrait            string     `json:"echelon_slot1_portrait"`
+	EchelonSlot2Portrait            string     `json:"echelon_slot2_portrait"`
+	EchelonSlot3Portrait            string     `json:"echelon_slot3_portrait"`
+	EchelonSlot4Portrait            string     `json:"echelon_slot4_portrait"`
+	EventUseCostType                ParcelType `json:"event_use_cost_type"`
+	EventUseCostID                  int64      `json:"event_use_cost_id"`
+	SessionUseCostID                int64      `json:"session_use_cost_id"`
+	EchelonRevivalCostType          ParcelType `json:"echelon_revival_cost_type"`
+	EchelonRevivalCostID            int64      `json:"echelon_revival_cost_id"`
+	EchelonRevivalCostAmount        int32      `json:"echelon_revival_cost_amount"`
+	EchelonRevivalSessionCostID     int64      `json:"echelon_revival_session_cost_id"`
+	EchelonRevivalSessionCostAmount int32      `json:"echelon_revival_session_cost_amount"`
+	EnemyBossHp                     int32      `json:"enemy_boss_hp"`
+	EnemyMinionHp                   int32      `json:"enemy_minion_hp"`
+	AttackDamage                    int32      `json:"attack_damage"`
+	CriticalAttackDamage            int32      `json:"critical_attack_damage"`
+	RoundItemSelectLimit            int32      `json:"round_item_select_limit"`
+	InstantClearRound               int32      `json:"instant_clear_round"`
+	MaxHp                           int32      `json:"max_hp"`
+	MapImagePath                    string     `json:"map_image_path"`
+	MapNameLocalize                 string     `json:"map_name_localize"`
+	StartThemaIndex                 int32      `json:"start_thema_index"`
+	LoopThemaIndex                  int32      `json:"loop_thema_index"`
+	MaxDicePlus                     int32      `json:"max_dice_plus"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -64,9 +67,12 @@ func (t *MinigameTBGSeasonExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuf
 	MinigameTBGSeasonExcelAddEchelonSlot4Portrait(b, echelonSlot4PortraitOffset)
 	MinigameTBGSeasonExcelAddEventUseCostType(b, t.EventUseCostType)
 	MinigameTBGSeasonExcelAddEventUseCostId(b, t.EventUseCostID)
+	MinigameTBGSeasonExcelAddSessionUseCostId(b, t.SessionUseCostID)
 	MinigameTBGSeasonExcelAddEchelonRevivalCostType(b, t.EchelonRevivalCostType)
 	MinigameTBGSeasonExcelAddEchelonRevivalCostId(b, t.EchelonRevivalCostID)
 	MinigameTBGSeasonExcelAddEchelonRevivalCostAmount(b, t.EchelonRevivalCostAmount)
+	MinigameTBGSeasonExcelAddEchelonRevivalSessionCostId(b, t.EchelonRevivalSessionCostID)
+	MinigameTBGSeasonExcelAddEchelonRevivalSessionCostAmount(b, t.EchelonRevivalSessionCostAmount)
 	MinigameTBGSeasonExcelAddEnemyBossHp(b, t.EnemyBossHp)
 	MinigameTBGSeasonExcelAddEnemyMinionHp(b, t.EnemyMinionHp)
 	MinigameTBGSeasonExcelAddAttackDamage(b, t.AttackDamage)
@@ -105,9 +111,12 @@ func (t *MinigameTBGSeasonExcelDto) UnmarshalMessage(e *MinigameTBGSeasonExcel) 
 	t.EchelonSlot4Portrait = string(e.EchelonSlot4Portrait())
 	t.EventUseCostType = e.EventUseCostType()
 	t.EventUseCostID = e.EventUseCostId()
+	t.SessionUseCostID = e.SessionUseCostId()
 	t.EchelonRevivalCostType = e.EchelonRevivalCostType()
 	t.EchelonRevivalCostID = e.EchelonRevivalCostId()
 	t.EchelonRevivalCostAmount = e.EchelonRevivalCostAmount()
+	t.EchelonRevivalSessionCostID = e.EchelonRevivalSessionCostId()
+	t.EchelonRevivalSessionCostAmount = e.EchelonRevivalSessionCostAmount()
 	t.EnemyBossHp = e.EnemyBossHp()
 	t.EnemyMinionHp = e.EnemyMinionHp()
 	t.AttackDamage = e.AttackDamage()

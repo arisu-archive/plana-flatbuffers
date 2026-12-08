@@ -45,29 +45,8 @@ class CharacterEngraveExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
-    # CharacterEngraveExcel
-    def NodeTreeEgo(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterEngraveExcel
-    def NodeTreeConsciousness(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterEngraveExcel
-    def NodeTreeUnconscious(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
 def CharacterEngraveExcelStart(builder):
-    builder.StartObject(6)
+    builder.StartObject(3)
 
 def Start(builder):
     CharacterEngraveExcelStart(builder)
@@ -90,24 +69,6 @@ def CharacterEngraveExcelAddNodeTreeId(builder, nodeTreeId):
 def AddNodeTreeId(builder, nodeTreeId):
     CharacterEngraveExcelAddNodeTreeId(builder, nodeTreeId)
 
-def CharacterEngraveExcelAddNodeTreeEgo(builder, nodeTreeEgo):
-    builder.PrependInt64Slot(3, nodeTreeEgo, 0)
-
-def AddNodeTreeEgo(builder, nodeTreeEgo):
-    CharacterEngraveExcelAddNodeTreeEgo(builder, nodeTreeEgo)
-
-def CharacterEngraveExcelAddNodeTreeConsciousness(builder, nodeTreeConsciousness):
-    builder.PrependInt64Slot(4, nodeTreeConsciousness, 0)
-
-def AddNodeTreeConsciousness(builder, nodeTreeConsciousness):
-    CharacterEngraveExcelAddNodeTreeConsciousness(builder, nodeTreeConsciousness)
-
-def CharacterEngraveExcelAddNodeTreeUnconscious(builder, nodeTreeUnconscious):
-    builder.PrependInt64Slot(5, nodeTreeUnconscious, 0)
-
-def AddNodeTreeUnconscious(builder, nodeTreeUnconscious):
-    CharacterEngraveExcelAddNodeTreeUnconscious(builder, nodeTreeUnconscious)
-
 def CharacterEngraveExcelEnd(builder):
     return builder.EndObject()
 
@@ -123,16 +84,10 @@ class CharacterEngraveExcelT(object):
         id = 0,
         unlockAllNode = False,
         nodeTreeId = 0,
-        nodeTreeEgo = 0,
-        nodeTreeConsciousness = 0,
-        nodeTreeUnconscious = 0,
     ):
         self.id = id  # type: int
         self.unlockAllNode = unlockAllNode  # type: bool
         self.nodeTreeId = nodeTreeId  # type: int
-        self.nodeTreeEgo = nodeTreeEgo  # type: int
-        self.nodeTreeConsciousness = nodeTreeConsciousness  # type: int
-        self.nodeTreeUnconscious = nodeTreeUnconscious  # type: int
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -158,9 +113,6 @@ class CharacterEngraveExcelT(object):
         self.id = characterEngraveExcel.Id()
         self.unlockAllNode = characterEngraveExcel.UnlockAllNode()
         self.nodeTreeId = characterEngraveExcel.NodeTreeId()
-        self.nodeTreeEgo = characterEngraveExcel.NodeTreeEgo()
-        self.nodeTreeConsciousness = characterEngraveExcel.NodeTreeConsciousness()
-        self.nodeTreeUnconscious = characterEngraveExcel.NodeTreeUnconscious()
 
     # CharacterEngraveExcelT
     def Pack(self, builder):
@@ -168,8 +120,5 @@ class CharacterEngraveExcelT(object):
         CharacterEngraveExcelAddId(builder, self.id)
         CharacterEngraveExcelAddUnlockAllNode(builder, self.unlockAllNode)
         CharacterEngraveExcelAddNodeTreeId(builder, self.nodeTreeId)
-        CharacterEngraveExcelAddNodeTreeEgo(builder, self.nodeTreeEgo)
-        CharacterEngraveExcelAddNodeTreeConsciousness(builder, self.nodeTreeConsciousness)
-        CharacterEngraveExcelAddNodeTreeUnconscious(builder, self.nodeTreeUnconscious)
         characterEngraveExcel = CharacterEngraveExcelEnd(builder)
         return characterEngraveExcel

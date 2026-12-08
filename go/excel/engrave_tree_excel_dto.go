@@ -10,23 +10,30 @@ import (
 // EngraveTreeExcelDto represents a FlatBuffers table.
 type EngraveTreeExcelDto struct {
 	fbsutils.FlatBuffer
-	ID             int64                 `json:"id"`
-	NodeType       EngraveNodeType       `json:"node_type"`
-	NodeIndex      int32                 `json:"node_index"`
-	IsUnlock       bool                  `json:"is_unlock"`
-	PreNodeType    EngraveNodeType       `json:"pre_node_type"`
-	PreNodeIndex   []int32               `json:"pre_node_index"`
-	GradeType      NodeGrade             `json:"grade_type"`
-	LocalizeEtcID  string                `json:"localize_etc_id"`
-	Recipe         int64                 `json:"recipe"`
-	MaxLevel       int64                 `json:"max_level"`
-	LearnSkillSlot string                `json:"learn_skill_slot"`
-	StatType       []EquipmentOptionType `json:"stat_type"`
-	StatValue      []int64               `json:"stat_value"`
+	ID              int64                 `json:"id"`
+	NodeIndex       int32                 `json:"node_index"`
+	NodeType        EngraveNodeType       `json:"node_type"`
+	IsUnlock        bool                  `json:"is_unlock"`
+	PreNodeType     []EngraveNodeType     `json:"pre_node_type"`
+	PreNodeIndex    []int32               `json:"pre_node_index"`
+	NodeName        uint32                `json:"node_name"`
+	NodeDescription uint32                `json:"node_description"`
+	EngraveStage    EngraveStage          `json:"engrave_stage"`
+	GradeType       NodeGrade             `json:"grade_type"`
+	LocalizeEtcID   string                `json:"localize_etc_id"`
+	Recipe          int64                 `json:"recipe"`
+	LearnSkillSlot  string                `json:"learn_skill_slot"`
+	StatType        []EquipmentOptionType `json:"stat_type"`
+	StatValue       []int64               `json:"stat_value"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
 func (t *EngraveTreeExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuffers.UOffsetT {
+	EngraveTreeExcelStartPreNodeTypeVector(b, len(t.PreNodeType))
+	for i := len(t.PreNodeType) - 1; i >= 0; i-- {
+		b.PrependInt32(int32(t.PreNodeType[i]))
+	}
+	preNodeTypeOffset := b.EndVector(len(t.PreNodeType))
 	EngraveTreeExcelStartPreNodeIndexVector(b, len(t.PreNodeIndex))
 	for i := len(t.PreNodeIndex) - 1; i >= 0; i-- {
 		b.PrependInt32(t.PreNodeIndex[i])
@@ -46,15 +53,17 @@ func (t *EngraveTreeExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuffers.U
 	statValueOffset := b.EndVector(len(t.StatValue))
 	EngraveTreeExcelStart(b)
 	EngraveTreeExcelAddId(b, t.ID)
-	EngraveTreeExcelAddNodeType(b, t.NodeType)
 	EngraveTreeExcelAddNodeIndex(b, t.NodeIndex)
+	EngraveTreeExcelAddNodeType(b, t.NodeType)
 	EngraveTreeExcelAddIsUnlock(b, t.IsUnlock)
-	EngraveTreeExcelAddPreNodeType(b, t.PreNodeType)
+	EngraveTreeExcelAddPreNodeType(b, preNodeTypeOffset)
 	EngraveTreeExcelAddPreNodeIndex(b, preNodeIndexOffset)
+	EngraveTreeExcelAddNodeName(b, t.NodeName)
+	EngraveTreeExcelAddNodeDescription(b, t.NodeDescription)
+	EngraveTreeExcelAddEngraveStage(b, t.EngraveStage)
 	EngraveTreeExcelAddGradeType(b, t.GradeType)
 	EngraveTreeExcelAddLocalizeEtcId(b, localizeEtcIDOffset)
 	EngraveTreeExcelAddRecipe(b, t.Recipe)
-	EngraveTreeExcelAddMaxLevel(b, t.MaxLevel)
 	EngraveTreeExcelAddLearnSkillSlot(b, learnSkillSlotOffset)
 	EngraveTreeExcelAddStatType(b, statTypeOffset)
 	EngraveTreeExcelAddStatValue(b, statValueOffset)
@@ -71,18 +80,23 @@ func (t *EngraveTreeExcelDto) Marshal() ([]byte, error) {
 // UnmarshalMessage unmarshals the struct from a FlatBuffers table.
 func (t *EngraveTreeExcelDto) UnmarshalMessage(e *EngraveTreeExcel) error {
 	t.ID = e.Id()
-	t.NodeType = e.NodeType()
 	t.NodeIndex = e.NodeIndex()
+	t.NodeType = e.NodeType()
 	t.IsUnlock = e.IsUnlock()
-	t.PreNodeType = e.PreNodeType()
+	t.PreNodeType = make([]EngraveNodeType, e.PreNodeTypeLength())
+	for i := 0; i < e.PreNodeTypeLength(); i++ {
+		t.PreNodeType[i] = e.PreNodeType(i)
+	}
 	t.PreNodeIndex = make([]int32, e.PreNodeIndexLength())
 	for i := 0; i < e.PreNodeIndexLength(); i++ {
 		t.PreNodeIndex[i] = e.PreNodeIndex(i)
 	}
+	t.NodeName = e.NodeName()
+	t.NodeDescription = e.NodeDescription()
+	t.EngraveStage = e.EngraveStage()
 	t.GradeType = e.GradeType()
 	t.LocalizeEtcID = string(e.LocalizeEtcId())
 	t.Recipe = e.Recipe()
-	t.MaxLevel = e.MaxLevel()
 	t.LearnSkillSlot = string(e.LearnSkillSlot())
 	t.StatType = make([]EquipmentOptionType, e.StatTypeLength())
 	for i := 0; i < e.StatTypeLength(); i++ {

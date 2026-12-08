@@ -10,6 +10,8 @@ table EventContentTreasureRoundExcel {
     reward_id: [long];
     reward_amount: [int];
     treasure_cell_image_path: string;
+    certain_open_goods_id: long;
+    certain_open_charge_count: int;
 }
 
 root_type EventContentTreasureRoundExcel;

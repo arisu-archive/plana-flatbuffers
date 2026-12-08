@@ -17,9 +17,12 @@ table MinigameTBGSeasonExcel {
     echelon_slot4_portrait: string;
     event_use_cost_type: ParcelType;
     event_use_cost_id: long;
+    session_use_cost_id: long;
     echelon_revival_cost_type: ParcelType;
     echelon_revival_cost_id: long;
     echelon_revival_cost_amount: int;
+    echelon_revival_session_cost_id: long;
+    echelon_revival_session_cost_amount: int;
     enemy_boss_hp: int;
     enemy_minion_hp: int;
     attack_damage: int;

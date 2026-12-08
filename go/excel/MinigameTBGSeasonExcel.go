@@ -193,8 +193,20 @@ func (rcv *MinigameTBGSeasonExcel) MutateEventUseCostId(n int64) bool {
 	return rcv._tab.MutateInt64Slot(30, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) EchelonRevivalCostType() ParcelType {
+func (rcv *MinigameTBGSeasonExcel) SessionUseCostId() int64 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(32))
+	if o != 0 {
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *MinigameTBGSeasonExcel) MutateSessionUseCostId(n int64) bool {
+	return rcv._tab.MutateInt64Slot(32, n)
+}
+
+func (rcv *MinigameTBGSeasonExcel) EchelonRevivalCostType() ParcelType {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(34))
 	if o != 0 {
 		return ParcelType(rcv._tab.GetInt32(o + rcv._tab.Pos))
 	}
@@ -202,11 +214,11 @@ func (rcv *MinigameTBGSeasonExcel) EchelonRevivalCostType() ParcelType {
 }
 
 func (rcv *MinigameTBGSeasonExcel) MutateEchelonRevivalCostType(n ParcelType) bool {
-	return rcv._tab.MutateInt32Slot(32, int32(n))
+	return rcv._tab.MutateInt32Slot(34, int32(n))
 }
 
 func (rcv *MinigameTBGSeasonExcel) EchelonRevivalCostId() int64 {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(34))
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(36))
 	if o != 0 {
 		return rcv._tab.GetInt64(o + rcv._tab.Pos)
 	}
@@ -214,22 +226,10 @@ func (rcv *MinigameTBGSeasonExcel) EchelonRevivalCostId() int64 {
 }
 
 func (rcv *MinigameTBGSeasonExcel) MutateEchelonRevivalCostId(n int64) bool {
-	return rcv._tab.MutateInt64Slot(34, n)
+	return rcv._tab.MutateInt64Slot(36, n)
 }
 
 func (rcv *MinigameTBGSeasonExcel) EchelonRevivalCostAmount() int32 {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(36))
-	if o != 0 {
-		return rcv._tab.GetInt32(o + rcv._tab.Pos)
-	}
-	return 0
-}
-
-func (rcv *MinigameTBGSeasonExcel) MutateEchelonRevivalCostAmount(n int32) bool {
-	return rcv._tab.MutateInt32Slot(36, n)
-}
-
-func (rcv *MinigameTBGSeasonExcel) EnemyBossHp() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(38))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
@@ -237,23 +237,23 @@ func (rcv *MinigameTBGSeasonExcel) EnemyBossHp() int32 {
 	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MutateEnemyBossHp(n int32) bool {
+func (rcv *MinigameTBGSeasonExcel) MutateEchelonRevivalCostAmount(n int32) bool {
 	return rcv._tab.MutateInt32Slot(38, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) EnemyMinionHp() int32 {
+func (rcv *MinigameTBGSeasonExcel) EchelonRevivalSessionCostId() int64 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(40))
 	if o != 0 {
-		return rcv._tab.GetInt32(o + rcv._tab.Pos)
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
 	}
 	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MutateEnemyMinionHp(n int32) bool {
-	return rcv._tab.MutateInt32Slot(40, n)
+func (rcv *MinigameTBGSeasonExcel) MutateEchelonRevivalSessionCostId(n int64) bool {
+	return rcv._tab.MutateInt64Slot(40, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) AttackDamage() int32 {
+func (rcv *MinigameTBGSeasonExcel) EchelonRevivalSessionCostAmount() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(42))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
@@ -261,11 +261,11 @@ func (rcv *MinigameTBGSeasonExcel) AttackDamage() int32 {
 	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MutateAttackDamage(n int32) bool {
+func (rcv *MinigameTBGSeasonExcel) MutateEchelonRevivalSessionCostAmount(n int32) bool {
 	return rcv._tab.MutateInt32Slot(42, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) CriticalAttackDamage() int32 {
+func (rcv *MinigameTBGSeasonExcel) EnemyBossHp() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(44))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
@@ -273,11 +273,11 @@ func (rcv *MinigameTBGSeasonExcel) CriticalAttackDamage() int32 {
 	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MutateCriticalAttackDamage(n int32) bool {
+func (rcv *MinigameTBGSeasonExcel) MutateEnemyBossHp(n int32) bool {
 	return rcv._tab.MutateInt32Slot(44, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) RoundItemSelectLimit() int32 {
+func (rcv *MinigameTBGSeasonExcel) EnemyMinionHp() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(46))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
@@ -285,11 +285,11 @@ func (rcv *MinigameTBGSeasonExcel) RoundItemSelectLimit() int32 {
 	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MutateRoundItemSelectLimit(n int32) bool {
+func (rcv *MinigameTBGSeasonExcel) MutateEnemyMinionHp(n int32) bool {
 	return rcv._tab.MutateInt32Slot(46, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) InstantClearRound() int32 {
+func (rcv *MinigameTBGSeasonExcel) AttackDamage() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(48))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
@@ -297,11 +297,11 @@ func (rcv *MinigameTBGSeasonExcel) InstantClearRound() int32 {
 	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MutateInstantClearRound(n int32) bool {
+func (rcv *MinigameTBGSeasonExcel) MutateAttackDamage(n int32) bool {
 	return rcv._tab.MutateInt32Slot(48, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) MaxHp() int32 {
+func (rcv *MinigameTBGSeasonExcel) CriticalAttackDamage() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(50))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
@@ -309,27 +309,35 @@ func (rcv *MinigameTBGSeasonExcel) MaxHp() int32 {
 	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MutateMaxHp(n int32) bool {
+func (rcv *MinigameTBGSeasonExcel) MutateCriticalAttackDamage(n int32) bool {
 	return rcv._tab.MutateInt32Slot(50, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) MapImagePath() []byte {
+func (rcv *MinigameTBGSeasonExcel) RoundItemSelectLimit() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(52))
 	if o != 0 {
-		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
 	}
-	return nil
+	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MapNameLocalize() []byte {
+func (rcv *MinigameTBGSeasonExcel) MutateRoundItemSelectLimit(n int32) bool {
+	return rcv._tab.MutateInt32Slot(52, n)
+}
+
+func (rcv *MinigameTBGSeasonExcel) InstantClearRound() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(54))
 	if o != 0 {
-		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
 	}
-	return nil
+	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) StartThemaIndex() int32 {
+func (rcv *MinigameTBGSeasonExcel) MutateInstantClearRound(n int32) bool {
+	return rcv._tab.MutateInt32Slot(54, n)
+}
+
+func (rcv *MinigameTBGSeasonExcel) MaxHp() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(56))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
@@ -337,12 +345,40 @@ func (rcv *MinigameTBGSeasonExcel) StartThemaIndex() int32 {
 	return 0
 }
 
-func (rcv *MinigameTBGSeasonExcel) MutateStartThemaIndex(n int32) bool {
+func (rcv *MinigameTBGSeasonExcel) MutateMaxHp(n int32) bool {
 	return rcv._tab.MutateInt32Slot(56, n)
 }
 
-func (rcv *MinigameTBGSeasonExcel) LoopThemaIndex() int32 {
+func (rcv *MinigameTBGSeasonExcel) MapImagePath() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(58))
+	if o != 0 {
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+	}
+	return nil
+}
+
+func (rcv *MinigameTBGSeasonExcel) MapNameLocalize() []byte {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(60))
+	if o != 0 {
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+	}
+	return nil
+}
+
+func (rcv *MinigameTBGSeasonExcel) StartThemaIndex() int32 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(62))
+	if o != 0 {
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *MinigameTBGSeasonExcel) MutateStartThemaIndex(n int32) bool {
+	return rcv._tab.MutateInt32Slot(62, n)
+}
+
+func (rcv *MinigameTBGSeasonExcel) LoopThemaIndex() int32 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(64))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
 	}
@@ -350,11 +386,11 @@ func (rcv *MinigameTBGSeasonExcel) LoopThemaIndex() int32 {
 }
 
 func (rcv *MinigameTBGSeasonExcel) MutateLoopThemaIndex(n int32) bool {
-	return rcv._tab.MutateInt32Slot(58, n)
+	return rcv._tab.MutateInt32Slot(64, n)
 }
 
 func (rcv *MinigameTBGSeasonExcel) MaxDicePlus() int32 {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(60))
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(66))
 	if o != 0 {
 		return rcv._tab.GetInt32(o + rcv._tab.Pos)
 	}
@@ -362,11 +398,11 @@ func (rcv *MinigameTBGSeasonExcel) MaxDicePlus() int32 {
 }
 
 func (rcv *MinigameTBGSeasonExcel) MutateMaxDicePlus(n int32) bool {
-	return rcv._tab.MutateInt32Slot(60, n)
+	return rcv._tab.MutateInt32Slot(66, n)
 }
 
 func MinigameTBGSeasonExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(29)
+	builder.StartObject(32)
 }
 func MinigameTBGSeasonExcelAddEventContentId(builder *flatbuffers.Builder, eventContentId int64) {
 	builder.PrependInt64Slot(0, eventContentId, 0)
@@ -410,50 +446,59 @@ func MinigameTBGSeasonExcelAddEventUseCostType(builder *flatbuffers.Builder, eve
 func MinigameTBGSeasonExcelAddEventUseCostId(builder *flatbuffers.Builder, eventUseCostId int64) {
 	builder.PrependInt64Slot(13, eventUseCostId, 0)
 }
+func MinigameTBGSeasonExcelAddSessionUseCostId(builder *flatbuffers.Builder, sessionUseCostId int64) {
+	builder.PrependInt64Slot(14, sessionUseCostId, 0)
+}
 func MinigameTBGSeasonExcelAddEchelonRevivalCostType(builder *flatbuffers.Builder, echelonRevivalCostType ParcelType) {
-	builder.PrependInt32Slot(14, int32(echelonRevivalCostType), 0)
+	builder.PrependInt32Slot(15, int32(echelonRevivalCostType), 0)
 }
 func MinigameTBGSeasonExcelAddEchelonRevivalCostId(builder *flatbuffers.Builder, echelonRevivalCostId int64) {
-	builder.PrependInt64Slot(15, echelonRevivalCostId, 0)
+	builder.PrependInt64Slot(16, echelonRevivalCostId, 0)
 }
 func MinigameTBGSeasonExcelAddEchelonRevivalCostAmount(builder *flatbuffers.Builder, echelonRevivalCostAmount int32) {
-	builder.PrependInt32Slot(16, echelonRevivalCostAmount, 0)
+	builder.PrependInt32Slot(17, echelonRevivalCostAmount, 0)
+}
+func MinigameTBGSeasonExcelAddEchelonRevivalSessionCostId(builder *flatbuffers.Builder, echelonRevivalSessionCostId int64) {
+	builder.PrependInt64Slot(18, echelonRevivalSessionCostId, 0)
+}
+func MinigameTBGSeasonExcelAddEchelonRevivalSessionCostAmount(builder *flatbuffers.Builder, echelonRevivalSessionCostAmount int32) {
+	builder.PrependInt32Slot(19, echelonRevivalSessionCostAmount, 0)
 }
 func MinigameTBGSeasonExcelAddEnemyBossHp(builder *flatbuffers.Builder, enemyBossHp int32) {
-	builder.PrependInt32Slot(17, enemyBossHp, 0)
+	builder.PrependInt32Slot(20, enemyBossHp, 0)
 }
 func MinigameTBGSeasonExcelAddEnemyMinionHp(builder *flatbuffers.Builder, enemyMinionHp int32) {
-	builder.PrependInt32Slot(18, enemyMinionHp, 0)
+	builder.PrependInt32Slot(21, enemyMinionHp, 0)
 }
 func MinigameTBGSeasonExcelAddAttackDamage(builder *flatbuffers.Builder, attackDamage int32) {
-	builder.PrependInt32Slot(19, attackDamage, 0)
+	builder.PrependInt32Slot(22, attackDamage, 0)
 }
 func MinigameTBGSeasonExcelAddCriticalAttackDamage(builder *flatbuffers.Builder, criticalAttackDamage int32) {
-	builder.PrependInt32Slot(20, criticalAttackDamage, 0)
+	builder.PrependInt32Slot(23, criticalAttackDamage, 0)
 }
 func MinigameTBGSeasonExcelAddRoundItemSelectLimit(builder *flatbuffers.Builder, roundItemSelectLimit int32) {
-	builder.PrependInt32Slot(21, roundItemSelectLimit, 0)
+	builder.PrependInt32Slot(24, roundItemSelectLimit, 0)
 }
 func MinigameTBGSeasonExcelAddInstantClearRound(builder *flatbuffers.Builder, instantClearRound int32) {
-	builder.PrependInt32Slot(22, instantClearRound, 0)
+	builder.PrependInt32Slot(25, instantClearRound, 0)
 }
 func MinigameTBGSeasonExcelAddMaxHp(builder *flatbuffers.Builder, maxHp int32) {
-	builder.PrependInt32Slot(23, maxHp, 0)
+	builder.PrependInt32Slot(26, maxHp, 0)
 }
 func MinigameTBGSeasonExcelAddMapImagePath(builder *flatbuffers.Builder, mapImagePath flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(24, flatbuffers.UOffsetT(mapImagePath), 0)
+	builder.PrependUOffsetTSlot(27, flatbuffers.UOffsetT(mapImagePath), 0)
 }
 func MinigameTBGSeasonExcelAddMapNameLocalize(builder *flatbuffers.Builder, mapNameLocalize flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(25, flatbuffers.UOffsetT(mapNameLocalize), 0)
+	builder.PrependUOffsetTSlot(28, flatbuffers.UOffsetT(mapNameLocalize), 0)
 }
 func MinigameTBGSeasonExcelAddStartThemaIndex(builder *flatbuffers.Builder, startThemaIndex int32) {
-	builder.PrependInt32Slot(26, startThemaIndex, 0)
+	builder.PrependInt32Slot(29, startThemaIndex, 0)
 }
 func MinigameTBGSeasonExcelAddLoopThemaIndex(builder *flatbuffers.Builder, loopThemaIndex int32) {
-	builder.PrependInt32Slot(27, loopThemaIndex, 0)
+	builder.PrependInt32Slot(30, loopThemaIndex, 0)
 }
 func MinigameTBGSeasonExcelAddMaxDicePlus(builder *flatbuffers.Builder, maxDicePlus int32) {
-	builder.PrependInt32Slot(28, maxDicePlus, 0)
+	builder.PrependInt32Slot(31, maxDicePlus, 0)
 }
 func MinigameTBGSeasonExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

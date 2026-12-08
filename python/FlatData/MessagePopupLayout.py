@@ -7,3 +7,4 @@ class MessagePopupLayout(object):
     ImageBig = 1
     ImageSmall = 2
     UnlockCondition = 3
+    CheckConfirm = 4

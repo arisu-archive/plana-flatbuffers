@@ -10,15 +10,17 @@ import (
 // MinigameTBGObjectExcelDto represents a FlatBuffers table.
 type MinigameTBGObjectExcelDto struct {
 	fbsutils.FlatBuffer
-	UniqueID         int64         `json:"unique_id"`
-	Key              string        `json:"key"`
-	PrefabName       string        `json:"prefab_name"`
-	ObjectType       TBGObjectType `json:"object_type"`
-	ObjectCostType   ParcelType    `json:"object_cost_type"`
-	ObjectCostID     int64         `json:"object_cost_id"`
-	ObjectCostAmount int32         `json:"object_cost_amount"`
-	Disposable       bool          `json:"disposable"`
-	ReEncounterCost  bool          `json:"re_encounter_cost"`
+	UniqueID          int64         `json:"unique_id"`
+	Key               string        `json:"key"`
+	PrefabName        string        `json:"prefab_name"`
+	ObjectType        TBGObjectType `json:"object_type"`
+	ObjectCostType    ParcelType    `json:"object_cost_type"`
+	ObjectCostID      int64         `json:"object_cost_id"`
+	ObjectCostAmount  int32         `json:"object_cost_amount"`
+	SessionCostID     int64         `json:"session_cost_id"`
+	SessionCostAmount int32         `json:"session_cost_amount"`
+	Disposable        bool          `json:"disposable"`
+	ReEncounterCost   bool          `json:"re_encounter_cost"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -33,6 +35,8 @@ func (t *MinigameTBGObjectExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuf
 	MinigameTBGObjectExcelAddObjectCostType(b, t.ObjectCostType)
 	MinigameTBGObjectExcelAddObjectCostId(b, t.ObjectCostID)
 	MinigameTBGObjectExcelAddObjectCostAmount(b, t.ObjectCostAmount)
+	MinigameTBGObjectExcelAddSessionCostId(b, t.SessionCostID)
+	MinigameTBGObjectExcelAddSessionCostAmount(b, t.SessionCostAmount)
 	MinigameTBGObjectExcelAddDisposable(b, t.Disposable)
 	MinigameTBGObjectExcelAddReEncounterCost(b, t.ReEncounterCost)
 	return MinigameTBGObjectExcelEnd(b)
@@ -54,6 +58,8 @@ func (t *MinigameTBGObjectExcelDto) UnmarshalMessage(e *MinigameTBGObjectExcel) 
 	t.ObjectCostType = e.ObjectCostType()
 	t.ObjectCostID = e.ObjectCostId()
 	t.ObjectCostAmount = e.ObjectCostAmount()
+	t.SessionCostID = e.SessionCostId()
+	t.SessionCostAmount = e.SessionCostAmount()
 	t.Disposable = e.Disposable()
 	t.ReEncounterCost = e.ReEncounterCost()
 	return nil

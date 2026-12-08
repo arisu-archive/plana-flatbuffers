@@ -16,3 +16,4 @@ class EmblemCategory(object):
     MultiFloorRaid = 10
     Potential = 11
     BattlePass = 12
+    PermanentMiniGame = 13

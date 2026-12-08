@@ -22,6 +22,7 @@ type ShopRefreshExcelDto struct {
 	CategoryType          ShopCategoryType      `json:"category_type"`
 	RefreshGroup          int32                 `json:"refresh_group"`
 	Prob                  int32                 `json:"prob"`
+	DiscountRatio         int32                 `json:"discount_ratio"`
 	BuyReportEventName    string                `json:"buy_report_event_name"`
 	ProductUpdateTime     string                `json:"product_update_time"`
 	DisplayTag            ProductDisplayTag     `json:"display_tag"`
@@ -44,6 +45,7 @@ func (t *ShopRefreshExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuffers.U
 	ShopRefreshExcelAddCategoryType(b, t.CategoryType)
 	ShopRefreshExcelAddRefreshGroup(b, t.RefreshGroup)
 	ShopRefreshExcelAddProb(b, t.Prob)
+	ShopRefreshExcelAddDiscountRatio(b, t.DiscountRatio)
 	ShopRefreshExcelAddBuyReportEventName(b, buyReportEventNameOffset)
 	ShopRefreshExcelAddProductUpdateTime(b, productUpdateTimeOffset)
 	ShopRefreshExcelAddDisplayTag(b, t.DisplayTag)
@@ -71,6 +73,7 @@ func (t *ShopRefreshExcelDto) UnmarshalMessage(e *ShopRefreshExcel) error {
 	t.CategoryType = e.CategoryType()
 	t.RefreshGroup = e.RefreshGroup()
 	t.Prob = e.Prob()
+	t.DiscountRatio = e.DiscountRatio()
 	t.BuyReportEventName = string(e.BuyReportEventName())
 	t.ProductUpdateTime = string(e.ProductUpdateTime())
 	t.DisplayTag = e.DisplayTag()

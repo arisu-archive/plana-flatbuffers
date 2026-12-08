@@ -20,6 +20,8 @@ type ConstContentsExcelDto struct {
 	CharacterUsageMinAccountSampleCount     int32      `json:"character_usage_min_account_sample_count"`
 	CharacterUsageRawDataRetentionInDays    int32      `json:"character_usage_raw_data_retention_in_days"`
 	CharacterUsageAggregateCycleInHours     int32      `json:"character_usage_aggregate_cycle_in_hours"`
+	VoiceMailCharacterCoolTimeDay           int64      `json:"voice_mail_character_cool_time_day"`
+	PermanentMiniGameInitials               string     `json:"permanent_mini_game_initials"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -27,6 +29,7 @@ func (t *ConstContentsExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuffers
 	if t.FlatBuffer.TableKey == nil {
 		t.FlatBuffer.InitKey(fbsutils.CreateTableKey("ConstContents"))
 	}
+	permanentMiniGameInitialsOffset := b.CreateString(fbsutils.Encode(t.PermanentMiniGameInitials, t.FlatBuffer.TableKey))
 	ConstContentsExcelStart(b)
 	ConstContentsExcelAddUseSearchFieldOptimize(b, t.UseSearchFieldOptimize)
 	ConstContentsExcelAddSearchUpdateTime(b, fbsutils.Encode(t.SearchUpdateTime, t.FlatBuffer.TableKey))
@@ -38,6 +41,8 @@ func (t *ConstContentsExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuffers
 	ConstContentsExcelAddCharacterUsageMinAccountSampleCount(b, fbsutils.Encode(t.CharacterUsageMinAccountSampleCount, t.FlatBuffer.TableKey))
 	ConstContentsExcelAddCharacterUsageRawDataRetentionInDays(b, fbsutils.Encode(t.CharacterUsageRawDataRetentionInDays, t.FlatBuffer.TableKey))
 	ConstContentsExcelAddCharacterUsageAggregateCycleInHours(b, fbsutils.Encode(t.CharacterUsageAggregateCycleInHours, t.FlatBuffer.TableKey))
+	ConstContentsExcelAddVoiceMailCharacterCoolTimeDay(b, fbsutils.Encode(t.VoiceMailCharacterCoolTimeDay, t.FlatBuffer.TableKey))
+	ConstContentsExcelAddPermanentMiniGameInitials(b, permanentMiniGameInitialsOffset)
 	return ConstContentsExcelEnd(b)
 }
 
@@ -63,6 +68,8 @@ func (t *ConstContentsExcelDto) UnmarshalMessage(e *ConstContentsExcel) error {
 	t.CharacterUsageMinAccountSampleCount = fbsutils.Decode(e.CharacterUsageMinAccountSampleCount(), t.FlatBuffer.TableKey)
 	t.CharacterUsageRawDataRetentionInDays = fbsutils.Decode(e.CharacterUsageRawDataRetentionInDays(), t.FlatBuffer.TableKey)
 	t.CharacterUsageAggregateCycleInHours = fbsutils.Decode(e.CharacterUsageAggregateCycleInHours(), t.FlatBuffer.TableKey)
+	t.VoiceMailCharacterCoolTimeDay = fbsutils.Decode(e.VoiceMailCharacterCoolTimeDay(), t.FlatBuffer.TableKey)
+	t.PermanentMiniGameInitials = fbsutils.Decode(string(e.PermanentMiniGameInitials()), t.FlatBuffer.TableKey)
 	return nil
 }
 

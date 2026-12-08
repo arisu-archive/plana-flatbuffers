@@ -17,6 +17,7 @@ table ShopRefreshExcel {
     category_type: ShopCategoryType;
     refresh_group: int;
     prob: int;
+    discount_ratio: int;
     buy_report_event_name: string;
     product_update_time: string;
     display_tag: ProductDisplayTag;

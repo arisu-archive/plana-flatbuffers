@@ -32,14 +32,14 @@ class EngraveTreeExcel(object):
         return 0
 
     # EngraveTreeExcel
-    def NodeType(self):
+    def NodeIndex(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # EngraveTreeExcel
-    def NodeIndex(self):
+    def NodeType(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
@@ -53,11 +53,31 @@ class EngraveTreeExcel(object):
         return False
 
     # EngraveTreeExcel
-    def PreNodeType(self):
+    def PreNodeType(self, j):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            a = self._tab.Vector(o)
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
         return 0
+
+    # EngraveTreeExcel
+    def PreNodeTypeAsNumpy(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+        return 0
+
+    # EngraveTreeExcel
+    def PreNodeTypeLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # EngraveTreeExcel
+    def PreNodeTypeIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        return o == 0
 
     # EngraveTreeExcel
     def PreNodeIndex(self, j):
@@ -87,43 +107,57 @@ class EngraveTreeExcel(object):
         return o == 0
 
     # EngraveTreeExcel
-    def GradeType(self):
+    def NodeName(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
+        return 0
+
+    # EngraveTreeExcel
+    def NodeDescription(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
+        return 0
+
+    # EngraveTreeExcel
+    def EngraveStage(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # EngraveTreeExcel
+    def GradeType(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # EngraveTreeExcel
     def LocalizeEtcId(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
-        if o != 0:
-            return self._tab.String(o + self._tab.Pos)
-        return None
-
-    # EngraveTreeExcel
-    def Recipe(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # EngraveTreeExcel
-    def MaxLevel(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # EngraveTreeExcel
-    def LearnSkillSlot(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # EngraveTreeExcel
-    def StatType(self, j):
+    def Recipe(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # EngraveTreeExcel
+    def LearnSkillSlot(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # EngraveTreeExcel
+    def StatType(self, j):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
             return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
@@ -131,26 +165,26 @@ class EngraveTreeExcel(object):
 
     # EngraveTreeExcel
     def StatTypeAsNumpy(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
         return 0
 
     # EngraveTreeExcel
     def StatTypeLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # EngraveTreeExcel
     def StatTypeIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         return o == 0
 
     # EngraveTreeExcel
     def StatValue(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
             return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
@@ -158,25 +192,25 @@ class EngraveTreeExcel(object):
 
     # EngraveTreeExcel
     def StatValueAsNumpy(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EngraveTreeExcel
     def StatValueLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # EngraveTreeExcel
     def StatValueIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         return o == 0
 
 def EngraveTreeExcelStart(builder):
-    builder.StartObject(13)
+    builder.StartObject(15)
 
 def Start(builder):
     EngraveTreeExcelStart(builder)
@@ -187,17 +221,17 @@ def EngraveTreeExcelAddId(builder, id):
 def AddId(builder, id):
     EngraveTreeExcelAddId(builder, id)
 
-def EngraveTreeExcelAddNodeType(builder, nodeType):
-    builder.PrependInt32Slot(1, nodeType, 0)
-
-def AddNodeType(builder, nodeType):
-    EngraveTreeExcelAddNodeType(builder, nodeType)
-
 def EngraveTreeExcelAddNodeIndex(builder, nodeIndex):
-    builder.PrependInt32Slot(2, nodeIndex, 0)
+    builder.PrependInt32Slot(1, nodeIndex, 0)
 
 def AddNodeIndex(builder, nodeIndex):
     EngraveTreeExcelAddNodeIndex(builder, nodeIndex)
+
+def EngraveTreeExcelAddNodeType(builder, nodeType):
+    builder.PrependInt32Slot(2, nodeType, 0)
+
+def AddNodeType(builder, nodeType):
+    EngraveTreeExcelAddNodeType(builder, nodeType)
 
 def EngraveTreeExcelAddIsUnlock(builder, isUnlock):
     builder.PrependBoolSlot(3, isUnlock, 0)
@@ -206,10 +240,16 @@ def AddIsUnlock(builder, isUnlock):
     EngraveTreeExcelAddIsUnlock(builder, isUnlock)
 
 def EngraveTreeExcelAddPreNodeType(builder, preNodeType):
-    builder.PrependInt32Slot(4, preNodeType, 0)
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(preNodeType), 0)
 
 def AddPreNodeType(builder, preNodeType):
     EngraveTreeExcelAddPreNodeType(builder, preNodeType)
+
+def EngraveTreeExcelStartPreNodeTypeVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartPreNodeTypeVector(builder, numElems):
+    return EngraveTreeExcelStartPreNodeTypeVector(builder, numElems)
 
 def EngraveTreeExcelAddPreNodeIndex(builder, preNodeIndex):
     builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(preNodeIndex), 0)
@@ -223,38 +263,50 @@ def EngraveTreeExcelStartPreNodeIndexVector(builder, numElems):
 def StartPreNodeIndexVector(builder, numElems):
     return EngraveTreeExcelStartPreNodeIndexVector(builder, numElems)
 
+def EngraveTreeExcelAddNodeName(builder, nodeName):
+    builder.PrependUint32Slot(6, nodeName, 0)
+
+def AddNodeName(builder, nodeName):
+    EngraveTreeExcelAddNodeName(builder, nodeName)
+
+def EngraveTreeExcelAddNodeDescription(builder, nodeDescription):
+    builder.PrependUint32Slot(7, nodeDescription, 0)
+
+def AddNodeDescription(builder, nodeDescription):
+    EngraveTreeExcelAddNodeDescription(builder, nodeDescription)
+
+def EngraveTreeExcelAddEngraveStage(builder, engraveStage):
+    builder.PrependInt32Slot(8, engraveStage, 0)
+
+def AddEngraveStage(builder, engraveStage):
+    EngraveTreeExcelAddEngraveStage(builder, engraveStage)
+
 def EngraveTreeExcelAddGradeType(builder, gradeType):
-    builder.PrependInt32Slot(6, gradeType, 0)
+    builder.PrependInt32Slot(9, gradeType, 0)
 
 def AddGradeType(builder, gradeType):
     EngraveTreeExcelAddGradeType(builder, gradeType)
 
 def EngraveTreeExcelAddLocalizeEtcId(builder, localizeEtcId):
-    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(localizeEtcId), 0)
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(localizeEtcId), 0)
 
 def AddLocalizeEtcId(builder, localizeEtcId):
     EngraveTreeExcelAddLocalizeEtcId(builder, localizeEtcId)
 
 def EngraveTreeExcelAddRecipe(builder, recipe):
-    builder.PrependInt64Slot(8, recipe, 0)
+    builder.PrependInt64Slot(11, recipe, 0)
 
 def AddRecipe(builder, recipe):
     EngraveTreeExcelAddRecipe(builder, recipe)
 
-def EngraveTreeExcelAddMaxLevel(builder, maxLevel):
-    builder.PrependInt64Slot(9, maxLevel, 0)
-
-def AddMaxLevel(builder, maxLevel):
-    EngraveTreeExcelAddMaxLevel(builder, maxLevel)
-
 def EngraveTreeExcelAddLearnSkillSlot(builder, learnSkillSlot):
-    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(learnSkillSlot), 0)
+    builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(learnSkillSlot), 0)
 
 def AddLearnSkillSlot(builder, learnSkillSlot):
     EngraveTreeExcelAddLearnSkillSlot(builder, learnSkillSlot)
 
 def EngraveTreeExcelAddStatType(builder, statType):
-    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(statType), 0)
+    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(statType), 0)
 
 def AddStatType(builder, statType):
     EngraveTreeExcelAddStatType(builder, statType)
@@ -266,7 +318,7 @@ def StartStatTypeVector(builder, numElems):
     return EngraveTreeExcelStartStatTypeVector(builder, numElems)
 
 def EngraveTreeExcelAddStatValue(builder, statValue):
-    builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(statValue), 0)
+    builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(statValue), 0)
 
 def AddStatValue(builder, statValue):
     EngraveTreeExcelAddStatValue(builder, statValue)
@@ -294,29 +346,33 @@ class EngraveTreeExcelT(object):
     def __init__(
         self,
         id = 0,
-        nodeType = 0,
         nodeIndex = 0,
+        nodeType = 0,
         isUnlock = False,
-        preNodeType = 0,
+        preNodeType = None,
         preNodeIndex = None,
+        nodeName = 0,
+        nodeDescription = 0,
+        engraveStage = 0,
         gradeType = 0,
         localizeEtcId = None,
         recipe = 0,
-        maxLevel = 0,
         learnSkillSlot = None,
         statType = None,
         statValue = None,
     ):
         self.id = id  # type: int
-        self.nodeType = nodeType  # type: int
         self.nodeIndex = nodeIndex  # type: int
+        self.nodeType = nodeType  # type: int
         self.isUnlock = isUnlock  # type: bool
-        self.preNodeType = preNodeType  # type: int
+        self.preNodeType = preNodeType  # type: Optional[List[int]]
         self.preNodeIndex = preNodeIndex  # type: Optional[List[int]]
+        self.nodeName = nodeName  # type: int
+        self.nodeDescription = nodeDescription  # type: int
+        self.engraveStage = engraveStage  # type: int
         self.gradeType = gradeType  # type: int
         self.localizeEtcId = localizeEtcId  # type: Optional[str]
         self.recipe = recipe  # type: int
-        self.maxLevel = maxLevel  # type: int
         self.learnSkillSlot = learnSkillSlot  # type: Optional[str]
         self.statType = statType  # type: Optional[List[int]]
         self.statValue = statValue  # type: Optional[List[int]]
@@ -343,10 +399,16 @@ class EngraveTreeExcelT(object):
         if engraveTreeExcel is None:
             return
         self.id = engraveTreeExcel.Id()
-        self.nodeType = engraveTreeExcel.NodeType()
         self.nodeIndex = engraveTreeExcel.NodeIndex()
+        self.nodeType = engraveTreeExcel.NodeType()
         self.isUnlock = engraveTreeExcel.IsUnlock()
-        self.preNodeType = engraveTreeExcel.PreNodeType()
+        if not engraveTreeExcel.PreNodeTypeIsNone():
+            if np is None:
+                self.preNodeType = []
+                for i in range(engraveTreeExcel.PreNodeTypeLength()):
+                    self.preNodeType.append(engraveTreeExcel.PreNodeType(i))
+            else:
+                self.preNodeType = engraveTreeExcel.PreNodeTypeAsNumpy()
         if not engraveTreeExcel.PreNodeIndexIsNone():
             if np is None:
                 self.preNodeIndex = []
@@ -354,10 +416,12 @@ class EngraveTreeExcelT(object):
                     self.preNodeIndex.append(engraveTreeExcel.PreNodeIndex(i))
             else:
                 self.preNodeIndex = engraveTreeExcel.PreNodeIndexAsNumpy()
+        self.nodeName = engraveTreeExcel.NodeName()
+        self.nodeDescription = engraveTreeExcel.NodeDescription()
+        self.engraveStage = engraveTreeExcel.EngraveStage()
         self.gradeType = engraveTreeExcel.GradeType()
         self.localizeEtcId = engraveTreeExcel.LocalizeEtcId()
         self.recipe = engraveTreeExcel.Recipe()
-        self.maxLevel = engraveTreeExcel.MaxLevel()
         self.learnSkillSlot = engraveTreeExcel.LearnSkillSlot()
         if not engraveTreeExcel.StatTypeIsNone():
             if np is None:
@@ -376,6 +440,14 @@ class EngraveTreeExcelT(object):
 
     # EngraveTreeExcelT
     def Pack(self, builder):
+        if self.preNodeType is not None:
+            if np is not None and type(self.preNodeType) is np.ndarray:
+                preNodeType = builder.CreateNumpyVector(self.preNodeType)
+            else:
+                EngraveTreeExcelStartPreNodeTypeVector(builder, len(self.preNodeType))
+                for i in reversed(range(len(self.preNodeType))):
+                    builder.PrependInt32(self.preNodeType[i])
+                preNodeType = builder.EndVector()
         if self.preNodeIndex is not None:
             if np is not None and type(self.preNodeIndex) is np.ndarray:
                 preNodeIndex = builder.CreateNumpyVector(self.preNodeIndex)
@@ -406,17 +478,20 @@ class EngraveTreeExcelT(object):
                 statValue = builder.EndVector()
         EngraveTreeExcelStart(builder)
         EngraveTreeExcelAddId(builder, self.id)
-        EngraveTreeExcelAddNodeType(builder, self.nodeType)
         EngraveTreeExcelAddNodeIndex(builder, self.nodeIndex)
+        EngraveTreeExcelAddNodeType(builder, self.nodeType)
         EngraveTreeExcelAddIsUnlock(builder, self.isUnlock)
-        EngraveTreeExcelAddPreNodeType(builder, self.preNodeType)
+        if self.preNodeType is not None:
+            EngraveTreeExcelAddPreNodeType(builder, preNodeType)
         if self.preNodeIndex is not None:
             EngraveTreeExcelAddPreNodeIndex(builder, preNodeIndex)
+        EngraveTreeExcelAddNodeName(builder, self.nodeName)
+        EngraveTreeExcelAddNodeDescription(builder, self.nodeDescription)
+        EngraveTreeExcelAddEngraveStage(builder, self.engraveStage)
         EngraveTreeExcelAddGradeType(builder, self.gradeType)
         if self.localizeEtcId is not None:
             EngraveTreeExcelAddLocalizeEtcId(builder, localizeEtcId)
         EngraveTreeExcelAddRecipe(builder, self.recipe)
-        EngraveTreeExcelAddMaxLevel(builder, self.maxLevel)
         if self.learnSkillSlot is not None:
             EngraveTreeExcelAddLearnSkillSlot(builder, learnSkillSlot)
         if self.statType is not None:

@@ -6,6 +6,7 @@ table EventContentTreasureExcel {
     loop_round: int;
     use_prefab_name: string;
     treasure_bg_image_path: string;
+    is_certain_open: bool;
 }
 
 root_type EventContentTreasureExcel;

@@ -59,8 +59,15 @@ class EventContentTreasureExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
+    # EventContentTreasureExcel
+    def IsCertainOpen(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
+        if o != 0:
+            return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
+        return False
+
 def EventContentTreasureExcelStart(builder):
-    builder.StartObject(5)
+    builder.StartObject(6)
 
 def Start(builder):
     EventContentTreasureExcelStart(builder)
@@ -95,6 +102,12 @@ def EventContentTreasureExcelAddTreasureBgImagePath(builder, treasureBgImagePath
 def AddTreasureBgImagePath(builder, treasureBgImagePath):
     EventContentTreasureExcelAddTreasureBgImagePath(builder, treasureBgImagePath)
 
+def EventContentTreasureExcelAddIsCertainOpen(builder, isCertainOpen):
+    builder.PrependBoolSlot(5, isCertainOpen, 0)
+
+def AddIsCertainOpen(builder, isCertainOpen):
+    EventContentTreasureExcelAddIsCertainOpen(builder, isCertainOpen)
+
 def EventContentTreasureExcelEnd(builder):
     return builder.EndObject()
 
@@ -112,12 +125,14 @@ class EventContentTreasureExcelT(object):
         loopRound = 0,
         usePrefabName = None,
         treasureBgImagePath = None,
+        isCertainOpen = False,
     ):
         self.eventContentId = eventContentId  # type: int
         self.titleLocalize = titleLocalize  # type: Optional[str]
         self.loopRound = loopRound  # type: int
         self.usePrefabName = usePrefabName  # type: Optional[str]
         self.treasureBgImagePath = treasureBgImagePath  # type: Optional[str]
+        self.isCertainOpen = isCertainOpen  # type: bool
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -145,6 +160,7 @@ class EventContentTreasureExcelT(object):
         self.loopRound = eventContentTreasureExcel.LoopRound()
         self.usePrefabName = eventContentTreasureExcel.UsePrefabName()
         self.treasureBgImagePath = eventContentTreasureExcel.TreasureBgImagePath()
+        self.isCertainOpen = eventContentTreasureExcel.IsCertainOpen()
 
     # EventContentTreasureExcelT
     def Pack(self, builder):
@@ -163,5 +179,6 @@ class EventContentTreasureExcelT(object):
             EventContentTreasureExcelAddUsePrefabName(builder, usePrefabName)
         if self.treasureBgImagePath is not None:
             EventContentTreasureExcelAddTreasureBgImagePath(builder, treasureBgImagePath)
+        EventContentTreasureExcelAddIsCertainOpen(builder, self.isCertainOpen)
         eventContentTreasureExcel = EventContentTreasureExcelEnd(builder)
         return eventContentTreasureExcel

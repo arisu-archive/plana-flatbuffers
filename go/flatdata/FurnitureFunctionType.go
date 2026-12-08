@@ -12,6 +12,7 @@ const (
 	FurnitureFunctionTypeVideoPlay          FurnitureFunctionType = 2
 	FurnitureFunctionTypeTrophyCollection   FurnitureFunctionType = 3
 	FurnitureFunctionTypeInteractionBGMPlay FurnitureFunctionType = 4
+	FurnitureFunctionTypeMiniGamePlay       FurnitureFunctionType = 5
 )
 
 var EnumNamesFurnitureFunctionType = map[FurnitureFunctionType]string{
@@ -20,6 +21,7 @@ var EnumNamesFurnitureFunctionType = map[FurnitureFunctionType]string{
 	FurnitureFunctionTypeVideoPlay:          "VideoPlay",
 	FurnitureFunctionTypeTrophyCollection:   "TrophyCollection",
 	FurnitureFunctionTypeInteractionBGMPlay: "InteractionBGMPlay",
+	FurnitureFunctionTypeMiniGamePlay:       "MiniGamePlay",
 }
 
 var EnumValuesFurnitureFunctionType = map[string]FurnitureFunctionType{
@@ -28,6 +30,7 @@ var EnumValuesFurnitureFunctionType = map[string]FurnitureFunctionType{
 	"VideoPlay":          FurnitureFunctionTypeVideoPlay,
 	"TrophyCollection":   FurnitureFunctionTypeTrophyCollection,
 	"InteractionBGMPlay": FurnitureFunctionTypeInteractionBGMPlay,
+	"MiniGamePlay":       FurnitureFunctionTypeMiniGamePlay,
 }
 
 func (v FurnitureFunctionType) String() string {

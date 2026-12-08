@@ -25,6 +25,7 @@ const (
 	ScenarioContentTypeEliminateRaid                 ScenarioContentType = 15
 	ScenarioContentTypeMultiFloorRaid                ScenarioContentType = 16
 	ScenarioContentTypeEventContentPermanent         ScenarioContentType = 17
+	ScenarioContentTypeEngrave                       ScenarioContentType = 18
 )
 
 var EnumNamesScenarioContentType = map[ScenarioContentType]string{
@@ -46,6 +47,7 @@ var EnumNamesScenarioContentType = map[ScenarioContentType]string{
 	ScenarioContentTypeEliminateRaid:                 "EliminateRaid",
 	ScenarioContentTypeMultiFloorRaid:                "MultiFloorRaid",
 	ScenarioContentTypeEventContentPermanent:         "EventContentPermanent",
+	ScenarioContentTypeEngrave:                       "Engrave",
 }
 
 var EnumValuesScenarioContentType = map[string]ScenarioContentType{
@@ -67,6 +69,7 @@ var EnumValuesScenarioContentType = map[string]ScenarioContentType{
 	"EliminateRaid":                 ScenarioContentTypeEliminateRaid,
 	"MultiFloorRaid":                ScenarioContentTypeMultiFloorRaid,
 	"EventContentPermanent":         ScenarioContentTypeEventContentPermanent,
+	"Engrave":                       ScenarioContentTypeEngrave,
 }
 
 func (v ScenarioContentType) String() string {

@@ -38,9 +38,6 @@ table PresetCharacterGroupExcel {
     potential_level03: int;
     engrave_normal_node_index: int;
     engrave_special_node_indices: [int];
-    engrave_level_ego: int;
-    engrave_level_conscious: int;
-    engrave_level_unconscious: int;
 }
 
 root_type PresetCharacterGroupExcel;

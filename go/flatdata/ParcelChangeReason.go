@@ -239,6 +239,8 @@ const (
 	ParcelChangeReasonMiniGame_TankRaceEndBattle           ParcelChangeReason = 229
 	ParcelChangeReasonMiniGame_TankRaceTankLevelUp         ParcelChangeReason = 230
 	ParcelChangeReasonMiniGame_TankRaceSweep               ParcelChangeReason = 231
+	ParcelChangeReasonPermanentMiniGame_ScoreRewardReceive ParcelChangeReason = 232
+	ParcelChangeReasonVoiceMail_Read                       ParcelChangeReason = 233
 )
 
 var EnumNamesParcelChangeReason = map[ParcelChangeReason]string{
@@ -474,6 +476,8 @@ var EnumNamesParcelChangeReason = map[ParcelChangeReason]string{
 	ParcelChangeReasonMiniGame_TankRaceEndBattle:           "MiniGame_TankRaceEndBattle",
 	ParcelChangeReasonMiniGame_TankRaceTankLevelUp:         "MiniGame_TankRaceTankLevelUp",
 	ParcelChangeReasonMiniGame_TankRaceSweep:               "MiniGame_TankRaceSweep",
+	ParcelChangeReasonPermanentMiniGame_ScoreRewardReceive: "PermanentMiniGame_ScoreRewardReceive",
+	ParcelChangeReasonVoiceMail_Read:                       "VoiceMail_Read",
 }
 
 var EnumValuesParcelChangeReason = map[string]ParcelChangeReason{
@@ -709,6 +713,8 @@ var EnumValuesParcelChangeReason = map[string]ParcelChangeReason{
 	"MiniGame_TankRaceEndBattle":           ParcelChangeReasonMiniGame_TankRaceEndBattle,
 	"MiniGame_TankRaceTankLevelUp":         ParcelChangeReasonMiniGame_TankRaceTankLevelUp,
 	"MiniGame_TankRaceSweep":               ParcelChangeReasonMiniGame_TankRaceSweep,
+	"PermanentMiniGame_ScoreRewardReceive": ParcelChangeReasonPermanentMiniGame_ScoreRewardReceive,
+	"VoiceMail_Read":                       ParcelChangeReasonVoiceMail_Read,
 }
 
 func (v ParcelChangeReason) String() string {

@@ -1,0 +1,7 @@
+namespace FlatData;
+
+enum EngraveStage: int {
+    Talent = 0,
+    InnerPsyche = 1,
+    Inherent = 2,
+}

@@ -15,6 +15,7 @@ type EventContentTreasureExcelDto struct {
 	LoopRound           int32  `json:"loop_round"`
 	UsePrefabName       string `json:"use_prefab_name"`
 	TreasureBgImagePath string `json:"treasure_bg_image_path"`
+	IsCertainOpen       bool   `json:"is_certain_open"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -28,6 +29,7 @@ func (t *EventContentTreasureExcelDto) MarshalModel(b *flatbuffers.Builder) flat
 	EventContentTreasureExcelAddLoopRound(b, t.LoopRound)
 	EventContentTreasureExcelAddUsePrefabName(b, usePrefabNameOffset)
 	EventContentTreasureExcelAddTreasureBgImagePath(b, treasureBgImagePathOffset)
+	EventContentTreasureExcelAddIsCertainOpen(b, t.IsCertainOpen)
 	return EventContentTreasureExcelEnd(b)
 }
 
@@ -45,6 +47,7 @@ func (t *EventContentTreasureExcelDto) UnmarshalMessage(e *EventContentTreasureE
 	t.LoopRound = e.LoopRound()
 	t.UsePrefabName = string(e.UsePrefabName())
 	t.TreasureBgImagePath = string(e.TreasureBgImagePath())
+	t.IsCertainOpen = e.IsCertainOpen()
 	return nil
 }
 

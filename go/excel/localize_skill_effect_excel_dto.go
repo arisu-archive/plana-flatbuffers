@@ -10,31 +10,36 @@ import (
 // LocalizeSkillEffectExcelDto represents a FlatBuffers table.
 type LocalizeSkillEffectExcelDto struct {
 	fbsutils.FlatBuffer
-	Key                            uint32              `json:"key"`
-	SkillFilterActivate            bool                `json:"skill_filter_activate"`
-	SkillFilterLogicEffectCategory LogicEffectCategory `json:"skill_filter_logic_effect_category"`
-	IconSpriteName                 string              `json:"icon_sprite_name"`
-	SkillEffectNameKr              string              `json:"skill_effect_name_kr"`
-	SkillEffectNameJp              string              `json:"skill_effect_name_jp"`
-	SkillEffectDescriptionKr       string              `json:"skill_effect_description_kr"`
-	SkillEffectDescriptionJp       string              `json:"skill_effect_description_jp"`
-	SuffixTextKr                   string              `json:"suffix_text_kr"`
-	SuffixTextJp                   string              `json:"suffix_text_jp"`
-	SuffixLabel                    string              `json:"suffix_label"`
-	SharedCharacterParcels         []int64             `json:"shared_character_parcels"`
-	TextFontSizeOverride           float32             `json:"text_font_size_override"`
+	Key                            uint32                `json:"key"`
+	SkillFilterActivate            bool                  `json:"skill_filter_activate"`
+	SkillFilterLogicEffectCategory []LogicEffectCategory `json:"skill_filter_logic_effect_category"`
+	IconSpriteName                 string                `json:"icon_sprite_name"`
+	SkillEffectNameKr              string                `json:"skill_effect_name_kr"`
+	SkillEffectNameJp              string                `json:"skill_effect_name_jp"`
+	SkillEffectDescriptionKr       string                `json:"skill_effect_description_kr"`
+	SkillEffectDescriptionJp       string                `json:"skill_effect_description_jp"`
+	SkillEffectAdditionalDescKr    string                `json:"skill_effect_additional_desc_kr"`
+	SkillEffectAdditionalDescJp    string                `json:"skill_effect_additional_desc_jp"`
+	SkillEffectTypeKey             string                `json:"skill_effect_type_key"`
+	SharedCharacterParcels         []int64               `json:"shared_character_parcels"`
+	TextFontSizeOverride           float32               `json:"text_font_size_override"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
 func (t *LocalizeSkillEffectExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuffers.UOffsetT {
+	LocalizeSkillEffectExcelStartSkillFilterLogicEffectCategoryVector(b, len(t.SkillFilterLogicEffectCategory))
+	for i := len(t.SkillFilterLogicEffectCategory) - 1; i >= 0; i-- {
+		b.PrependInt32(int32(t.SkillFilterLogicEffectCategory[i]))
+	}
+	skillFilterLogicEffectCategoryOffset := b.EndVector(len(t.SkillFilterLogicEffectCategory))
 	iconSpriteNameOffset := b.CreateString(t.IconSpriteName)
 	skillEffectNameKrOffset := b.CreateString(t.SkillEffectNameKr)
 	skillEffectNameJpOffset := b.CreateString(t.SkillEffectNameJp)
 	skillEffectDescriptionKrOffset := b.CreateString(t.SkillEffectDescriptionKr)
 	skillEffectDescriptionJpOffset := b.CreateString(t.SkillEffectDescriptionJp)
-	suffixTextKrOffset := b.CreateString(t.SuffixTextKr)
-	suffixTextJpOffset := b.CreateString(t.SuffixTextJp)
-	suffixLabelOffset := b.CreateString(t.SuffixLabel)
+	skillEffectAdditionalDescKrOffset := b.CreateString(t.SkillEffectAdditionalDescKr)
+	skillEffectAdditionalDescJpOffset := b.CreateString(t.SkillEffectAdditionalDescJp)
+	skillEffectTypeKeyOffset := b.CreateString(t.SkillEffectTypeKey)
 	LocalizeSkillEffectExcelStartSharedCharacterParcelsVector(b, len(t.SharedCharacterParcels))
 	for i := len(t.SharedCharacterParcels) - 1; i >= 0; i-- {
 		b.PrependInt64(t.SharedCharacterParcels[i])
@@ -43,15 +48,15 @@ func (t *LocalizeSkillEffectExcelDto) MarshalModel(b *flatbuffers.Builder) flatb
 	LocalizeSkillEffectExcelStart(b)
 	LocalizeSkillEffectExcelAddKey(b, t.Key)
 	LocalizeSkillEffectExcelAddSkillFilterActivate(b, t.SkillFilterActivate)
-	LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategory(b, t.SkillFilterLogicEffectCategory)
+	LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategory(b, skillFilterLogicEffectCategoryOffset)
 	LocalizeSkillEffectExcelAddIconSpriteName(b, iconSpriteNameOffset)
 	LocalizeSkillEffectExcelAddSkillEffectNameKr(b, skillEffectNameKrOffset)
 	LocalizeSkillEffectExcelAddSkillEffectNameJp(b, skillEffectNameJpOffset)
 	LocalizeSkillEffectExcelAddSkillEffectDescriptionKr(b, skillEffectDescriptionKrOffset)
 	LocalizeSkillEffectExcelAddSkillEffectDescriptionJp(b, skillEffectDescriptionJpOffset)
-	LocalizeSkillEffectExcelAddSuffixTextKr(b, suffixTextKrOffset)
-	LocalizeSkillEffectExcelAddSuffixTextJp(b, suffixTextJpOffset)
-	LocalizeSkillEffectExcelAddSuffixLabel(b, suffixLabelOffset)
+	LocalizeSkillEffectExcelAddSkillEffectAdditionalDescKr(b, skillEffectAdditionalDescKrOffset)
+	LocalizeSkillEffectExcelAddSkillEffectAdditionalDescJp(b, skillEffectAdditionalDescJpOffset)
+	LocalizeSkillEffectExcelAddSkillEffectTypeKey(b, skillEffectTypeKeyOffset)
 	LocalizeSkillEffectExcelAddSharedCharacterParcels(b, sharedCharacterParcelsOffset)
 	LocalizeSkillEffectExcelAddTextFontSizeOverride(b, t.TextFontSizeOverride)
 	return LocalizeSkillEffectExcelEnd(b)
@@ -68,15 +73,18 @@ func (t *LocalizeSkillEffectExcelDto) Marshal() ([]byte, error) {
 func (t *LocalizeSkillEffectExcelDto) UnmarshalMessage(e *LocalizeSkillEffectExcel) error {
 	t.Key = e.Key()
 	t.SkillFilterActivate = e.SkillFilterActivate()
-	t.SkillFilterLogicEffectCategory = e.SkillFilterLogicEffectCategory()
+	t.SkillFilterLogicEffectCategory = make([]LogicEffectCategory, e.SkillFilterLogicEffectCategoryLength())
+	for i := 0; i < e.SkillFilterLogicEffectCategoryLength(); i++ {
+		t.SkillFilterLogicEffectCategory[i] = e.SkillFilterLogicEffectCategory(i)
+	}
 	t.IconSpriteName = string(e.IconSpriteName())
 	t.SkillEffectNameKr = string(e.SkillEffectNameKr())
 	t.SkillEffectNameJp = string(e.SkillEffectNameJp())
 	t.SkillEffectDescriptionKr = string(e.SkillEffectDescriptionKr())
 	t.SkillEffectDescriptionJp = string(e.SkillEffectDescriptionJp())
-	t.SuffixTextKr = string(e.SuffixTextKr())
-	t.SuffixTextJp = string(e.SuffixTextJp())
-	t.SuffixLabel = string(e.SuffixLabel())
+	t.SkillEffectAdditionalDescKr = string(e.SkillEffectAdditionalDescKr())
+	t.SkillEffectAdditionalDescJp = string(e.SkillEffectAdditionalDescJp())
+	t.SkillEffectTypeKey = string(e.SkillEffectTypeKey())
 	t.SharedCharacterParcels = make([]int64, e.SharedCharacterParcelsLength())
 	for i := 0; i < e.SharedCharacterParcelsLength(); i++ {
 		t.SharedCharacterParcels[i] = e.SharedCharacterParcels(i)
