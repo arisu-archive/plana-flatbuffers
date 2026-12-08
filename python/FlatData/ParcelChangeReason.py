@@ -235,3 +235,5 @@ class ParcelChangeReason(object):
     MiniGame_TankRaceEndBattle = 229
     MiniGame_TankRaceTankLevelUp = 230
     MiniGame_TankRaceSweep = 231
+    PermanentMiniGame_ScoreRewardReceive = 232
+    VoiceMail_Read = 233

@@ -94,8 +94,22 @@ class ConstContentsExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
+    # ConstContentsExcel
+    def VoiceMailCharacterCoolTimeDay(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # ConstContentsExcel
+    def PermanentMiniGameInitials(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
 def ConstContentsExcelStart(builder):
-    builder.StartObject(10)
+    builder.StartObject(12)
 
 def Start(builder):
     ConstContentsExcelStart(builder)
@@ -160,6 +174,18 @@ def ConstContentsExcelAddCharacterUsageAggregateCycleInHours(builder, characterU
 def AddCharacterUsageAggregateCycleInHours(builder, characterUsageAggregateCycleInHours):
     ConstContentsExcelAddCharacterUsageAggregateCycleInHours(builder, characterUsageAggregateCycleInHours)
 
+def ConstContentsExcelAddVoiceMailCharacterCoolTimeDay(builder, voiceMailCharacterCoolTimeDay):
+    builder.PrependInt64Slot(10, voiceMailCharacterCoolTimeDay, 0)
+
+def AddVoiceMailCharacterCoolTimeDay(builder, voiceMailCharacterCoolTimeDay):
+    ConstContentsExcelAddVoiceMailCharacterCoolTimeDay(builder, voiceMailCharacterCoolTimeDay)
+
+def ConstContentsExcelAddPermanentMiniGameInitials(builder, permanentMiniGameInitials):
+    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(permanentMiniGameInitials), 0)
+
+def AddPermanentMiniGameInitials(builder, permanentMiniGameInitials):
+    ConstContentsExcelAddPermanentMiniGameInitials(builder, permanentMiniGameInitials)
+
 def ConstContentsExcelEnd(builder):
     return builder.EndObject()
 
@@ -182,6 +208,8 @@ class ConstContentsExcelT(object):
         characterUsageMinAccountSampleCount = 0,
         characterUsageRawDataRetentionInDays = 0,
         characterUsageAggregateCycleInHours = 0,
+        voiceMailCharacterCoolTimeDay = 0,
+        permanentMiniGameInitials = None,
     ):
         self.useSearchFieldOptimize = useSearchFieldOptimize  # type: bool
         self.searchUpdateTime = searchUpdateTime  # type: float
@@ -193,6 +221,8 @@ class ConstContentsExcelT(object):
         self.characterUsageMinAccountSampleCount = characterUsageMinAccountSampleCount  # type: int
         self.characterUsageRawDataRetentionInDays = characterUsageRawDataRetentionInDays  # type: int
         self.characterUsageAggregateCycleInHours = characterUsageAggregateCycleInHours  # type: int
+        self.voiceMailCharacterCoolTimeDay = voiceMailCharacterCoolTimeDay  # type: int
+        self.permanentMiniGameInitials = permanentMiniGameInitials  # type: Optional[str]
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -225,9 +255,13 @@ class ConstContentsExcelT(object):
         self.characterUsageMinAccountSampleCount = constContentsExcel.CharacterUsageMinAccountSampleCount()
         self.characterUsageRawDataRetentionInDays = constContentsExcel.CharacterUsageRawDataRetentionInDays()
         self.characterUsageAggregateCycleInHours = constContentsExcel.CharacterUsageAggregateCycleInHours()
+        self.voiceMailCharacterCoolTimeDay = constContentsExcel.VoiceMailCharacterCoolTimeDay()
+        self.permanentMiniGameInitials = constContentsExcel.PermanentMiniGameInitials()
 
     # ConstContentsExcelT
     def Pack(self, builder):
+        if self.permanentMiniGameInitials is not None:
+            permanentMiniGameInitials = builder.CreateString(self.permanentMiniGameInitials)
         ConstContentsExcelStart(builder)
         ConstContentsExcelAddUseSearchFieldOptimize(builder, self.useSearchFieldOptimize)
         ConstContentsExcelAddSearchUpdateTime(builder, self.searchUpdateTime)
@@ -239,9 +273,12 @@ class ConstContentsExcelT(object):
         ConstContentsExcelAddCharacterUsageMinAccountSampleCount(builder, self.characterUsageMinAccountSampleCount)
         ConstContentsExcelAddCharacterUsageRawDataRetentionInDays(builder, self.characterUsageRawDataRetentionInDays)
         ConstContentsExcelAddCharacterUsageAggregateCycleInHours(builder, self.characterUsageAggregateCycleInHours)
+        ConstContentsExcelAddVoiceMailCharacterCoolTimeDay(builder, self.voiceMailCharacterCoolTimeDay)
+        if self.permanentMiniGameInitials is not None:
+            ConstContentsExcelAddPermanentMiniGameInitials(builder, permanentMiniGameInitials)
         constContentsExcel = ConstContentsExcelEnd(builder)
         return constContentsExcel
 
 # plana-flatbuffer: object-api conversion
 from FlatData._conversion import install_object_api as _install_object_api
-_install_object_api(ConstContentsExcelT, 'ConstContentsExcel', (('searchUpdateTime', 'float32', False), ('lobbyDayTimeFrom', 'int32', False), ('lobbyNightTimeFrom', 'int32', False), ('characterUsageRaidRecentSeason', 'int32', False), ('characterUsageEliminateRaidRecentSeason', 'int32', False), ('characterUsageMinSampleDifficulty', 'int32', False), ('characterUsageMinAccountSampleCount', 'int32', False), ('characterUsageRawDataRetentionInDays', 'int32', False), ('characterUsageAggregateCycleInHours', 'int32', False)))
+_install_object_api(ConstContentsExcelT, 'ConstContentsExcel', (('searchUpdateTime', 'float32', False), ('lobbyDayTimeFrom', 'int32', False), ('lobbyNightTimeFrom', 'int32', False), ('characterUsageRaidRecentSeason', 'int32', False), ('characterUsageEliminateRaidRecentSeason', 'int32', False), ('characterUsageMinSampleDifficulty', 'int32', False), ('characterUsageMinAccountSampleCount', 'int32', False), ('characterUsageRawDataRetentionInDays', 'int32', False), ('characterUsageAggregateCycleInHours', 'int32', False), ('voiceMailCharacterCoolTimeDay', 'int64', False), ('permanentMiniGameInitials', 'string', False)))

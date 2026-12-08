@@ -11,6 +11,7 @@ const (
 	MessagePopupLayoutImageBig        MessagePopupLayout = 1
 	MessagePopupLayoutImageSmall      MessagePopupLayout = 2
 	MessagePopupLayoutUnlockCondition MessagePopupLayout = 3
+	MessagePopupLayoutCheckConfirm    MessagePopupLayout = 4
 )
 
 var EnumNamesMessagePopupLayout = map[MessagePopupLayout]string{
@@ -18,6 +19,7 @@ var EnumNamesMessagePopupLayout = map[MessagePopupLayout]string{
 	MessagePopupLayoutImageBig:        "ImageBig",
 	MessagePopupLayoutImageSmall:      "ImageSmall",
 	MessagePopupLayoutUnlockCondition: "UnlockCondition",
+	MessagePopupLayoutCheckConfirm:    "CheckConfirm",
 }
 
 var EnumValuesMessagePopupLayout = map[string]MessagePopupLayout{
@@ -25,6 +27,7 @@ var EnumValuesMessagePopupLayout = map[string]MessagePopupLayout{
 	"ImageBig":        MessagePopupLayoutImageBig,
 	"ImageSmall":      MessagePopupLayoutImageSmall,
 	"UnlockCondition": MessagePopupLayoutUnlockCondition,
+	"CheckConfirm":    MessagePopupLayoutCheckConfirm,
 }
 
 func (v MessagePopupLayout) String() string {

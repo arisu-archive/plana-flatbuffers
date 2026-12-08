@@ -123,112 +123,133 @@ class MinigameTBGSeasonExcel(object):
         return 0
 
     # MinigameTBGSeasonExcel
-    def EchelonRevivalCostType(self):
+    def SessionUseCostId(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # MinigameTBGSeasonExcel
+    def EchelonRevivalCostType(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
     def EchelonRevivalCostId(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
     def EchelonRevivalCostAmount(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
-
-    # MinigameTBGSeasonExcel
-    def EnemyBossHp(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
-    def EnemyMinionHp(self):
+    def EchelonRevivalSessionCostId(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
-    def AttackDamage(self):
+    def EchelonRevivalSessionCostAmount(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
-    def CriticalAttackDamage(self):
+    def EnemyBossHp(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
-    def RoundItemSelectLimit(self):
+    def EnemyMinionHp(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
-    def InstantClearRound(self):
+    def AttackDamage(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
-    def MaxHp(self):
+    def CriticalAttackDamage(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
-    def MapImagePath(self):
+    def RoundItemSelectLimit(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.String(o + self._tab.Pos)
-        return None
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
 
     # MinigameTBGSeasonExcel
-    def MapNameLocalize(self):
+    def InstantClearRound(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.String(o + self._tab.Pos)
-        return None
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
 
     # MinigameTBGSeasonExcel
-    def StartThemaIndex(self):
+    def MaxHp(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
-    def LoopThemaIndex(self):
+    def MapImagePath(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # MinigameTBGSeasonExcel
+    def MapNameLocalize(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # MinigameTBGSeasonExcel
+    def StartThemaIndex(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # MinigameTBGSeasonExcel
+    def LoopThemaIndex(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
     def MaxDicePlus(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
 def MinigameTBGSeasonExcelStart(builder):
-    builder.StartObject(29)
+    builder.StartObject(32)
 
 def Start(builder):
     MinigameTBGSeasonExcelStart(builder)
@@ -317,92 +338,110 @@ def MinigameTBGSeasonExcelAddEventUseCostId(builder, eventUseCostId):
 def AddEventUseCostId(builder, eventUseCostId):
     MinigameTBGSeasonExcelAddEventUseCostId(builder, eventUseCostId)
 
+def MinigameTBGSeasonExcelAddSessionUseCostId(builder, sessionUseCostId):
+    builder.PrependInt64Slot(14, sessionUseCostId, 0)
+
+def AddSessionUseCostId(builder, sessionUseCostId):
+    MinigameTBGSeasonExcelAddSessionUseCostId(builder, sessionUseCostId)
+
 def MinigameTBGSeasonExcelAddEchelonRevivalCostType(builder, echelonRevivalCostType):
-    builder.PrependInt32Slot(14, echelonRevivalCostType, 0)
+    builder.PrependInt32Slot(15, echelonRevivalCostType, 0)
 
 def AddEchelonRevivalCostType(builder, echelonRevivalCostType):
     MinigameTBGSeasonExcelAddEchelonRevivalCostType(builder, echelonRevivalCostType)
 
 def MinigameTBGSeasonExcelAddEchelonRevivalCostId(builder, echelonRevivalCostId):
-    builder.PrependInt64Slot(15, echelonRevivalCostId, 0)
+    builder.PrependInt64Slot(16, echelonRevivalCostId, 0)
 
 def AddEchelonRevivalCostId(builder, echelonRevivalCostId):
     MinigameTBGSeasonExcelAddEchelonRevivalCostId(builder, echelonRevivalCostId)
 
 def MinigameTBGSeasonExcelAddEchelonRevivalCostAmount(builder, echelonRevivalCostAmount):
-    builder.PrependInt32Slot(16, echelonRevivalCostAmount, 0)
+    builder.PrependInt32Slot(17, echelonRevivalCostAmount, 0)
 
 def AddEchelonRevivalCostAmount(builder, echelonRevivalCostAmount):
     MinigameTBGSeasonExcelAddEchelonRevivalCostAmount(builder, echelonRevivalCostAmount)
 
+def MinigameTBGSeasonExcelAddEchelonRevivalSessionCostId(builder, echelonRevivalSessionCostId):
+    builder.PrependInt64Slot(18, echelonRevivalSessionCostId, 0)
+
+def AddEchelonRevivalSessionCostId(builder, echelonRevivalSessionCostId):
+    MinigameTBGSeasonExcelAddEchelonRevivalSessionCostId(builder, echelonRevivalSessionCostId)
+
+def MinigameTBGSeasonExcelAddEchelonRevivalSessionCostAmount(builder, echelonRevivalSessionCostAmount):
+    builder.PrependInt32Slot(19, echelonRevivalSessionCostAmount, 0)
+
+def AddEchelonRevivalSessionCostAmount(builder, echelonRevivalSessionCostAmount):
+    MinigameTBGSeasonExcelAddEchelonRevivalSessionCostAmount(builder, echelonRevivalSessionCostAmount)
+
 def MinigameTBGSeasonExcelAddEnemyBossHp(builder, enemyBossHp):
-    builder.PrependInt32Slot(17, enemyBossHp, 0)
+    builder.PrependInt32Slot(20, enemyBossHp, 0)
 
 def AddEnemyBossHp(builder, enemyBossHp):
     MinigameTBGSeasonExcelAddEnemyBossHp(builder, enemyBossHp)
 
 def MinigameTBGSeasonExcelAddEnemyMinionHp(builder, enemyMinionHp):
-    builder.PrependInt32Slot(18, enemyMinionHp, 0)
+    builder.PrependInt32Slot(21, enemyMinionHp, 0)
 
 def AddEnemyMinionHp(builder, enemyMinionHp):
     MinigameTBGSeasonExcelAddEnemyMinionHp(builder, enemyMinionHp)
 
 def MinigameTBGSeasonExcelAddAttackDamage(builder, attackDamage):
-    builder.PrependInt32Slot(19, attackDamage, 0)
+    builder.PrependInt32Slot(22, attackDamage, 0)
 
 def AddAttackDamage(builder, attackDamage):
     MinigameTBGSeasonExcelAddAttackDamage(builder, attackDamage)
 
 def MinigameTBGSeasonExcelAddCriticalAttackDamage(builder, criticalAttackDamage):
-    builder.PrependInt32Slot(20, criticalAttackDamage, 0)
+    builder.PrependInt32Slot(23, criticalAttackDamage, 0)
 
 def AddCriticalAttackDamage(builder, criticalAttackDamage):
     MinigameTBGSeasonExcelAddCriticalAttackDamage(builder, criticalAttackDamage)
 
 def MinigameTBGSeasonExcelAddRoundItemSelectLimit(builder, roundItemSelectLimit):
-    builder.PrependInt32Slot(21, roundItemSelectLimit, 0)
+    builder.PrependInt32Slot(24, roundItemSelectLimit, 0)
 
 def AddRoundItemSelectLimit(builder, roundItemSelectLimit):
     MinigameTBGSeasonExcelAddRoundItemSelectLimit(builder, roundItemSelectLimit)
 
 def MinigameTBGSeasonExcelAddInstantClearRound(builder, instantClearRound):
-    builder.PrependInt32Slot(22, instantClearRound, 0)
+    builder.PrependInt32Slot(25, instantClearRound, 0)
 
 def AddInstantClearRound(builder, instantClearRound):
     MinigameTBGSeasonExcelAddInstantClearRound(builder, instantClearRound)
 
 def MinigameTBGSeasonExcelAddMaxHp(builder, maxHp):
-    builder.PrependInt32Slot(23, maxHp, 0)
+    builder.PrependInt32Slot(26, maxHp, 0)
 
 def AddMaxHp(builder, maxHp):
     MinigameTBGSeasonExcelAddMaxHp(builder, maxHp)
 
 def MinigameTBGSeasonExcelAddMapImagePath(builder, mapImagePath):
-    builder.PrependUOffsetTRelativeSlot(24, flatbuffers.number_types.UOffsetTFlags.py_type(mapImagePath), 0)
+    builder.PrependUOffsetTRelativeSlot(27, flatbuffers.number_types.UOffsetTFlags.py_type(mapImagePath), 0)
 
 def AddMapImagePath(builder, mapImagePath):
     MinigameTBGSeasonExcelAddMapImagePath(builder, mapImagePath)
 
 def MinigameTBGSeasonExcelAddMapNameLocalize(builder, mapNameLocalize):
-    builder.PrependUOffsetTRelativeSlot(25, flatbuffers.number_types.UOffsetTFlags.py_type(mapNameLocalize), 0)
+    builder.PrependUOffsetTRelativeSlot(28, flatbuffers.number_types.UOffsetTFlags.py_type(mapNameLocalize), 0)
 
 def AddMapNameLocalize(builder, mapNameLocalize):
     MinigameTBGSeasonExcelAddMapNameLocalize(builder, mapNameLocalize)
 
 def MinigameTBGSeasonExcelAddStartThemaIndex(builder, startThemaIndex):
-    builder.PrependInt32Slot(26, startThemaIndex, 0)
+    builder.PrependInt32Slot(29, startThemaIndex, 0)
 
 def AddStartThemaIndex(builder, startThemaIndex):
     MinigameTBGSeasonExcelAddStartThemaIndex(builder, startThemaIndex)
 
 def MinigameTBGSeasonExcelAddLoopThemaIndex(builder, loopThemaIndex):
-    builder.PrependInt32Slot(27, loopThemaIndex, 0)
+    builder.PrependInt32Slot(30, loopThemaIndex, 0)
 
 def AddLoopThemaIndex(builder, loopThemaIndex):
     MinigameTBGSeasonExcelAddLoopThemaIndex(builder, loopThemaIndex)
 
 def MinigameTBGSeasonExcelAddMaxDicePlus(builder, maxDicePlus):
-    builder.PrependInt32Slot(28, maxDicePlus, 0)
+    builder.PrependInt32Slot(31, maxDicePlus, 0)
 
 def AddMaxDicePlus(builder, maxDicePlus):
     MinigameTBGSeasonExcelAddMaxDicePlus(builder, maxDicePlus)
@@ -433,9 +472,12 @@ class MinigameTBGSeasonExcelT(object):
         echelonSlot4Portrait = None,
         eventUseCostType = 0,
         eventUseCostId = 0,
+        sessionUseCostId = 0,
         echelonRevivalCostType = 0,
         echelonRevivalCostId = 0,
         echelonRevivalCostAmount = 0,
+        echelonRevivalSessionCostId = 0,
+        echelonRevivalSessionCostAmount = 0,
         enemyBossHp = 0,
         enemyMinionHp = 0,
         attackDamage = 0,
@@ -463,9 +505,12 @@ class MinigameTBGSeasonExcelT(object):
         self.echelonSlot4Portrait = echelonSlot4Portrait  # type: Optional[str]
         self.eventUseCostType = eventUseCostType  # type: int
         self.eventUseCostId = eventUseCostId  # type: int
+        self.sessionUseCostId = sessionUseCostId  # type: int
         self.echelonRevivalCostType = echelonRevivalCostType  # type: int
         self.echelonRevivalCostId = echelonRevivalCostId  # type: int
         self.echelonRevivalCostAmount = echelonRevivalCostAmount  # type: int
+        self.echelonRevivalSessionCostId = echelonRevivalSessionCostId  # type: int
+        self.echelonRevivalSessionCostAmount = echelonRevivalSessionCostAmount  # type: int
         self.enemyBossHp = enemyBossHp  # type: int
         self.enemyMinionHp = enemyMinionHp  # type: int
         self.attackDamage = attackDamage  # type: int
@@ -514,9 +559,12 @@ class MinigameTBGSeasonExcelT(object):
         self.echelonSlot4Portrait = minigameTbgseasonExcel.EchelonSlot4Portrait()
         self.eventUseCostType = minigameTbgseasonExcel.EventUseCostType()
         self.eventUseCostId = minigameTbgseasonExcel.EventUseCostId()
+        self.sessionUseCostId = minigameTbgseasonExcel.SessionUseCostId()
         self.echelonRevivalCostType = minigameTbgseasonExcel.EchelonRevivalCostType()
         self.echelonRevivalCostId = minigameTbgseasonExcel.EchelonRevivalCostId()
         self.echelonRevivalCostAmount = minigameTbgseasonExcel.EchelonRevivalCostAmount()
+        self.echelonRevivalSessionCostId = minigameTbgseasonExcel.EchelonRevivalSessionCostId()
+        self.echelonRevivalSessionCostAmount = minigameTbgseasonExcel.EchelonRevivalSessionCostAmount()
         self.enemyBossHp = minigameTbgseasonExcel.EnemyBossHp()
         self.enemyMinionHp = minigameTbgseasonExcel.EnemyMinionHp()
         self.attackDamage = minigameTbgseasonExcel.AttackDamage()
@@ -563,9 +611,12 @@ class MinigameTBGSeasonExcelT(object):
             MinigameTBGSeasonExcelAddEchelonSlot4Portrait(builder, echelonSlot4Portrait)
         MinigameTBGSeasonExcelAddEventUseCostType(builder, self.eventUseCostType)
         MinigameTBGSeasonExcelAddEventUseCostId(builder, self.eventUseCostId)
+        MinigameTBGSeasonExcelAddSessionUseCostId(builder, self.sessionUseCostId)
         MinigameTBGSeasonExcelAddEchelonRevivalCostType(builder, self.echelonRevivalCostType)
         MinigameTBGSeasonExcelAddEchelonRevivalCostId(builder, self.echelonRevivalCostId)
         MinigameTBGSeasonExcelAddEchelonRevivalCostAmount(builder, self.echelonRevivalCostAmount)
+        MinigameTBGSeasonExcelAddEchelonRevivalSessionCostId(builder, self.echelonRevivalSessionCostId)
+        MinigameTBGSeasonExcelAddEchelonRevivalSessionCostAmount(builder, self.echelonRevivalSessionCostAmount)
         MinigameTBGSeasonExcelAddEnemyBossHp(builder, self.enemyBossHp)
         MinigameTBGSeasonExcelAddEnemyMinionHp(builder, self.enemyMinionHp)
         MinigameTBGSeasonExcelAddAttackDamage(builder, self.attackDamage)

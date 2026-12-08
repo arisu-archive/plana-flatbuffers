@@ -147,8 +147,22 @@ class EventContentTreasureRoundExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
+    # EventContentTreasureRoundExcel
+    def CertainOpenGoodsId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # EventContentTreasureRoundExcel
+    def CertainOpenChargeCount(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
 def EventContentTreasureRoundExcelStart(builder):
-    builder.StartObject(9)
+    builder.StartObject(11)
 
 def Start(builder):
     EventContentTreasureRoundExcelStart(builder)
@@ -225,6 +239,18 @@ def EventContentTreasureRoundExcelAddTreasureCellImagePath(builder, treasureCell
 def AddTreasureCellImagePath(builder, treasureCellImagePath):
     EventContentTreasureRoundExcelAddTreasureCellImagePath(builder, treasureCellImagePath)
 
+def EventContentTreasureRoundExcelAddCertainOpenGoodsId(builder, certainOpenGoodsId):
+    builder.PrependInt64Slot(9, certainOpenGoodsId, 0)
+
+def AddCertainOpenGoodsId(builder, certainOpenGoodsId):
+    EventContentTreasureRoundExcelAddCertainOpenGoodsId(builder, certainOpenGoodsId)
+
+def EventContentTreasureRoundExcelAddCertainOpenChargeCount(builder, certainOpenChargeCount):
+    builder.PrependInt32Slot(10, certainOpenChargeCount, 0)
+
+def AddCertainOpenChargeCount(builder, certainOpenChargeCount):
+    EventContentTreasureRoundExcelAddCertainOpenChargeCount(builder, certainOpenChargeCount)
+
 def EventContentTreasureRoundExcelEnd(builder):
     return builder.EndObject()
 
@@ -250,6 +276,8 @@ class EventContentTreasureRoundExcelT(object):
         rewardId = None,
         rewardAmount = None,
         treasureCellImagePath = None,
+        certainOpenGoodsId = 0,
+        certainOpenChargeCount = 0,
     ):
         self.eventContentId = eventContentId  # type: int
         self.treasureRound = treasureRound  # type: int
@@ -260,6 +288,8 @@ class EventContentTreasureRoundExcelT(object):
         self.rewardId = rewardId  # type: Optional[List[int]]
         self.rewardAmount = rewardAmount  # type: Optional[List[int]]
         self.treasureCellImagePath = treasureCellImagePath  # type: Optional[str]
+        self.certainOpenGoodsId = certainOpenGoodsId  # type: int
+        self.certainOpenChargeCount = certainOpenChargeCount  # type: int
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -309,6 +339,8 @@ class EventContentTreasureRoundExcelT(object):
             else:
                 self.rewardAmount = eventContentTreasureRoundExcel.RewardAmountAsNumpy()
         self.treasureCellImagePath = eventContentTreasureRoundExcel.TreasureCellImagePath()
+        self.certainOpenGoodsId = eventContentTreasureRoundExcel.CertainOpenGoodsId()
+        self.certainOpenChargeCount = eventContentTreasureRoundExcel.CertainOpenChargeCount()
 
     # EventContentTreasureRoundExcelT
     def Pack(self, builder):
@@ -352,5 +384,7 @@ class EventContentTreasureRoundExcelT(object):
             EventContentTreasureRoundExcelAddRewardAmount(builder, rewardAmount)
         if self.treasureCellImagePath is not None:
             EventContentTreasureRoundExcelAddTreasureCellImagePath(builder, treasureCellImagePath)
+        EventContentTreasureRoundExcelAddCertainOpenGoodsId(builder, self.certainOpenGoodsId)
+        EventContentTreasureRoundExcelAddCertainOpenChargeCount(builder, self.certainOpenChargeCount)
         eventContentTreasureRoundExcel = EventContentTreasureRoundExcelEnd(builder)
         return eventContentTreasureRoundExcel

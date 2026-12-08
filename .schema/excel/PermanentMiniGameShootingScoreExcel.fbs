@@ -1,0 +1,12 @@
+namespace MX.Data.Excel;
+
+table PermanentMiniGameShootingScoreExcel {
+    permanent_event_content_id: long;
+    difficulty_score_normal: long;
+    difficulty_score_hard: long;
+    difficulty_score_free: long;
+    time_max_score: long;
+    per_sec_minus_score: long;
+}
+
+root_type PermanentMiniGameShootingScoreExcel;

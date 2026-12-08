@@ -13,4 +13,6 @@ table ConstContentsExcel {
     character_usage_min_account_sample_count: int;
     character_usage_raw_data_retention_in_days: int;
     character_usage_aggregate_cycle_in_hours: int;
+    voice_mail_character_cool_time_day: long;
+    permanent_mini_game_initials: string;
 }

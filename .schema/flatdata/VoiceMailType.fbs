@@ -1,0 +1,6 @@
+namespace FlatData;
+
+enum VoiceMailType: int {
+    Normal = 0,
+    Favor = 1,
+}

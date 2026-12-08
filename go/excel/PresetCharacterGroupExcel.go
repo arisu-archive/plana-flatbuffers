@@ -471,44 +471,8 @@ func (rcv *PresetCharacterGroupExcel) MutateEngraveSpecialNodeIndices(j int, n i
 	return false
 }
 
-func (rcv *PresetCharacterGroupExcel) EngraveLevelEgo() int32 {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(74))
-	if o != 0 {
-		return rcv._tab.GetInt32(o + rcv._tab.Pos)
-	}
-	return 0
-}
-
-func (rcv *PresetCharacterGroupExcel) MutateEngraveLevelEgo(n int32) bool {
-	return rcv._tab.MutateInt32Slot(74, n)
-}
-
-func (rcv *PresetCharacterGroupExcel) EngraveLevelConscious() int32 {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(76))
-	if o != 0 {
-		return rcv._tab.GetInt32(o + rcv._tab.Pos)
-	}
-	return 0
-}
-
-func (rcv *PresetCharacterGroupExcel) MutateEngraveLevelConscious(n int32) bool {
-	return rcv._tab.MutateInt32Slot(76, n)
-}
-
-func (rcv *PresetCharacterGroupExcel) EngraveLevelUnconscious() int32 {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(78))
-	if o != 0 {
-		return rcv._tab.GetInt32(o + rcv._tab.Pos)
-	}
-	return 0
-}
-
-func (rcv *PresetCharacterGroupExcel) MutateEngraveLevelUnconscious(n int32) bool {
-	return rcv._tab.MutateInt32Slot(78, n)
-}
-
 func PresetCharacterGroupExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(38)
+	builder.StartObject(35)
 }
 func PresetCharacterGroupExcelAddPresetCharacterGroupId(builder *flatbuffers.Builder, presetCharacterGroupId int64) {
 	builder.PrependInt64Slot(0, presetCharacterGroupId, 0)
@@ -617,15 +581,6 @@ func PresetCharacterGroupExcelAddEngraveSpecialNodeIndices(builder *flatbuffers.
 }
 func PresetCharacterGroupExcelStartEngraveSpecialNodeIndicesVector(builder *flatbuffers.Builder, numElems int) flatbuffers.UOffsetT {
 	return builder.StartVector(4, numElems, 4)
-}
-func PresetCharacterGroupExcelAddEngraveLevelEgo(builder *flatbuffers.Builder, engraveLevelEgo int32) {
-	builder.PrependInt32Slot(35, engraveLevelEgo, 0)
-}
-func PresetCharacterGroupExcelAddEngraveLevelConscious(builder *flatbuffers.Builder, engraveLevelConscious int32) {
-	builder.PrependInt32Slot(36, engraveLevelConscious, 0)
-}
-func PresetCharacterGroupExcelAddEngraveLevelUnconscious(builder *flatbuffers.Builder, engraveLevelUnconscious int32) {
-	builder.PrependInt32Slot(37, engraveLevelUnconscious, 0)
 }
 func PresetCharacterGroupExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

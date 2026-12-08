@@ -1,0 +1,35 @@
+include "EventContentType.fbs";
+
+namespace MX.Data.Excel;
+
+table PermanentMiniGameExcel {
+    event_content_group_id: long;
+    original_event_content_id: long;
+    permanent_event_content_id: long;
+    event_content_type: EventContentType;
+    display_order: long;
+    score_reward_group_id: long;
+    session_cost_currency_icon: string;
+    session_cost_localize_etc_id: uint;
+    session_cost_id: long;
+    session_cost_amount: int;
+    mini_game_image: string;
+    mini_game_enter_button_image: string;
+    localize_title: uint;
+    localize_desc: uint;
+    spoiler_condition_scenario_group_id: long;
+    spoiler_popup_title: uint;
+    spoiler_popup_description: uint;
+    rank_name1: string;
+    rank_score1: long;
+    rank_name2: string;
+    rank_score2: long;
+    rank_name3: string;
+    rank_score3: long;
+    rank_name4: string;
+    rank_score4: long;
+    rank_name5: string;
+    rank_score5: long;
+}
+
+root_type PermanentMiniGameExcel;

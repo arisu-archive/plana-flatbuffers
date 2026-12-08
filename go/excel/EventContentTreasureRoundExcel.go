@@ -187,8 +187,32 @@ func (rcv *EventContentTreasureRoundExcel) TreasureCellImagePath() []byte {
 	return nil
 }
 
+func (rcv *EventContentTreasureRoundExcel) CertainOpenGoodsId() int64 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(22))
+	if o != 0 {
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *EventContentTreasureRoundExcel) MutateCertainOpenGoodsId(n int64) bool {
+	return rcv._tab.MutateInt64Slot(22, n)
+}
+
+func (rcv *EventContentTreasureRoundExcel) CertainOpenChargeCount() int32 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(24))
+	if o != 0 {
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *EventContentTreasureRoundExcel) MutateCertainOpenChargeCount(n int32) bool {
+	return rcv._tab.MutateInt32Slot(24, n)
+}
+
 func EventContentTreasureRoundExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(9)
+	builder.StartObject(11)
 }
 func EventContentTreasureRoundExcelAddEventContentId(builder *flatbuffers.Builder, eventContentId int64) {
 	builder.PrependInt64Slot(0, eventContentId, 0)
@@ -225,6 +249,12 @@ func EventContentTreasureRoundExcelStartRewardAmountVector(builder *flatbuffers.
 }
 func EventContentTreasureRoundExcelAddTreasureCellImagePath(builder *flatbuffers.Builder, treasureCellImagePath flatbuffers.UOffsetT) {
 	builder.PrependUOffsetTSlot(8, flatbuffers.UOffsetT(treasureCellImagePath), 0)
+}
+func EventContentTreasureRoundExcelAddCertainOpenGoodsId(builder *flatbuffers.Builder, certainOpenGoodsId int64) {
+	builder.PrependInt64Slot(9, certainOpenGoodsId, 0)
+}
+func EventContentTreasureRoundExcelAddCertainOpenChargeCount(builder *flatbuffers.Builder, certainOpenChargeCount int32) {
+	builder.PrependInt32Slot(10, certainOpenChargeCount, 0)
 }
 func EventContentTreasureRoundExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

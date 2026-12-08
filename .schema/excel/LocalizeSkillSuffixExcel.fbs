@@ -1,0 +1,10 @@
+namespace MX.Data.Excel;
+
+table LocalizeSkillSuffixExcel {
+    key: uint;
+    suffix_description_kr: string;
+    suffix_description_jp: string;
+    suffix_label: string;
+}
+
+root_type LocalizeSkillSuffixExcel;

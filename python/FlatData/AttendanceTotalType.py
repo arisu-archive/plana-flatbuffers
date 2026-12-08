@@ -8,3 +8,4 @@ class AttendanceTotalType(object):
     DailyRecord = 2
     SeasonRecord = 3
     StreakRecord = 4
+    GlobalAttendance = 5

@@ -289,29 +289,8 @@ class PresetCharacterGroupExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         return o == 0
 
-    # PresetCharacterGroupExcel
-    def EngraveLevelEgo(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
-
-    # PresetCharacterGroupExcel
-    def EngraveLevelConscious(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(76))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
-
-    # PresetCharacterGroupExcel
-    def EngraveLevelUnconscious(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(78))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
-
 def PresetCharacterGroupExcelStart(builder):
-    builder.StartObject(38)
+    builder.StartObject(35)
 
 def Start(builder):
     PresetCharacterGroupExcelStart(builder)
@@ -532,24 +511,6 @@ def PresetCharacterGroupExcelStartEngraveSpecialNodeIndicesVector(builder, numEl
 def StartEngraveSpecialNodeIndicesVector(builder, numElems):
     return PresetCharacterGroupExcelStartEngraveSpecialNodeIndicesVector(builder, numElems)
 
-def PresetCharacterGroupExcelAddEngraveLevelEgo(builder, engraveLevelEgo):
-    builder.PrependInt32Slot(35, engraveLevelEgo, 0)
-
-def AddEngraveLevelEgo(builder, engraveLevelEgo):
-    PresetCharacterGroupExcelAddEngraveLevelEgo(builder, engraveLevelEgo)
-
-def PresetCharacterGroupExcelAddEngraveLevelConscious(builder, engraveLevelConscious):
-    builder.PrependInt32Slot(36, engraveLevelConscious, 0)
-
-def AddEngraveLevelConscious(builder, engraveLevelConscious):
-    PresetCharacterGroupExcelAddEngraveLevelConscious(builder, engraveLevelConscious)
-
-def PresetCharacterGroupExcelAddEngraveLevelUnconscious(builder, engraveLevelUnconscious):
-    builder.PrependInt32Slot(37, engraveLevelUnconscious, 0)
-
-def AddEngraveLevelUnconscious(builder, engraveLevelUnconscious):
-    PresetCharacterGroupExcelAddEngraveLevelUnconscious(builder, engraveLevelUnconscious)
-
 def PresetCharacterGroupExcelEnd(builder):
     return builder.EndObject()
 
@@ -601,9 +562,6 @@ class PresetCharacterGroupExcelT(object):
         potentialLevel03 = 0,
         engraveNormalNodeIndex = 0,
         engraveSpecialNodeIndices = None,
-        engraveLevelEgo = 0,
-        engraveLevelConscious = 0,
-        engraveLevelUnconscious = 0,
     ):
         self.presetCharacterGroupId = presetCharacterGroupId  # type: int
         self.getPresetType = getPresetType  # type: Optional[str]
@@ -640,9 +598,6 @@ class PresetCharacterGroupExcelT(object):
         self.potentialLevel03 = potentialLevel03  # type: int
         self.engraveNormalNodeIndex = engraveNormalNodeIndex  # type: int
         self.engraveSpecialNodeIndices = engraveSpecialNodeIndices  # type: Optional[List[int]]
-        self.engraveLevelEgo = engraveLevelEgo  # type: int
-        self.engraveLevelConscious = engraveLevelConscious  # type: int
-        self.engraveLevelUnconscious = engraveLevelUnconscious  # type: int
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -706,9 +661,6 @@ class PresetCharacterGroupExcelT(object):
                     self.engraveSpecialNodeIndices.append(presetCharacterGroupExcel.EngraveSpecialNodeIndices(i))
             else:
                 self.engraveSpecialNodeIndices = presetCharacterGroupExcel.EngraveSpecialNodeIndicesAsNumpy()
-        self.engraveLevelEgo = presetCharacterGroupExcel.EngraveLevelEgo()
-        self.engraveLevelConscious = presetCharacterGroupExcel.EngraveLevelConscious()
-        self.engraveLevelUnconscious = presetCharacterGroupExcel.EngraveLevelUnconscious()
 
     # PresetCharacterGroupExcelT
     def Pack(self, builder):
@@ -760,8 +712,5 @@ class PresetCharacterGroupExcelT(object):
         PresetCharacterGroupExcelAddEngraveNormalNodeIndex(builder, self.engraveNormalNodeIndex)
         if self.engraveSpecialNodeIndices is not None:
             PresetCharacterGroupExcelAddEngraveSpecialNodeIndices(builder, engraveSpecialNodeIndices)
-        PresetCharacterGroupExcelAddEngraveLevelEgo(builder, self.engraveLevelEgo)
-        PresetCharacterGroupExcelAddEngraveLevelConscious(builder, self.engraveLevelConscious)
-        PresetCharacterGroupExcelAddEngraveLevelUnconscious(builder, self.engraveLevelUnconscious)
         presetCharacterGroupExcel = PresetCharacterGroupExcelEnd(builder)
         return presetCharacterGroupExcel

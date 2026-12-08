@@ -12,6 +12,7 @@ const (
 	EventContentReleaseTypeMainStory               EventContentReleaseType = 2
 	EventContentReleaseTypePermanentSpecialOperate EventContentReleaseType = 3
 	EventContentReleaseTypePermanentConquest       EventContentReleaseType = 4
+	EventContentReleaseTypePermanentMiniGame       EventContentReleaseType = 5
 )
 
 var EnumNamesEventContentReleaseType = map[EventContentReleaseType]string{
@@ -20,6 +21,7 @@ var EnumNamesEventContentReleaseType = map[EventContentReleaseType]string{
 	EventContentReleaseTypeMainStory:               "MainStory",
 	EventContentReleaseTypePermanentSpecialOperate: "PermanentSpecialOperate",
 	EventContentReleaseTypePermanentConquest:       "PermanentConquest",
+	EventContentReleaseTypePermanentMiniGame:       "PermanentMiniGame",
 }
 
 var EnumValuesEventContentReleaseType = map[string]EventContentReleaseType{
@@ -28,6 +30,7 @@ var EnumValuesEventContentReleaseType = map[string]EventContentReleaseType{
 	"MainStory":               EventContentReleaseTypeMainStory,
 	"PermanentSpecialOperate": EventContentReleaseTypePermanentSpecialOperate,
 	"PermanentConquest":       EventContentReleaseTypePermanentConquest,
+	"PermanentMiniGame":       EventContentReleaseTypePermanentMiniGame,
 }
 
 func (v EventContentReleaseType) String() string {

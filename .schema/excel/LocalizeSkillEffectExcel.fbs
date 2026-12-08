@@ -5,15 +5,15 @@ namespace MX.Data.Excel;
 table LocalizeSkillEffectExcel {
     key: uint;
     skill_filter_activate: bool;
-    skill_filter_logic_effect_category: LogicEffectCategory;
+    skill_filter_logic_effect_category: [LogicEffectCategory];
     icon_sprite_name: string;
     skill_effect_name_kr: string;
     skill_effect_name_jp: string;
     skill_effect_description_kr: string;
     skill_effect_description_jp: string;
-    suffix_text_kr: string;
-    suffix_text_jp: string;
-    suffix_label: string;
+    skill_effect_additional_desc_kr: string;
+    skill_effect_additional_desc_jp: string;
+    skill_effect_type_key: string;
     shared_character_parcels: [long];
     text_font_size_override: float;
 }

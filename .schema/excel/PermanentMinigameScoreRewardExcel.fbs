@@ -1,0 +1,16 @@
+include "ParcelType.fbs";
+
+namespace MX.Data.Excel;
+
+table PermanentMinigameScoreRewardExcel {
+    score_reward_group_id: long;
+    id: long;
+    score_start: long;
+    score_end: long;
+    tier: int;
+    reward_parcel_type: ParcelType;
+    reward_parcel_unique_id: [long];
+    reward_parcel_amount: [long];
+}
+
+root_type PermanentMinigameScoreRewardExcel;

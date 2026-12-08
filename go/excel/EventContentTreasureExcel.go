@@ -89,8 +89,20 @@ func (rcv *EventContentTreasureExcel) TreasureBgImagePath() []byte {
 	return nil
 }
 
+func (rcv *EventContentTreasureExcel) IsCertainOpen() bool {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(14))
+	if o != 0 {
+		return rcv._tab.GetBool(o + rcv._tab.Pos)
+	}
+	return false
+}
+
+func (rcv *EventContentTreasureExcel) MutateIsCertainOpen(n bool) bool {
+	return rcv._tab.MutateBoolSlot(14, n)
+}
+
 func EventContentTreasureExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(5)
+	builder.StartObject(6)
 }
 func EventContentTreasureExcelAddEventContentId(builder *flatbuffers.Builder, eventContentId int64) {
 	builder.PrependInt64Slot(0, eventContentId, 0)
@@ -106,6 +118,9 @@ func EventContentTreasureExcelAddUsePrefabName(builder *flatbuffers.Builder, use
 }
 func EventContentTreasureExcelAddTreasureBgImagePath(builder *flatbuffers.Builder, treasureBgImagePath flatbuffers.UOffsetT) {
 	builder.PrependUOffsetTSlot(4, flatbuffers.UOffsetT(treasureBgImagePath), 0)
+}
+func EventContentTreasureExcelAddIsCertainOpen(builder *flatbuffers.Builder, isCertainOpen bool) {
+	builder.PrependBoolSlot(5, isCertainOpen, false)
 }
 func EventContentTreasureExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

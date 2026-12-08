@@ -39,11 +39,31 @@ class LocalizeSkillEffectExcel(object):
         return False
 
     # LocalizeSkillEffectExcel
-    def SkillFilterLogicEffectCategory(self):
+    def SkillFilterLogicEffectCategory(self, j):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            a = self._tab.Vector(o)
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
         return 0
+
+    # LocalizeSkillEffectExcel
+    def SkillFilterLogicEffectCategoryAsNumpy(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        if o != 0:
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+        return 0
+
+    # LocalizeSkillEffectExcel
+    def SkillFilterLogicEffectCategoryLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # LocalizeSkillEffectExcel
+    def SkillFilterLogicEffectCategoryIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        return o == 0
 
     # LocalizeSkillEffectExcel
     def IconSpriteName(self):
@@ -81,21 +101,21 @@ class LocalizeSkillEffectExcel(object):
         return None
 
     # LocalizeSkillEffectExcel
-    def SuffixTextKr(self):
+    def SkillEffectAdditionalDescKr(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # LocalizeSkillEffectExcel
-    def SuffixTextJp(self):
+    def SkillEffectAdditionalDescJp(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # LocalizeSkillEffectExcel
-    def SuffixLabel(self):
+    def SkillEffectTypeKey(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
@@ -154,10 +174,16 @@ def AddSkillFilterActivate(builder, skillFilterActivate):
     LocalizeSkillEffectExcelAddSkillFilterActivate(builder, skillFilterActivate)
 
 def LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategory(builder, skillFilterLogicEffectCategory):
-    builder.PrependInt32Slot(2, skillFilterLogicEffectCategory, 0)
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(skillFilterLogicEffectCategory), 0)
 
 def AddSkillFilterLogicEffectCategory(builder, skillFilterLogicEffectCategory):
     LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategory(builder, skillFilterLogicEffectCategory)
+
+def LocalizeSkillEffectExcelStartSkillFilterLogicEffectCategoryVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartSkillFilterLogicEffectCategoryVector(builder, numElems):
+    return LocalizeSkillEffectExcelStartSkillFilterLogicEffectCategoryVector(builder, numElems)
 
 def LocalizeSkillEffectExcelAddIconSpriteName(builder, iconSpriteName):
     builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(iconSpriteName), 0)
@@ -189,23 +215,23 @@ def LocalizeSkillEffectExcelAddSkillEffectDescriptionJp(builder, skillEffectDesc
 def AddSkillEffectDescriptionJp(builder, skillEffectDescriptionJp):
     LocalizeSkillEffectExcelAddSkillEffectDescriptionJp(builder, skillEffectDescriptionJp)
 
-def LocalizeSkillEffectExcelAddSuffixTextKr(builder, suffixTextKr):
-    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(suffixTextKr), 0)
+def LocalizeSkillEffectExcelAddSkillEffectAdditionalDescKr(builder, skillEffectAdditionalDescKr):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectAdditionalDescKr), 0)
 
-def AddSuffixTextKr(builder, suffixTextKr):
-    LocalizeSkillEffectExcelAddSuffixTextKr(builder, suffixTextKr)
+def AddSkillEffectAdditionalDescKr(builder, skillEffectAdditionalDescKr):
+    LocalizeSkillEffectExcelAddSkillEffectAdditionalDescKr(builder, skillEffectAdditionalDescKr)
 
-def LocalizeSkillEffectExcelAddSuffixTextJp(builder, suffixTextJp):
-    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(suffixTextJp), 0)
+def LocalizeSkillEffectExcelAddSkillEffectAdditionalDescJp(builder, skillEffectAdditionalDescJp):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectAdditionalDescJp), 0)
 
-def AddSuffixTextJp(builder, suffixTextJp):
-    LocalizeSkillEffectExcelAddSuffixTextJp(builder, suffixTextJp)
+def AddSkillEffectAdditionalDescJp(builder, skillEffectAdditionalDescJp):
+    LocalizeSkillEffectExcelAddSkillEffectAdditionalDescJp(builder, skillEffectAdditionalDescJp)
 
-def LocalizeSkillEffectExcelAddSuffixLabel(builder, suffixLabel):
-    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(suffixLabel), 0)
+def LocalizeSkillEffectExcelAddSkillEffectTypeKey(builder, skillEffectTypeKey):
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectTypeKey), 0)
 
-def AddSuffixLabel(builder, suffixLabel):
-    LocalizeSkillEffectExcelAddSuffixLabel(builder, suffixLabel)
+def AddSkillEffectTypeKey(builder, skillEffectTypeKey):
+    LocalizeSkillEffectExcelAddSkillEffectTypeKey(builder, skillEffectTypeKey)
 
 def LocalizeSkillEffectExcelAddSharedCharacterParcels(builder, sharedCharacterParcels):
     builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(sharedCharacterParcels), 0)
@@ -243,29 +269,29 @@ class LocalizeSkillEffectExcelT(object):
         self,
         key = 0,
         skillFilterActivate = False,
-        skillFilterLogicEffectCategory = 0,
+        skillFilterLogicEffectCategory = None,
         iconSpriteName = None,
         skillEffectNameKr = None,
         skillEffectNameJp = None,
         skillEffectDescriptionKr = None,
         skillEffectDescriptionJp = None,
-        suffixTextKr = None,
-        suffixTextJp = None,
-        suffixLabel = None,
+        skillEffectAdditionalDescKr = None,
+        skillEffectAdditionalDescJp = None,
+        skillEffectTypeKey = None,
         sharedCharacterParcels = None,
         textFontSizeOverride = 0.0,
     ):
         self.key = key  # type: int
         self.skillFilterActivate = skillFilterActivate  # type: bool
-        self.skillFilterLogicEffectCategory = skillFilterLogicEffectCategory  # type: int
+        self.skillFilterLogicEffectCategory = skillFilterLogicEffectCategory  # type: Optional[List[int]]
         self.iconSpriteName = iconSpriteName  # type: Optional[str]
         self.skillEffectNameKr = skillEffectNameKr  # type: Optional[str]
         self.skillEffectNameJp = skillEffectNameJp  # type: Optional[str]
         self.skillEffectDescriptionKr = skillEffectDescriptionKr  # type: Optional[str]
         self.skillEffectDescriptionJp = skillEffectDescriptionJp  # type: Optional[str]
-        self.suffixTextKr = suffixTextKr  # type: Optional[str]
-        self.suffixTextJp = suffixTextJp  # type: Optional[str]
-        self.suffixLabel = suffixLabel  # type: Optional[str]
+        self.skillEffectAdditionalDescKr = skillEffectAdditionalDescKr  # type: Optional[str]
+        self.skillEffectAdditionalDescJp = skillEffectAdditionalDescJp  # type: Optional[str]
+        self.skillEffectTypeKey = skillEffectTypeKey  # type: Optional[str]
         self.sharedCharacterParcels = sharedCharacterParcels  # type: Optional[List[int]]
         self.textFontSizeOverride = textFontSizeOverride  # type: float
 
@@ -292,15 +318,21 @@ class LocalizeSkillEffectExcelT(object):
             return
         self.key = localizeSkillEffectExcel.Key()
         self.skillFilterActivate = localizeSkillEffectExcel.SkillFilterActivate()
-        self.skillFilterLogicEffectCategory = localizeSkillEffectExcel.SkillFilterLogicEffectCategory()
+        if not localizeSkillEffectExcel.SkillFilterLogicEffectCategoryIsNone():
+            if np is None:
+                self.skillFilterLogicEffectCategory = []
+                for i in range(localizeSkillEffectExcel.SkillFilterLogicEffectCategoryLength()):
+                    self.skillFilterLogicEffectCategory.append(localizeSkillEffectExcel.SkillFilterLogicEffectCategory(i))
+            else:
+                self.skillFilterLogicEffectCategory = localizeSkillEffectExcel.SkillFilterLogicEffectCategoryAsNumpy()
         self.iconSpriteName = localizeSkillEffectExcel.IconSpriteName()
         self.skillEffectNameKr = localizeSkillEffectExcel.SkillEffectNameKr()
         self.skillEffectNameJp = localizeSkillEffectExcel.SkillEffectNameJp()
         self.skillEffectDescriptionKr = localizeSkillEffectExcel.SkillEffectDescriptionKr()
         self.skillEffectDescriptionJp = localizeSkillEffectExcel.SkillEffectDescriptionJp()
-        self.suffixTextKr = localizeSkillEffectExcel.SuffixTextKr()
-        self.suffixTextJp = localizeSkillEffectExcel.SuffixTextJp()
-        self.suffixLabel = localizeSkillEffectExcel.SuffixLabel()
+        self.skillEffectAdditionalDescKr = localizeSkillEffectExcel.SkillEffectAdditionalDescKr()
+        self.skillEffectAdditionalDescJp = localizeSkillEffectExcel.SkillEffectAdditionalDescJp()
+        self.skillEffectTypeKey = localizeSkillEffectExcel.SkillEffectTypeKey()
         if not localizeSkillEffectExcel.SharedCharacterParcelsIsNone():
             if np is None:
                 self.sharedCharacterParcels = []
@@ -312,6 +344,14 @@ class LocalizeSkillEffectExcelT(object):
 
     # LocalizeSkillEffectExcelT
     def Pack(self, builder):
+        if self.skillFilterLogicEffectCategory is not None:
+            if np is not None and type(self.skillFilterLogicEffectCategory) is np.ndarray:
+                skillFilterLogicEffectCategory = builder.CreateNumpyVector(self.skillFilterLogicEffectCategory)
+            else:
+                LocalizeSkillEffectExcelStartSkillFilterLogicEffectCategoryVector(builder, len(self.skillFilterLogicEffectCategory))
+                for i in reversed(range(len(self.skillFilterLogicEffectCategory))):
+                    builder.PrependInt32(self.skillFilterLogicEffectCategory[i])
+                skillFilterLogicEffectCategory = builder.EndVector()
         if self.iconSpriteName is not None:
             iconSpriteName = builder.CreateString(self.iconSpriteName)
         if self.skillEffectNameKr is not None:
@@ -322,12 +362,12 @@ class LocalizeSkillEffectExcelT(object):
             skillEffectDescriptionKr = builder.CreateString(self.skillEffectDescriptionKr)
         if self.skillEffectDescriptionJp is not None:
             skillEffectDescriptionJp = builder.CreateString(self.skillEffectDescriptionJp)
-        if self.suffixTextKr is not None:
-            suffixTextKr = builder.CreateString(self.suffixTextKr)
-        if self.suffixTextJp is not None:
-            suffixTextJp = builder.CreateString(self.suffixTextJp)
-        if self.suffixLabel is not None:
-            suffixLabel = builder.CreateString(self.suffixLabel)
+        if self.skillEffectAdditionalDescKr is not None:
+            skillEffectAdditionalDescKr = builder.CreateString(self.skillEffectAdditionalDescKr)
+        if self.skillEffectAdditionalDescJp is not None:
+            skillEffectAdditionalDescJp = builder.CreateString(self.skillEffectAdditionalDescJp)
+        if self.skillEffectTypeKey is not None:
+            skillEffectTypeKey = builder.CreateString(self.skillEffectTypeKey)
         if self.sharedCharacterParcels is not None:
             if np is not None and type(self.sharedCharacterParcels) is np.ndarray:
                 sharedCharacterParcels = builder.CreateNumpyVector(self.sharedCharacterParcels)
@@ -339,7 +379,8 @@ class LocalizeSkillEffectExcelT(object):
         LocalizeSkillEffectExcelStart(builder)
         LocalizeSkillEffectExcelAddKey(builder, self.key)
         LocalizeSkillEffectExcelAddSkillFilterActivate(builder, self.skillFilterActivate)
-        LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategory(builder, self.skillFilterLogicEffectCategory)
+        if self.skillFilterLogicEffectCategory is not None:
+            LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategory(builder, skillFilterLogicEffectCategory)
         if self.iconSpriteName is not None:
             LocalizeSkillEffectExcelAddIconSpriteName(builder, iconSpriteName)
         if self.skillEffectNameKr is not None:
@@ -350,12 +391,12 @@ class LocalizeSkillEffectExcelT(object):
             LocalizeSkillEffectExcelAddSkillEffectDescriptionKr(builder, skillEffectDescriptionKr)
         if self.skillEffectDescriptionJp is not None:
             LocalizeSkillEffectExcelAddSkillEffectDescriptionJp(builder, skillEffectDescriptionJp)
-        if self.suffixTextKr is not None:
-            LocalizeSkillEffectExcelAddSuffixTextKr(builder, suffixTextKr)
-        if self.suffixTextJp is not None:
-            LocalizeSkillEffectExcelAddSuffixTextJp(builder, suffixTextJp)
-        if self.suffixLabel is not None:
-            LocalizeSkillEffectExcelAddSuffixLabel(builder, suffixLabel)
+        if self.skillEffectAdditionalDescKr is not None:
+            LocalizeSkillEffectExcelAddSkillEffectAdditionalDescKr(builder, skillEffectAdditionalDescKr)
+        if self.skillEffectAdditionalDescJp is not None:
+            LocalizeSkillEffectExcelAddSkillEffectAdditionalDescJp(builder, skillEffectAdditionalDescJp)
+        if self.skillEffectTypeKey is not None:
+            LocalizeSkillEffectExcelAddSkillEffectTypeKey(builder, skillEffectTypeKey)
         if self.sharedCharacterParcels is not None:
             LocalizeSkillEffectExcelAddSharedCharacterParcels(builder, sharedCharacterParcels)
         LocalizeSkillEffectExcelAddTextFontSizeOverride(builder, self.textFontSizeOverride)

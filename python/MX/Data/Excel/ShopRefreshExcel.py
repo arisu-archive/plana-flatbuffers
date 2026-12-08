@@ -109,28 +109,35 @@ class ShopRefreshExcel(object):
         return 0
 
     # ShopRefreshExcel
-    def BuyReportEventName(self):
+    def DiscountRatio(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.String(o + self._tab.Pos)
-        return None
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
 
     # ShopRefreshExcel
-    def ProductUpdateTime(self):
+    def BuyReportEventName(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # ShopRefreshExcel
-    def DisplayTag(self):
+    def ProductUpdateTime(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # ShopRefreshExcel
+    def DisplayTag(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
 def ShopRefreshExcelStart(builder):
-    builder.StartObject(15)
+    builder.StartObject(16)
 
 def Start(builder):
     ShopRefreshExcelStart(builder)
@@ -207,20 +214,26 @@ def ShopRefreshExcelAddProb(builder, prob):
 def AddProb(builder, prob):
     ShopRefreshExcelAddProb(builder, prob)
 
+def ShopRefreshExcelAddDiscountRatio(builder, discountRatio):
+    builder.PrependInt32Slot(12, discountRatio, 0)
+
+def AddDiscountRatio(builder, discountRatio):
+    ShopRefreshExcelAddDiscountRatio(builder, discountRatio)
+
 def ShopRefreshExcelAddBuyReportEventName(builder, buyReportEventName):
-    builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(buyReportEventName), 0)
+    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(buyReportEventName), 0)
 
 def AddBuyReportEventName(builder, buyReportEventName):
     ShopRefreshExcelAddBuyReportEventName(builder, buyReportEventName)
 
 def ShopRefreshExcelAddProductUpdateTime(builder, productUpdateTime):
-    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(productUpdateTime), 0)
+    builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(productUpdateTime), 0)
 
 def AddProductUpdateTime(builder, productUpdateTime):
     ShopRefreshExcelAddProductUpdateTime(builder, productUpdateTime)
 
 def ShopRefreshExcelAddDisplayTag(builder, displayTag):
-    builder.PrependInt32Slot(14, displayTag, 0)
+    builder.PrependInt32Slot(15, displayTag, 0)
 
 def AddDisplayTag(builder, displayTag):
     ShopRefreshExcelAddDisplayTag(builder, displayTag)
@@ -249,6 +262,7 @@ class ShopRefreshExcelT(object):
         categoryType = 0,
         refreshGroup = 0,
         prob = 0,
+        discountRatio = 0,
         buyReportEventName = None,
         productUpdateTime = None,
         displayTag = 0,
@@ -265,6 +279,7 @@ class ShopRefreshExcelT(object):
         self.categoryType = categoryType  # type: int
         self.refreshGroup = refreshGroup  # type: int
         self.prob = prob  # type: int
+        self.discountRatio = discountRatio  # type: int
         self.buyReportEventName = buyReportEventName  # type: Optional[str]
         self.productUpdateTime = productUpdateTime  # type: Optional[str]
         self.displayTag = displayTag  # type: int
@@ -302,6 +317,7 @@ class ShopRefreshExcelT(object):
         self.categoryType = shopRefreshExcel.CategoryType()
         self.refreshGroup = shopRefreshExcel.RefreshGroup()
         self.prob = shopRefreshExcel.Prob()
+        self.discountRatio = shopRefreshExcel.DiscountRatio()
         self.buyReportEventName = shopRefreshExcel.BuyReportEventName()
         self.productUpdateTime = shopRefreshExcel.ProductUpdateTime()
         self.displayTag = shopRefreshExcel.DisplayTag()
@@ -325,6 +341,7 @@ class ShopRefreshExcelT(object):
         ShopRefreshExcelAddCategoryType(builder, self.categoryType)
         ShopRefreshExcelAddRefreshGroup(builder, self.refreshGroup)
         ShopRefreshExcelAddProb(builder, self.prob)
+        ShopRefreshExcelAddDiscountRatio(builder, self.discountRatio)
         if self.buyReportEventName is not None:
             ShopRefreshExcelAddBuyReportEventName(builder, buyReportEventName)
         if self.productUpdateTime is not None:

@@ -1,0 +1,10 @@
+namespace MX.Data.Excel;
+
+table PermanentMiniGameTBGScoreExcel {
+    permanent_event_content_id: long;
+    area_clear_score: long;
+    encounter_score: long;
+    hidden_bonus: long;
+}
+
+root_type PermanentMiniGameTBGScoreExcel;

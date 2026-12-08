@@ -11,6 +11,8 @@ table MinigameTBGObjectExcel {
     object_cost_type: ParcelType;
     object_cost_id: long;
     object_cost_amount: int;
+    session_cost_id: long;
+    session_cost_amount: int;
     disposable: bool;
     re_encounter_cost: bool;
 }

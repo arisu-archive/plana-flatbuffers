@@ -65,16 +65,30 @@ func (rcv *LocalizeSkillEffectExcel) MutateSkillFilterActivate(n bool) bool {
 	return rcv._tab.MutateBoolSlot(6, n)
 }
 
-func (rcv *LocalizeSkillEffectExcel) SkillFilterLogicEffectCategory() LogicEffectCategory {
+func (rcv *LocalizeSkillEffectExcel) SkillFilterLogicEffectCategory(j int) LogicEffectCategory {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(8))
 	if o != 0 {
-		return LogicEffectCategory(rcv._tab.GetInt32(o + rcv._tab.Pos))
+		a := rcv._tab.Vector(o)
+		return LogicEffectCategory(rcv._tab.GetInt32(a + flatbuffers.UOffsetT(j*4)))
 	}
 	return 0
 }
 
-func (rcv *LocalizeSkillEffectExcel) MutateSkillFilterLogicEffectCategory(n LogicEffectCategory) bool {
-	return rcv._tab.MutateInt32Slot(8, int32(n))
+func (rcv *LocalizeSkillEffectExcel) SkillFilterLogicEffectCategoryLength() int {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(8))
+	if o != 0 {
+		return rcv._tab.VectorLen(o)
+	}
+	return 0
+}
+
+func (rcv *LocalizeSkillEffectExcel) MutateSkillFilterLogicEffectCategory(j int, n LogicEffectCategory) bool {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(8))
+	if o != 0 {
+		a := rcv._tab.Vector(o)
+		return rcv._tab.MutateInt32(a+flatbuffers.UOffsetT(j*4), int32(n))
+	}
+	return false
 }
 
 func (rcv *LocalizeSkillEffectExcel) IconSpriteName() []byte {
@@ -117,7 +131,7 @@ func (rcv *LocalizeSkillEffectExcel) SkillEffectDescriptionJp() []byte {
 	return nil
 }
 
-func (rcv *LocalizeSkillEffectExcel) SuffixTextKr() []byte {
+func (rcv *LocalizeSkillEffectExcel) SkillEffectAdditionalDescKr() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(20))
 	if o != 0 {
 		return rcv._tab.ByteVector(o + rcv._tab.Pos)
@@ -125,7 +139,7 @@ func (rcv *LocalizeSkillEffectExcel) SuffixTextKr() []byte {
 	return nil
 }
 
-func (rcv *LocalizeSkillEffectExcel) SuffixTextJp() []byte {
+func (rcv *LocalizeSkillEffectExcel) SkillEffectAdditionalDescJp() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(22))
 	if o != 0 {
 		return rcv._tab.ByteVector(o + rcv._tab.Pos)
@@ -133,7 +147,7 @@ func (rcv *LocalizeSkillEffectExcel) SuffixTextJp() []byte {
 	return nil
 }
 
-func (rcv *LocalizeSkillEffectExcel) SuffixLabel() []byte {
+func (rcv *LocalizeSkillEffectExcel) SkillEffectTypeKey() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(24))
 	if o != 0 {
 		return rcv._tab.ByteVector(o + rcv._tab.Pos)
@@ -188,8 +202,11 @@ func LocalizeSkillEffectExcelAddKey(builder *flatbuffers.Builder, key uint32) {
 func LocalizeSkillEffectExcelAddSkillFilterActivate(builder *flatbuffers.Builder, skillFilterActivate bool) {
 	builder.PrependBoolSlot(1, skillFilterActivate, false)
 }
-func LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategory(builder *flatbuffers.Builder, skillFilterLogicEffectCategory LogicEffectCategory) {
-	builder.PrependInt32Slot(2, int32(skillFilterLogicEffectCategory), 0)
+func LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategory(builder *flatbuffers.Builder, skillFilterLogicEffectCategory flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(2, flatbuffers.UOffsetT(skillFilterLogicEffectCategory), 0)
+}
+func LocalizeSkillEffectExcelStartSkillFilterLogicEffectCategoryVector(builder *flatbuffers.Builder, numElems int) flatbuffers.UOffsetT {
+	return builder.StartVector(4, numElems, 4)
 }
 func LocalizeSkillEffectExcelAddIconSpriteName(builder *flatbuffers.Builder, iconSpriteName flatbuffers.UOffsetT) {
 	builder.PrependUOffsetTSlot(3, flatbuffers.UOffsetT(iconSpriteName), 0)
@@ -206,14 +223,14 @@ func LocalizeSkillEffectExcelAddSkillEffectDescriptionKr(builder *flatbuffers.Bu
 func LocalizeSkillEffectExcelAddSkillEffectDescriptionJp(builder *flatbuffers.Builder, skillEffectDescriptionJp flatbuffers.UOffsetT) {
 	builder.PrependUOffsetTSlot(7, flatbuffers.UOffsetT(skillEffectDescriptionJp), 0)
 }
-func LocalizeSkillEffectExcelAddSuffixTextKr(builder *flatbuffers.Builder, suffixTextKr flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(8, flatbuffers.UOffsetT(suffixTextKr), 0)
+func LocalizeSkillEffectExcelAddSkillEffectAdditionalDescKr(builder *flatbuffers.Builder, skillEffectAdditionalDescKr flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(8, flatbuffers.UOffsetT(skillEffectAdditionalDescKr), 0)
 }
-func LocalizeSkillEffectExcelAddSuffixTextJp(builder *flatbuffers.Builder, suffixTextJp flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(9, flatbuffers.UOffsetT(suffixTextJp), 0)
+func LocalizeSkillEffectExcelAddSkillEffectAdditionalDescJp(builder *flatbuffers.Builder, skillEffectAdditionalDescJp flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(9, flatbuffers.UOffsetT(skillEffectAdditionalDescJp), 0)
 }
-func LocalizeSkillEffectExcelAddSuffixLabel(builder *flatbuffers.Builder, suffixLabel flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(10, flatbuffers.UOffsetT(suffixLabel), 0)
+func LocalizeSkillEffectExcelAddSkillEffectTypeKey(builder *flatbuffers.Builder, skillEffectTypeKey flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(10, flatbuffers.UOffsetT(skillEffectTypeKey), 0)
 }
 func LocalizeSkillEffectExcelAddSharedCharacterParcels(builder *flatbuffers.Builder, sharedCharacterParcels flatbuffers.UOffsetT) {
 	builder.PrependUOffsetTSlot(11, flatbuffers.UOffsetT(sharedCharacterParcels), 0)

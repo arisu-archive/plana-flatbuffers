@@ -1,0 +1,16 @@
+include "VoiceMailType.fbs";
+
+namespace MX.Data.Excel;
+
+table VoiceMailExcel {
+    voice_mail_id: long;
+    character_id: long;
+    voice_mail_type: VoiceMailType;
+    unlock_favor_level: long;
+    pre_condition_voice_mail_id: [long];
+    voice_mail_reward_id: long;
+    group_duration: long;
+    group_volumes: [int];
+}
+
+root_type VoiceMailExcel;

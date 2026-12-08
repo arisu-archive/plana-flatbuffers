@@ -31,3 +31,4 @@ class AccountAchievementType(object):
     TotalCharacterPotentialUpCount = 25
     TotalClearTacticalRelayCount = 26
     TotalEngraveLevelUpCount = 27
+    TotalVoiceMailListenCount = 28

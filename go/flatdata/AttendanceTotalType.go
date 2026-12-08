@@ -7,27 +7,30 @@ import "strconv"
 type AttendanceTotalType int32
 
 const (
-	AttendanceTotalTypeNone         AttendanceTotalType = 0
-	AttendanceTotalTypeAttendance   AttendanceTotalType = 1
-	AttendanceTotalTypeDailyRecord  AttendanceTotalType = 2
-	AttendanceTotalTypeSeasonRecord AttendanceTotalType = 3
-	AttendanceTotalTypeStreakRecord AttendanceTotalType = 4
+	AttendanceTotalTypeNone             AttendanceTotalType = 0
+	AttendanceTotalTypeAttendance       AttendanceTotalType = 1
+	AttendanceTotalTypeDailyRecord      AttendanceTotalType = 2
+	AttendanceTotalTypeSeasonRecord     AttendanceTotalType = 3
+	AttendanceTotalTypeStreakRecord     AttendanceTotalType = 4
+	AttendanceTotalTypeGlobalAttendance AttendanceTotalType = 5
 )
 
 var EnumNamesAttendanceTotalType = map[AttendanceTotalType]string{
-	AttendanceTotalTypeNone:         "None",
-	AttendanceTotalTypeAttendance:   "Attendance",
-	AttendanceTotalTypeDailyRecord:  "DailyRecord",
-	AttendanceTotalTypeSeasonRecord: "SeasonRecord",
-	AttendanceTotalTypeStreakRecord: "StreakRecord",
+	AttendanceTotalTypeNone:             "None",
+	AttendanceTotalTypeAttendance:       "Attendance",
+	AttendanceTotalTypeDailyRecord:      "DailyRecord",
+	AttendanceTotalTypeSeasonRecord:     "SeasonRecord",
+	AttendanceTotalTypeStreakRecord:     "StreakRecord",
+	AttendanceTotalTypeGlobalAttendance: "GlobalAttendance",
 }
 
 var EnumValuesAttendanceTotalType = map[string]AttendanceTotalType{
-	"None":         AttendanceTotalTypeNone,
-	"Attendance":   AttendanceTotalTypeAttendance,
-	"DailyRecord":  AttendanceTotalTypeDailyRecord,
-	"SeasonRecord": AttendanceTotalTypeSeasonRecord,
-	"StreakRecord": AttendanceTotalTypeStreakRecord,
+	"None":             AttendanceTotalTypeNone,
+	"Attendance":       AttendanceTotalTypeAttendance,
+	"DailyRecord":      AttendanceTotalTypeDailyRecord,
+	"SeasonRecord":     AttendanceTotalTypeSeasonRecord,
+	"StreakRecord":     AttendanceTotalTypeStreakRecord,
+	"GlobalAttendance": AttendanceTotalTypeGlobalAttendance,
 }
 
 func (v AttendanceTotalType) String() string {

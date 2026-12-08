@@ -185,15 +185,19 @@ func (rcv *ShopRefreshExcel) MutateProb(n int32) bool {
 	return rcv._tab.MutateInt32Slot(26, n)
 }
 
-func (rcv *ShopRefreshExcel) BuyReportEventName() []byte {
+func (rcv *ShopRefreshExcel) DiscountRatio() int32 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(28))
 	if o != 0 {
-		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
 	}
-	return nil
+	return 0
 }
 
-func (rcv *ShopRefreshExcel) ProductUpdateTime() []byte {
+func (rcv *ShopRefreshExcel) MutateDiscountRatio(n int32) bool {
+	return rcv._tab.MutateInt32Slot(28, n)
+}
+
+func (rcv *ShopRefreshExcel) BuyReportEventName() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(30))
 	if o != 0 {
 		return rcv._tab.ByteVector(o + rcv._tab.Pos)
@@ -201,8 +205,16 @@ func (rcv *ShopRefreshExcel) ProductUpdateTime() []byte {
 	return nil
 }
 
-func (rcv *ShopRefreshExcel) DisplayTag() ProductDisplayTag {
+func (rcv *ShopRefreshExcel) ProductUpdateTime() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(32))
+	if o != 0 {
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+	}
+	return nil
+}
+
+func (rcv *ShopRefreshExcel) DisplayTag() ProductDisplayTag {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(34))
 	if o != 0 {
 		return ProductDisplayTag(rcv._tab.GetInt32(o + rcv._tab.Pos))
 	}
@@ -210,11 +222,11 @@ func (rcv *ShopRefreshExcel) DisplayTag() ProductDisplayTag {
 }
 
 func (rcv *ShopRefreshExcel) MutateDisplayTag(n ProductDisplayTag) bool {
-	return rcv._tab.MutateInt32Slot(32, int32(n))
+	return rcv._tab.MutateInt32Slot(34, int32(n))
 }
 
 func ShopRefreshExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(15)
+	builder.StartObject(16)
 }
 func ShopRefreshExcelAddId(builder *flatbuffers.Builder, id int64) {
 	builder.PrependInt64Slot(0, id, 0)
@@ -252,14 +264,17 @@ func ShopRefreshExcelAddRefreshGroup(builder *flatbuffers.Builder, refreshGroup 
 func ShopRefreshExcelAddProb(builder *flatbuffers.Builder, prob int32) {
 	builder.PrependInt32Slot(11, prob, 0)
 }
+func ShopRefreshExcelAddDiscountRatio(builder *flatbuffers.Builder, discountRatio int32) {
+	builder.PrependInt32Slot(12, discountRatio, 0)
+}
 func ShopRefreshExcelAddBuyReportEventName(builder *flatbuffers.Builder, buyReportEventName flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(12, flatbuffers.UOffsetT(buyReportEventName), 0)
+	builder.PrependUOffsetTSlot(13, flatbuffers.UOffsetT(buyReportEventName), 0)
 }
 func ShopRefreshExcelAddProductUpdateTime(builder *flatbuffers.Builder, productUpdateTime flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(13, flatbuffers.UOffsetT(productUpdateTime), 0)
+	builder.PrependUOffsetTSlot(14, flatbuffers.UOffsetT(productUpdateTime), 0)
 }
 func ShopRefreshExcelAddDisplayTag(builder *flatbuffers.Builder, displayTag ProductDisplayTag) {
-	builder.PrependInt32Slot(14, int32(displayTag), 0)
+	builder.PrependInt32Slot(15, int32(displayTag), 0)
 }
 func ShopRefreshExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

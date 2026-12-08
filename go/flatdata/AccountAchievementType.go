@@ -35,6 +35,7 @@ const (
 	AccountAchievementTypeTotalCharacterPotentialUpCount         AccountAchievementType = 25
 	AccountAchievementTypeTotalClearTacticalRelayCount           AccountAchievementType = 26
 	AccountAchievementTypeTotalEngraveLevelUpCount               AccountAchievementType = 27
+	AccountAchievementTypeTotalVoiceMailListenCount              AccountAchievementType = 28
 )
 
 var EnumNamesAccountAchievementType = map[AccountAchievementType]string{
@@ -66,6 +67,7 @@ var EnumNamesAccountAchievementType = map[AccountAchievementType]string{
 	AccountAchievementTypeTotalCharacterPotentialUpCount:         "TotalCharacterPotentialUpCount",
 	AccountAchievementTypeTotalClearTacticalRelayCount:           "TotalClearTacticalRelayCount",
 	AccountAchievementTypeTotalEngraveLevelUpCount:               "TotalEngraveLevelUpCount",
+	AccountAchievementTypeTotalVoiceMailListenCount:              "TotalVoiceMailListenCount",
 }
 
 var EnumValuesAccountAchievementType = map[string]AccountAchievementType{
@@ -97,6 +99,7 @@ var EnumValuesAccountAchievementType = map[string]AccountAchievementType{
 	"TotalCharacterPotentialUpCount":         AccountAchievementTypeTotalCharacterPotentialUpCount,
 	"TotalClearTacticalRelayCount":           AccountAchievementTypeTotalClearTacticalRelayCount,
 	"TotalEngraveLevelUpCount":               AccountAchievementTypeTotalEngraveLevelUpCount,
+	"TotalVoiceMailListenCount":              AccountAchievementTypeTotalVoiceMailListenCount,
 }
 
 func (v AccountAchievementType) String() string {

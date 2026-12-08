@@ -74,21 +74,35 @@ class MinigameTBGObjectExcel(object):
         return 0
 
     # MinigameTBGObjectExcel
-    def Disposable(self):
+    def SessionCostId(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # MinigameTBGObjectExcel
+    def SessionCostAmount(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # MinigameTBGObjectExcel
+    def Disposable(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
     # MinigameTBGObjectExcel
     def ReEncounterCost(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
 def MinigameTBGObjectExcelStart(builder):
-    builder.StartObject(9)
+    builder.StartObject(11)
 
 def Start(builder):
     MinigameTBGObjectExcelStart(builder)
@@ -135,14 +149,26 @@ def MinigameTBGObjectExcelAddObjectCostAmount(builder, objectCostAmount):
 def AddObjectCostAmount(builder, objectCostAmount):
     MinigameTBGObjectExcelAddObjectCostAmount(builder, objectCostAmount)
 
+def MinigameTBGObjectExcelAddSessionCostId(builder, sessionCostId):
+    builder.PrependInt64Slot(7, sessionCostId, 0)
+
+def AddSessionCostId(builder, sessionCostId):
+    MinigameTBGObjectExcelAddSessionCostId(builder, sessionCostId)
+
+def MinigameTBGObjectExcelAddSessionCostAmount(builder, sessionCostAmount):
+    builder.PrependInt32Slot(8, sessionCostAmount, 0)
+
+def AddSessionCostAmount(builder, sessionCostAmount):
+    MinigameTBGObjectExcelAddSessionCostAmount(builder, sessionCostAmount)
+
 def MinigameTBGObjectExcelAddDisposable(builder, disposable):
-    builder.PrependBoolSlot(7, disposable, 0)
+    builder.PrependBoolSlot(9, disposable, 0)
 
 def AddDisposable(builder, disposable):
     MinigameTBGObjectExcelAddDisposable(builder, disposable)
 
 def MinigameTBGObjectExcelAddReEncounterCost(builder, reEncounterCost):
-    builder.PrependBoolSlot(8, reEncounterCost, 0)
+    builder.PrependBoolSlot(10, reEncounterCost, 0)
 
 def AddReEncounterCost(builder, reEncounterCost):
     MinigameTBGObjectExcelAddReEncounterCost(builder, reEncounterCost)
@@ -166,6 +192,8 @@ class MinigameTBGObjectExcelT(object):
         objectCostType = 0,
         objectCostId = 0,
         objectCostAmount = 0,
+        sessionCostId = 0,
+        sessionCostAmount = 0,
         disposable = False,
         reEncounterCost = False,
     ):
@@ -176,6 +204,8 @@ class MinigameTBGObjectExcelT(object):
         self.objectCostType = objectCostType  # type: int
         self.objectCostId = objectCostId  # type: int
         self.objectCostAmount = objectCostAmount  # type: int
+        self.sessionCostId = sessionCostId  # type: int
+        self.sessionCostAmount = sessionCostAmount  # type: int
         self.disposable = disposable  # type: bool
         self.reEncounterCost = reEncounterCost  # type: bool
 
@@ -207,6 +237,8 @@ class MinigameTBGObjectExcelT(object):
         self.objectCostType = minigameTbgobjectExcel.ObjectCostType()
         self.objectCostId = minigameTbgobjectExcel.ObjectCostId()
         self.objectCostAmount = minigameTbgobjectExcel.ObjectCostAmount()
+        self.sessionCostId = minigameTbgobjectExcel.SessionCostId()
+        self.sessionCostAmount = minigameTbgobjectExcel.SessionCostAmount()
         self.disposable = minigameTbgobjectExcel.Disposable()
         self.reEncounterCost = minigameTbgobjectExcel.ReEncounterCost()
 
@@ -226,6 +258,8 @@ class MinigameTBGObjectExcelT(object):
         MinigameTBGObjectExcelAddObjectCostType(builder, self.objectCostType)
         MinigameTBGObjectExcelAddObjectCostId(builder, self.objectCostId)
         MinigameTBGObjectExcelAddObjectCostAmount(builder, self.objectCostAmount)
+        MinigameTBGObjectExcelAddSessionCostId(builder, self.sessionCostId)
+        MinigameTBGObjectExcelAddSessionCostAmount(builder, self.sessionCostAmount)
         MinigameTBGObjectExcelAddDisposable(builder, self.disposable)
         MinigameTBGObjectExcelAddReEncounterCost(builder, self.reEncounterCost)
         minigameTbgobjectExcel = MinigameTBGObjectExcelEnd(builder)

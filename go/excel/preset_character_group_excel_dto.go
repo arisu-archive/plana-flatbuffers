@@ -45,9 +45,6 @@ type PresetCharacterGroupExcelDto struct {
 	PotentialLevel03          int32                      `json:"potential_level03"`
 	EngraveNormalNodeIndex    int32                      `json:"engrave_normal_node_index"`
 	EngraveSpecialNodeIndices []int32                    `json:"engrave_special_node_indices"`
-	EngraveLevelEgo           int32                      `json:"engrave_level_ego"`
-	EngraveLevelConscious     int32                      `json:"engrave_level_conscious"`
-	EngraveLevelUnconscious   int32                      `json:"engrave_level_unconscious"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -94,9 +91,6 @@ func (t *PresetCharacterGroupExcelDto) MarshalModel(b *flatbuffers.Builder) flat
 	PresetCharacterGroupExcelAddPotentialLevel03(b, t.PotentialLevel03)
 	PresetCharacterGroupExcelAddEngraveNormalNodeIndex(b, t.EngraveNormalNodeIndex)
 	PresetCharacterGroupExcelAddEngraveSpecialNodeIndices(b, engraveSpecialNodeIndicesOffset)
-	PresetCharacterGroupExcelAddEngraveLevelEgo(b, t.EngraveLevelEgo)
-	PresetCharacterGroupExcelAddEngraveLevelConscious(b, t.EngraveLevelConscious)
-	PresetCharacterGroupExcelAddEngraveLevelUnconscious(b, t.EngraveLevelUnconscious)
 	return PresetCharacterGroupExcelEnd(b)
 }
 
@@ -147,9 +141,6 @@ func (t *PresetCharacterGroupExcelDto) UnmarshalMessage(e *PresetCharacterGroupE
 	for i := 0; i < e.EngraveSpecialNodeIndicesLength(); i++ {
 		t.EngraveSpecialNodeIndices[i] = e.EngraveSpecialNodeIndices(i)
 	}
-	t.EngraveLevelEgo = e.EngraveLevelEgo()
-	t.EngraveLevelConscious = e.EngraveLevelConscious()
-	t.EngraveLevelUnconscious = e.EngraveLevelUnconscious()
 	return nil
 }
 

@@ -1,0 +1,6 @@
+namespace MX.Data.Excel;
+
+enum VoiceMailType: int {
+    Normal = 0,
+    Favor = 1,
+}

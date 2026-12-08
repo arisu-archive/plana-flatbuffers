@@ -161,8 +161,28 @@ func (rcv *ConstContentsExcel) MutateCharacterUsageAggregateCycleInHours(n int32
 	return rcv._tab.MutateInt32Slot(22, n)
 }
 
+func (rcv *ConstContentsExcel) VoiceMailCharacterCoolTimeDay() int64 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(24))
+	if o != 0 {
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *ConstContentsExcel) MutateVoiceMailCharacterCoolTimeDay(n int64) bool {
+	return rcv._tab.MutateInt64Slot(24, n)
+}
+
+func (rcv *ConstContentsExcel) PermanentMiniGameInitials() []byte {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(26))
+	if o != 0 {
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+	}
+	return nil
+}
+
 func ConstContentsExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(10)
+	builder.StartObject(12)
 }
 func ConstContentsExcelAddUseSearchFieldOptimize(builder *flatbuffers.Builder, useSearchFieldOptimize bool) {
 	builder.PrependBoolSlot(0, useSearchFieldOptimize, false)
@@ -193,6 +213,12 @@ func ConstContentsExcelAddCharacterUsageRawDataRetentionInDays(builder *flatbuff
 }
 func ConstContentsExcelAddCharacterUsageAggregateCycleInHours(builder *flatbuffers.Builder, characterUsageAggregateCycleInHours int32) {
 	builder.PrependInt32Slot(9, characterUsageAggregateCycleInHours, 0)
+}
+func ConstContentsExcelAddVoiceMailCharacterCoolTimeDay(builder *flatbuffers.Builder, voiceMailCharacterCoolTimeDay int64) {
+	builder.PrependInt64Slot(10, voiceMailCharacterCoolTimeDay, 0)
+}
+func ConstContentsExcelAddPermanentMiniGameInitials(builder *flatbuffers.Builder, permanentMiniGameInitials flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(11, flatbuffers.UOffsetT(permanentMiniGameInitials), 0)
 }
 func ConstContentsExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()
