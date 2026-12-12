@@ -1,13 +1,23 @@
 name: Update library
 on:
-  schedule:
-    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
+      version:
+        type: string
+        required: false
+        default: ""
+        description: "Exact APK version to generate"
       force_update:
         type: boolean
         required: false
         description: "Force update the library"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: generate-schema
+  cancel-in-progress: false
 
 jobs:
   determine-version:
@@ -26,9 +36,18 @@ jobs:
           fetch-depth: 0
       - name: Check the APK version
         id: get-version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          # If current version is the same as the latest version, exit
-          latest_version=$(curl -s https://ba.pokeguy.dev/com.YostarJP.BlueArchive/version.txt)
+          if [ -n "$INPUT_VERSION" ]; then
+            latest_version="$INPUT_VERSION"
+          else
+            latest_version=$(curl -sfL --retry 3 https://ba.pokeguy.dev/com.YostarJP.BlueArchive/version.txt | tr -d '\r\n')
+          fi
+          if [[ ! "$latest_version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "::error::Invalid APK version: $latest_version"
+            exit 1
+          fi
           echo "::notice title=Latest APK Version::$latest_version"
           # Skip this step if the version.txt file does not exist
           if [ ! -f version.txt ]; then
@@ -66,7 +85,7 @@ jobs:
       - name: Check if branch already exists
         id: check-branch
         run: |
-          branch_name="chore/generate-schema-${{ needs.determine-version.outputs.version }}"
+          branch_name="feat/generate-schema-${{ needs.determine-version.outputs.version }}"
           if gh api repos/${{ github.repository }}/branches/"$branch_name" --silent 2>/dev/null; then
             echo "Branch $branch_name already exists. Skipping workflow."
             echo "should_run=false" >> $GITHUB_OUTPUT
@@ -82,14 +101,23 @@ jobs:
     needs: [determine-version, check-branch]
     if: needs.check-branch.outputs.should_run == 'true'
     steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_CHAIN_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_CHAIN_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           ref: master
+          token: ${{ steps.app-token.outputs.token }}
           sparse-checkout-cone-mode: false
           fetch-depth: 0
       - name: Download decompiled zip file
-        run: curl -s https://ba.pokeguy.dev/com.YostarJP.BlueArchive/${{ needs.determine-version.outputs.version }}/decompiled.zip -o output.zip
+        run: curl -sfL --retry 3 "https://ba.pokeguy.dev/com.YostarJP.BlueArchive/${{ needs.determine-version.outputs.version }}/decompiled.zip" -o output.zip
       - name: Unzip the file
         run: unzip output.zip -d output "DiffableCs/BlueArchive/**"
       - name: Setup Go
@@ -121,7 +149,7 @@ jobs:
           push: true
           new_branch: feat/generate-schema-${{ needs.determine-version.outputs.version }}
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
       - name: Create pull request
         run: |
           version=${{ needs.determine-version.outputs.version }}
@@ -130,4 +158,4 @@ jobs:
                         --title 'feat(apk): generate schema for ${{ needs.determine-version.outputs.version }}' \
                         --body '* Version: ${{ needs.determine-version.outputs.version }}'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
