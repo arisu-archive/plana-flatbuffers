@@ -1,4 +1,4 @@
-include "EventTargetType.fbs";
+include "../flatdata/EventTargetType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,9 +7,9 @@ table WelcomeCampaignRewardIncreaseExcel {
     group_id: long;
     localize_code_id: uint;
     icon_path: string;
-    event_target_type: EventTargetType;
+    event_target_type: FlatData.EventTargetType;
     increase_ratio: int;
-    shortcut_event_target_type: EventTargetType;
+    shortcut_event_target_type: FlatData.EventTargetType;
 }
 
 root_type WelcomeCampaignRewardIncreaseExcel;

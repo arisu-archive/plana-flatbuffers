@@ -1,13 +1,13 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table MinigameJankenInfoExcel {
     event_content_id: long;
-    cost_parcel_type: ParcelType;
+    cost_parcel_type: FlatData.ParcelType;
     cost_parcel_id: long;
     multiple_max: long;
-    cost_parcel_equip_upgrade_type: ParcelType;
+    cost_parcel_equip_upgrade_type: FlatData.ParcelType;
     cost_parcel_equip_upgrade_id: long;
     challenge_multiple_unlock_score: long;
     need_item_amount_t2: long;

@@ -1,16 +1,16 @@
-include "ProductCategory.fbs";
-include "ProductDisplayTag.fbs";
-include "ProductSaleType.fbs";
-include "PurchaseSourceType.fbs";
-include "TargetGroup.fbs";
+include "../flatdata/ProductCategory.fbs";
+include "../flatdata/ProductDisplayTag.fbs";
+include "../flatdata/ProductSaleType.fbs";
+include "../flatdata/PurchaseSourceType.fbs";
+include "../flatdata/TargetGroup.fbs";
 
 namespace MX.Data.Excel;
 
 table ShopCashExcel {
     id: long;
     cash_product_id: long;
-    package_type: PurchaseSourceType;
-    target_group: TargetGroup;
+    package_type: FlatData.PurchaseSourceType;
+    target_group: FlatData.TargetGroup;
     localize_etc_id: uint;
     in_mail_purchase_lock: bool;
     use_mail_parcel: bool;
@@ -19,9 +19,9 @@ table ShopCashExcel {
     display_order: long;
     renewal_display_order: long;
     shop_cash_stepup_id: long;
-    category_type: ProductCategory;
-    display_tag: ProductDisplayTag;
-    product_sale_type: ProductSaleType;
+    category_type: FlatData.ProductCategory;
+    display_tag: FlatData.ProductDisplayTag;
+    product_sale_type: FlatData.ProductSaleType;
     sale_period_from: string;
     sale_period_to: string;
     product_sale_day: long;

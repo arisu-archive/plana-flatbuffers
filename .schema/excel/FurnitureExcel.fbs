@@ -1,18 +1,18 @@
-include "FurnitureCategory.fbs";
-include "FurnitureFunctionType.fbs";
-include "FurnitureSubCategory.fbs";
-include "ProductionStep.fbs";
-include "Rarity.fbs";
-include "Tag.fbs";
+include "../flatdata/FurnitureCategory.fbs";
+include "../flatdata/FurnitureFunctionType.fbs";
+include "../flatdata/FurnitureSubCategory.fbs";
+include "../flatdata/ProductionStep.fbs";
+include "../flatdata/Rarity.fbs";
+include "../flatdata/Tag.fbs";
 
 namespace MX.Data.Excel;
 
 table FurnitureExcel {
     id: long;
-    production_step: ProductionStep;
-    rarity: Rarity;
-    category: FurnitureCategory;
-    sub_category: FurnitureSubCategory;
+    production_step: FlatData.ProductionStep;
+    rarity: FlatData.Rarity;
+    category: FlatData.FurnitureCategory;
+    sub_category: FlatData.FurnitureSubCategory;
     check_floor_decoration: bool;
     localize_etc_id: uint;
     star_grade_init: int;
@@ -35,12 +35,12 @@ table FurnitureExcel {
     comfort_bonus: long;
     visit_operation_type: long;
     visit_bonus_operation_type: long;
-    tags: [Tag];
+    tags: [FlatData.Tag];
     craft_quality_tier0: long;
     craft_quality_tier1: long;
     craft_quality_tier2: long;
     shifting_craft_quality: long;
-    furniture_function_type: FurnitureFunctionType;
+    furniture_function_type: FlatData.FurnitureFunctionType;
     furniture_function_parameter: [long];
     video_id: long;
     event_collection_id: long;

@@ -1,13 +1,13 @@
-include "ParcelType.fbs";
-include "PotentialStatBonusRateType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/PotentialStatBonusRateType.fbs";
 
 namespace MX.Data.Excel;
 
 table CharacterPotentialRewardExcel {
     id: long;
-    require_potential_stat_type: [PotentialStatBonusRateType];
+    require_potential_stat_type: [FlatData.PotentialStatBonusRateType];
     require_potential_stat_level: [long];
-    reward_parcel_type: ParcelType;
+    reward_parcel_type: FlatData.ParcelType;
     reward_id: long;
     reward_amount: int;
 }

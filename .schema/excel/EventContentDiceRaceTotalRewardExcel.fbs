@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,7 +7,7 @@ table EventContentDiceRaceTotalRewardExcel {
     reward_id: long;
     required_lap_finish_count: int;
     display_lap_finish_count: int;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
     reward_parcel_amount: [long];
 }

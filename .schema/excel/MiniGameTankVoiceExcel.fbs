@@ -1,5 +1,5 @@
-include "TankRacingChatBubbleType.fbs";
-include "TankRacingVoiceCondition.fbs";
+include "../flatdata/TankRacingChatBubbleType.fbs";
+include "../flatdata/TankRacingVoiceCondition.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,8 +7,8 @@ table MiniGameTankVoiceExcel {
     event_content_id: long;
     character_group_id: long;
     unique_id: long;
-    voice_condition: TankRacingVoiceCondition;
-    chat_bubble_type: TankRacingChatBubbleType;
+    voice_condition: FlatData.TankRacingVoiceCondition;
+    chat_bubble_type: FlatData.TankRacingChatBubbleType;
     voice_clip: uint;
     subtitle_localize_kr: string;
     subtitle_localize_jp: string;

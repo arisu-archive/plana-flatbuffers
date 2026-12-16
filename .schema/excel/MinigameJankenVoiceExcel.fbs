@@ -1,4 +1,4 @@
-include "JankenVoiceCondition.fbs";
+include "../flatdata/JankenVoiceCondition.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,7 +7,7 @@ table MinigameJankenVoiceExcel {
     character_id: long;
     costume_unique_id: long;
     event_content_id: long;
-    voice_condition: JankenVoiceCondition;
+    voice_condition: FlatData.JankenVoiceCondition;
     animation_name: string;
     duration: long;
     localize_kr: string;

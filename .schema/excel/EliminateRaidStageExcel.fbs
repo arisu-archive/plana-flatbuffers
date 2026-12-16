@@ -1,8 +1,8 @@
-include "Difficulty.fbs";
-include "EchelonExtensionType.fbs";
-include "ParcelType.fbs";
-include "RaidBossGroupType.fbs";
-include "TacticEnvironment.fbs";
+include "../flatdata/Difficulty.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/RaidBossGroupType.fbs";
+include "../flatdata/TacticEnvironment.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,7 +11,7 @@ table EliminateRaidStageExcel {
     use_boss_index: bool;
     use_boss_ai_phase_sync: bool;
     raid_boss_group: string;
-    raid_enter_cost_type: ParcelType;
+    raid_enter_cost_type: FlatData.ParcelType;
     raid_enter_cost_id: long;
     raid_enter_cost_amount: int;
     boss_spine_path: string;
@@ -19,16 +19,16 @@ table EliminateRaidStageExcel {
     bg_path: string;
     raid_character_id: long;
     boss_character_id: [long];
-    difficulty: Difficulty;
+    difficulty: FlatData.Difficulty;
     is_open: bool;
     max_player_count: long;
     raid_room_life_time: int;
     extra_room_life_time: int;
     battle_duration: long;
     ground_id: long;
-    raid_boss_group_type: RaidBossGroupType;
+    raid_boss_group_type: FlatData.RaidBossGroupType;
     enter_time_line: string;
-    tactic_environment: TacticEnvironment;
+    tactic_environment: FlatData.TacticEnvironment;
     default_clear_score: long;
     maximum_score: long;
     per_second_minus_score: long;
@@ -46,7 +46,7 @@ table EliminateRaidStageExcel {
     clear_scenario_key: uint;
     show_skill_card: bool;
     boss_bg_info_key: uint;
-    echelon_extension_type: EchelonExtensionType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
 }
 
 root_type EliminateRaidStageExcel;

@@ -1,13 +1,13 @@
-include "ShopCategoryType.fbs";
-include "ShopGroupType.fbs";
+include "../flatdata/ShopCategoryType.fbs";
+include "../flatdata/ShopGroupType.fbs";
 
 namespace MX.Data.Excel;
 
 table ShopTabGroupExcel {
     id: long;
-    shop_group_type: ShopGroupType;
+    shop_group_type: FlatData.ShopGroupType;
     display_order: int;
-    shop_category_types: [ShopCategoryType];
+    shop_category_types: [FlatData.ShopCategoryType];
 }
 
 root_type ShopTabGroupExcel;

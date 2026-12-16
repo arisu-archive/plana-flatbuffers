@@ -1,14 +1,14 @@
-include "CollectionUnlockType.fbs";
-include "MultipleConditionCheckType.fbs";
+include "../flatdata/CollectionUnlockType.fbs";
+include "../flatdata/MultipleConditionCheckType.fbs";
 
 namespace MX.Data.Excel;
 
 table ScenarioContentCollectionExcel {
     id: long;
     group_id: long;
-    unlock_condition_type: CollectionUnlockType;
+    unlock_condition_type: FlatData.CollectionUnlockType;
     unlock_condition_parameter: [long];
-    multiple_condition_check_type: MultipleConditionCheckType;
+    multiple_condition_check_type: FlatData.MultipleConditionCheckType;
     unlock_condition_count: long;
     is_object: bool;
     is_horizon: bool;

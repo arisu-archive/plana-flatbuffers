@@ -1,10 +1,10 @@
-include "EventContentItemType.fbs";
+include "../flatdata/EventContentItemType.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentCurrencyItemExcel {
     event_content_id: long;
-    event_content_item_type: EventContentItemType;
+    event_content_item_type: FlatData.EventContentItemType;
     item_unique_id: long;
     use_short_cut_content_type: string;
 }

@@ -1,17 +1,17 @@
-include "ScenarioModeSubTypes.fbs";
-include "ScenarioModeTypes.fbs";
-include "SpoilerPopupType.fbs";
+include "../flatdata/ScenarioModeSubTypes.fbs";
+include "../flatdata/ScenarioModeTypes.fbs";
+include "../flatdata/SpoilerPopupType.fbs";
 
 namespace MX.Data.Excel;
 
 table ScenarioModeSpoilerPopupExcel {
-    mode_type: ScenarioModeTypes;
-    sub_type: ScenarioModeSubTypes;
+    mode_type: FlatData.ScenarioModeTypes;
+    sub_type: FlatData.ScenarioModeSubTypes;
     volume_id: long;
     chapter_id: long;
     spoiler_popup_title: uint;
     spoiler_popup_description: uint;
-    popup_type: SpoilerPopupType;
+    popup_type: FlatData.SpoilerPopupType;
     condition_scenario_mode_id: long;
 }
 

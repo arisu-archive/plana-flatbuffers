@@ -1,11 +1,11 @@
-include "Rarity.fbs";
+include "../flatdata/Rarity.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentConcentrationCardExcel {
     event_content_id: long;
     card_id: long;
-    rarity: Rarity;
+    rarity: FlatData.Rarity;
     image_path: string;
 }
 

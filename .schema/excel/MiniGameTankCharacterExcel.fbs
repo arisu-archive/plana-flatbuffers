@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -15,7 +15,7 @@ table MiniGameTankCharacterExcel {
     icon_resource_name: string;
     hud_icon_resource_name: string;
     unlock_condition_stage_id: long;
-    upgrade_item_parcel_type: ParcelType;
+    upgrade_item_parcel_type: FlatData.ParcelType;
     upgrade_item_parcel_id: long;
     upgrade_item_amount: long;
     max_hp: long;

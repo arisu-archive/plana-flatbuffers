@@ -1,10 +1,10 @@
-include "StatType.fbs";
+include "../flatdata/StatType.fbs";
 
 namespace MX.Data.Excel;
 
 table CharacterStatsDetailExcel {
     id: long;
-    detail_show_stats: [StatType];
+    detail_show_stats: [FlatData.StatType];
     is_stats_percent: [bool];
 }
 

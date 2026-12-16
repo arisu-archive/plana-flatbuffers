@@ -1,11 +1,11 @@
-include "CCGCharacterType.fbs";
+include "../flatdata/CCGCharacterType.fbs";
 
 namespace MX.Data.Excel;
 
 table MinigameCCGEnemyExcel {
     id: long;
     group_id: long;
-    character_type: CCGCharacterType;
+    character_type: FlatData.CCGCharacterType;
     order: int;
     character_id: long;
 }

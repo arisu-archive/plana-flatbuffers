@@ -1,15 +1,15 @@
-include "ParcelType.fbs";
-include "ShopCategoryType.fbs";
-include "ShopFilterType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/ShopCategoryType.fbs";
+include "../flatdata/ShopFilterType.fbs";
 
 namespace MX.Data.Excel;
 
 table ShopFilterClassifiedExcel {
     id: long;
-    category_type: ShopCategoryType;
-    consume_parcel_type: ParcelType;
+    category_type: FlatData.ShopCategoryType;
+    consume_parcel_type: FlatData.ParcelType;
     consume_parcel_id: long;
-    shop_filter_type: ShopFilterType;
+    shop_filter_type: FlatData.ShopFilterType;
     goods_id: long;
 }
 

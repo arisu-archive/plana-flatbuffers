@@ -32,21 +32,28 @@ class GachaSelectPickupGroupExcel(object):
         return 0
 
     # GachaSelectPickupGroupExcel
-    def GachaGroupId(self):
+    def NameKr(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # GachaSelectPickupGroupExcel
+    def GachaGroupId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaSelectPickupGroupExcel
     def CharacterId(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def GachaSelectPickupGroupExcelStart(builder):
-    builder.StartObject(3)
+    builder.StartObject(4)
 
 def Start(builder):
     GachaSelectPickupGroupExcelStart(builder)
@@ -57,14 +64,20 @@ def GachaSelectPickupGroupExcelAddId(builder, id):
 def AddId(builder, id):
     GachaSelectPickupGroupExcelAddId(builder, id)
 
+def GachaSelectPickupGroupExcelAddNameKr(builder, nameKr):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(nameKr), 0)
+
+def AddNameKr(builder, nameKr):
+    GachaSelectPickupGroupExcelAddNameKr(builder, nameKr)
+
 def GachaSelectPickupGroupExcelAddGachaGroupId(builder, gachaGroupId):
-    builder.PrependInt64Slot(1, gachaGroupId, 0)
+    builder.PrependInt64Slot(2, gachaGroupId, 0)
 
 def AddGachaGroupId(builder, gachaGroupId):
     GachaSelectPickupGroupExcelAddGachaGroupId(builder, gachaGroupId)
 
 def GachaSelectPickupGroupExcelAddCharacterId(builder, characterId):
-    builder.PrependInt64Slot(2, characterId, 0)
+    builder.PrependInt64Slot(3, characterId, 0)
 
 def AddCharacterId(builder, characterId):
     GachaSelectPickupGroupExcelAddCharacterId(builder, characterId)
@@ -82,10 +95,12 @@ class GachaSelectPickupGroupExcelT(object):
     def __init__(
         self,
         id = 0,
+        nameKr = None,
         gachaGroupId = 0,
         characterId = 0,
     ):
         self.id = id  # type: int
+        self.nameKr = nameKr  # type: Optional[str]
         self.gachaGroupId = gachaGroupId  # type: int
         self.characterId = characterId  # type: int
 
@@ -111,13 +126,18 @@ class GachaSelectPickupGroupExcelT(object):
         if gachaSelectPickupGroupExcel is None:
             return
         self.id = gachaSelectPickupGroupExcel.Id()
+        self.nameKr = gachaSelectPickupGroupExcel.NameKr()
         self.gachaGroupId = gachaSelectPickupGroupExcel.GachaGroupId()
         self.characterId = gachaSelectPickupGroupExcel.CharacterId()
 
     # GachaSelectPickupGroupExcelT
     def Pack(self, builder):
+        if self.nameKr is not None:
+            nameKr = builder.CreateString(self.nameKr)
         GachaSelectPickupGroupExcelStart(builder)
         GachaSelectPickupGroupExcelAddId(builder, self.id)
+        if self.nameKr is not None:
+            GachaSelectPickupGroupExcelAddNameKr(builder, nameKr)
         GachaSelectPickupGroupExcelAddGachaGroupId(builder, self.gachaGroupId)
         GachaSelectPickupGroupExcelAddCharacterId(builder, self.characterId)
         gachaSelectPickupGroupExcel = GachaSelectPickupGroupExcelEnd(builder)
@@ -125,4 +145,4 @@ class GachaSelectPickupGroupExcelT(object):
 
 # plana-flatbuffer: object-api conversion
 from FlatData._conversion import install_object_api as _install_object_api
-_install_object_api(GachaSelectPickupGroupExcelT, 'GachaSelectPickupGroupExcel', (('id', 'int64', False), ('gachaGroupId', 'int64', False), ('characterId', 'int64', False)))
+_install_object_api(GachaSelectPickupGroupExcelT, 'GachaSelectPickupGroupExcel', (('id', 'int64', False), ('nameKr', 'string', False), ('gachaGroupId', 'int64', False), ('characterId', 'int64', False)))

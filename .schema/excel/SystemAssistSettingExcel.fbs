@@ -1,9 +1,9 @@
-include "ContentType.fbs";
+include "../flatdata/ContentType.fbs";
 
 namespace MX.Data.Excel;
 
 table SystemAssistSettingExcel {
-    battle_type: ContentType;
+    battle_type: FlatData.ContentType;
     stage_id: long;
     character_setting_id: long;
     character_id: [long];

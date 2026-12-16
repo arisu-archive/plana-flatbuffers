@@ -1,10 +1,10 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table ConquestUnexpectedEventExcel {
     event_content_id: long;
-    unexpected_event_condition_type: ParcelType;
+    unexpected_event_condition_type: FlatData.ParcelType;
     unexpected_event_condition_unique_id: long;
     unexpected_event_condition_amount: long;
     unexpected_event_occur_daily_limit_count: int;

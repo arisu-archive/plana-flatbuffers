@@ -1,20 +1,20 @@
-include "DreamMakerParamOperationType.fbs";
-include "DreamMakerParameterType.fbs";
-include "DreamMakerResult.fbs";
-include "ParcelType.fbs";
+include "../flatdata/DreamMakerParamOperationType.fbs";
+include "../flatdata/DreamMakerParameterType.fbs";
+include "../flatdata/DreamMakerResult.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table MiniGameDreamScheduleResultExcel {
     id: long;
     event_content_id: long;
-    dream_maker_result: DreamMakerResult;
+    dream_maker_result: FlatData.DreamMakerResult;
     dream_maker_schedule_group: long;
     prob: int;
-    reward_parameter: [DreamMakerParameterType];
-    reward_parameter_operation_type: [DreamMakerParamOperationType];
+    reward_parameter: [FlatData.DreamMakerParameterType];
+    reward_parameter_operation_type: [FlatData.DreamMakerParamOperationType];
     reward_parameter_amount: [long];
-    reward_parcel_type: ParcelType;
+    reward_parcel_type: FlatData.ParcelType;
     reward_parcel_id: long;
     reward_parcel_amount: long;
 }

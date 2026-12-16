@@ -1,13 +1,13 @@
-include "ParcelType.fbs";
-include "School.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/School.fbs";
 
 namespace MX.Data.Excel;
 
 table ConquestGroupBonusExcel {
     conquest_bonus_id: long;
-    school: [School];
+    school: [FlatData.School];
     recommand_localize_etc_id: uint;
-    bonus_parcel_type: [ParcelType];
+    bonus_parcel_type: [FlatData.ParcelType];
     bonus_id: [long];
     bonus_character_count1: [int];
     bonus_percentage1: [long];

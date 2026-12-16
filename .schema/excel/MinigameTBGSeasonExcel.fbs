@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -15,10 +15,10 @@ table MinigameTBGSeasonExcel {
     echelon_slot2_portrait: string;
     echelon_slot3_portrait: string;
     echelon_slot4_portrait: string;
-    event_use_cost_type: ParcelType;
+    event_use_cost_type: FlatData.ParcelType;
     event_use_cost_id: long;
     session_use_cost_id: long;
-    echelon_revival_cost_type: ParcelType;
+    echelon_revival_cost_type: FlatData.ParcelType;
     echelon_revival_cost_id: long;
     echelon_revival_cost_amount: int;
     echelon_revival_session_cost_id: long;

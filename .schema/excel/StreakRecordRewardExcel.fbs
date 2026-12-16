@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -6,7 +6,7 @@ table StreakRecordRewardExcel {
     group_id: long;
     step: int;
     streak_day: int;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
     reward_parcel_amount: [long];
 }

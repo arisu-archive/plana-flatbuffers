@@ -1,4 +1,4 @@
-include "ScenarioModeSubTypes.fbs";
+include "../flatdata/ScenarioModeSubTypes.fbs";
 
 namespace MX.Data.Excel;
 
@@ -10,7 +10,7 @@ table ShopRecruitSettingExcel {
     another_percentage: int;
     twist_percentage: int;
     recruit_change_icon: string;
-    series_force_enter: ScenarioModeSubTypes;
+    series_force_enter: FlatData.ScenarioModeSubTypes;
 }
 
 root_type ShopRecruitSettingExcel;

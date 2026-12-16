@@ -1,14 +1,14 @@
-include "EventContentDiceRaceNodeType.fbs";
-include "ParcelType.fbs";
+include "../flatdata/EventContentDiceRaceNodeType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentDiceRaceNodeExcel {
     event_content_id: long;
     node_id: long;
-    event_content_dice_race_node_type: EventContentDiceRaceNodeType;
+    event_content_dice_race_node_type: FlatData.EventContentDiceRaceNodeType;
     move_forward_type_arg: int;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
     reward_amount: [long];
 }

@@ -1,11 +1,11 @@
-include "ContentType.fbs";
-include "Difficulty.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/Difficulty.fbs";
 
 namespace MX.Data.Excel;
 
 table CharacterLeveladjustmentExcel {
-    content_type: ContentType;
-    difficulty: Difficulty;
+    content_type: FlatData.ContentType;
+    difficulty: FlatData.Difficulty;
     level: int;
     ex_skill_level: int;
     public_skill_level: int;

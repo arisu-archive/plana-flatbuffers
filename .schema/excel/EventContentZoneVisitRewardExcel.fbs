@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,7 +8,7 @@ table EventContentZoneVisitRewardExcel {
     dev_name: string;
     character_id: long;
     character_dev_name: string;
-    visit_reward_parcel_type: [ParcelType];
+    visit_reward_parcel_type: [FlatData.ParcelType];
     visit_reward_parcel_id: [long];
     visit_reward_amount: [long];
     visit_reward_prob: [long];

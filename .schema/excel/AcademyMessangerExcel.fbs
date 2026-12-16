@@ -1,5 +1,5 @@
-include "AcademyMessageConditions.fbs";
-include "AcademyMessageTypes.fbs";
+include "../flatdata/AcademyMessageConditions.fbs";
+include "../flatdata/AcademyMessageTypes.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,14 +7,14 @@ table AcademyMessangerExcel {
     message_group_id: long;
     id: long;
     character_id: long;
-    message_condition: AcademyMessageConditions;
+    message_condition: FlatData.AcademyMessageConditions;
     condition_value: long;
     pre_condition_group_id: long;
     pre_condition_favor_schedule_id: long;
     favor_schedule_id: long;
     next_group_id: long;
     feedback_time_millisec: long;
-    message_type: AcademyMessageTypes;
+    message_type: FlatData.AcademyMessageTypes;
     image_path: string;
     message_kr: string;
     message_jp: string;

@@ -1,11 +1,11 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table MultiFloorRaidRewardExcel {
     reward_group_id: long;
     clear_stage_reward_prob: long;
-    clear_stage_reward_parcel_type: ParcelType;
+    clear_stage_reward_parcel_type: FlatData.ParcelType;
     clear_stage_reward_parcel_unique_id: long;
     clear_stage_reward_amount: long;
 }

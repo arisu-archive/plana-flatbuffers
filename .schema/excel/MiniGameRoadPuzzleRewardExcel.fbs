@@ -1,11 +1,11 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table MiniGameRoadPuzzleRewardExcel {
     event_content_id: long;
     unique_id: long;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
     reward_parcel_amount: [long];
 }

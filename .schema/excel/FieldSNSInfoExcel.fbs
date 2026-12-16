@@ -1,11 +1,11 @@
-include "FieldSNSStateType.fbs";
+include "../flatdata/FieldSNSStateType.fbs";
 
 namespace MX.Data.Excel;
 
 table FieldSNSInfoExcel {
     id: long;
     interaction_group_id: long;
-    sns_state_type: FieldSNSStateType;
+    sns_state_type: FlatData.FieldSNSStateType;
     state_localize_key: uint;
     desc_localize_key: uint;
 }

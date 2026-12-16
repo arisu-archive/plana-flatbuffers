@@ -1,5 +1,5 @@
-include "EquipmentOptionType.fbs";
-include "StatLevelUpType.fbs";
+include "../flatdata/EquipmentOptionType.fbs";
+include "../flatdata/StatLevelUpType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,7 +7,7 @@ table CharacterWeaponExcel {
     id: long;
     image_path: string;
     set_recipe: long;
-    stat_level_up_type: StatLevelUpType;
+    stat_level_up_type: FlatData.StatLevelUpType;
     attack_power: long;
     attack_power100: long;
     max_hp: long;
@@ -18,7 +18,7 @@ table CharacterWeaponExcel {
     recipe_id: [long];
     max_level: [int];
     learn_skill_slot: [string];
-    stat_type: [EquipmentOptionType];
+    stat_type: [FlatData.EquipmentOptionType];
     stat_value: [long];
 }
 

@@ -1,8 +1,8 @@
-include "EventContentReleaseType.fbs";
-include "EventContentType.fbs";
-include "OpenConditionContent.fbs";
-include "RewardTag.fbs";
-include "SubEventType.fbs";
+include "../flatdata/EventContentReleaseType.fbs";
+include "../flatdata/EventContentType.fbs";
+include "../flatdata/OpenConditionContent.fbs";
+include "../flatdata/RewardTag.fbs";
+include "../flatdata/SubEventType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,14 +11,14 @@ table EventContentSeasonExcel {
     original_event_content_id: long;
     is_return: bool;
     name: string;
-    event_content_type: EventContentType;
-    open_condition_content: OpenConditionContent;
+    event_content_type: FlatData.EventContentType;
+    open_condition_content: FlatData.OpenConditionContent;
     event_campaign_stage_id: [long];
     scenario_mode_id: [long];
     scenario_group_id: [long];
     event_display: bool;
     icon_order: int;
-    sub_event_type: SubEventType;
+    sub_event_type: FlatData.SubEventType;
     sub_event: bool;
     event_item_id: long;
     main_event_id: long;
@@ -43,9 +43,9 @@ table EventContentSeasonExcel {
     minigame_mission_bg_image_path: string;
     card_bg_image_path: string;
     event_assist: bool;
-    event_content_release_type: EventContentReleaseType;
+    event_content_release_type: FlatData.EventContentReleaseType;
     event_content_stage_reward_id_permanent: long;
-    reward_tag_permanent: RewardTag;
+    reward_tag_permanent: FlatData.RewardTag;
     mini_event_short_cut_scenario_mode_id: long;
     scenario_content_collection_group_id: long;
 }

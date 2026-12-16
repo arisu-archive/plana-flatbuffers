@@ -1,5 +1,5 @@
-include "EventContentScenarioConditionType.fbs";
-include "ParcelType.fbs";
+include "../flatdata/EventContentScenarioConditionType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -14,14 +14,14 @@ table EventContentScenarioExcel {
     is_meetup: bool;
     is_omnibus: bool;
     scenario_group_id: [long];
-    scenario_condition_type: EventContentScenarioConditionType;
+    scenario_condition_type: FlatData.EventContentScenarioConditionType;
     condition_amount: long;
     condition_event_content_id: long;
     cleared_scenario_group_id: long;
     recollection_summary_localize_scenario_id: uint;
     recollection_resource: string;
     is_recollection_horizon: bool;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_id: [long];
     reward_amount: [int];
 }

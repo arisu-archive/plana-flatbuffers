@@ -1,14 +1,14 @@
-include "ParcelType.fbs";
-include "TBGOptionSuccessType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/TBGOptionSuccessType.fbs";
 
 namespace MX.Data.Excel;
 
 table MinigameTBGEncounterRewardExcel {
     group_id: long;
     unique_id: long;
-    tbg_option_success_type: TBGOptionSuccessType;
+    tbg_option_success_type: FlatData.TBGOptionSuccessType;
     paremeter: long;
-    parcel_type: ParcelType;
+    parcel_type: FlatData.ParcelType;
     parcel_id: long;
     amount: long;
     prob: int;

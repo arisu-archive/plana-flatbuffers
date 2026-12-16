@@ -1,11 +1,11 @@
-include "ConquestProgressType.fbs";
+include "../flatdata/ConquestProgressType.fbs";
 
 namespace MX.Data.Excel;
 
 table ConquestProgressResourceExcel {
     id: long;
     event_content_id: long;
-    group: ConquestProgressType;
+    group: FlatData.ConquestProgressType;
     progress_resource: string;
     voice_id: [uint];
     progress_localize_code: string;

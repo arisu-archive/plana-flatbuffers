@@ -1,12 +1,12 @@
-include "CharacterVoiceOverridePriority.fbs";
-include "OperatorCondition.fbs";
+include "../flatdata/CharacterVoiceOverridePriority.fbs";
+include "../flatdata/OperatorCondition.fbs";
 
 namespace MX.Data.Excel;
 
 table OperatorExcel {
     unique_id: long;
     group_id: string;
-    operator_condition: OperatorCondition;
+    operator_condition: FlatData.OperatorCondition;
     output_sequence: int;
     random_weight: int;
     output_delay: int;
@@ -16,7 +16,7 @@ table OperatorExcel {
     text_localize_key: string;
     voice_id: [uint];
     operator_wait_queue: bool;
-    character_voice_override_priority: CharacterVoiceOverridePriority;
+    character_voice_override_priority: FlatData.CharacterVoiceOverridePriority;
 }
 
 root_type OperatorExcel;

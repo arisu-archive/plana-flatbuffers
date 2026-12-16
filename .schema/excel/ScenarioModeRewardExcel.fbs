@@ -1,13 +1,13 @@
-include "ParcelType.fbs";
-include "RewardTag.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/RewardTag.fbs";
 
 namespace MX.Data.Excel;
 
 table ScenarioModeRewardExcel {
     scenario_mode_reward_id: long;
-    reward_tag: RewardTag;
+    reward_tag: FlatData.RewardTag;
     reward_prob: int;
-    reward_parcel_type: ParcelType;
+    reward_parcel_type: FlatData.ParcelType;
     reward_parcel_id: long;
     reward_parcel_amount: int;
     is_displayed: bool;

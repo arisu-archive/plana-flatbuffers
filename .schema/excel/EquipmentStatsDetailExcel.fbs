@@ -1,9 +1,9 @@
-include "EquipmentOptionType.fbs";
+include "../flatdata/EquipmentOptionType.fbs";
 
 namespace MX.Data.Excel;
 
 table EquipmentStatsDetailExcel {
-    detail_show_stats: EquipmentOptionType;
+    detail_show_stats: FlatData.EquipmentOptionType;
     is_stats_percent: bool;
 }
 

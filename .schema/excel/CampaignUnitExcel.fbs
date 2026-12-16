@@ -1,6 +1,6 @@
-include "HexaUnitGrade.fbs";
-include "StrategyAIType.fbs";
-include "TacticEnvironment.fbs";
+include "../flatdata/HexaUnitGrade.fbs";
+include "../flatdata/StrategyAIType.fbs";
+include "../flatdata/TacticEnvironment.fbs";
 
 namespace MX.Data.Excel;
 
@@ -14,9 +14,9 @@ table CampaignUnitExcel {
     clear_scenario_group_id: [long];
     ground_id: long;
     move_range: int;
-    ai_move_type: StrategyAIType;
-    grade: HexaUnitGrade;
-    environment_type: TacticEnvironment;
+    ai_move_type: FlatData.StrategyAIType;
+    grade: FlatData.HexaUnitGrade;
+    environment_type: FlatData.TacticEnvironment;
     scale: float;
     is_tactic_skip: bool;
 }

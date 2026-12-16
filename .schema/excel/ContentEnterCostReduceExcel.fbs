@@ -1,13 +1,13 @@
-include "ContentType.fbs";
-include "ParcelType.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table ContentEnterCostReduceExcel {
     enter_cost_reduce_group_id: long;
-    content_type: ContentType;
+    content_type: FlatData.ContentType;
     stage_id: long;
-    reduce_enter_cost_type: ParcelType;
+    reduce_enter_cost_type: FlatData.ParcelType;
     reduce_enter_cost_id: long;
     reduce_amount: long;
 }

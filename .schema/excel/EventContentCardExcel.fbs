@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,7 +8,7 @@ table EventContentCardExcel {
     localize_etc_id: uint;
     icon_path: string;
     back_icon_path: string;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
 }
 

@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -6,10 +6,10 @@ table ProductSelectionGroupExcel {
     product_selection_group_id: long;
     product_selection_group_component_id: long;
     display_order: long;
-    parcel_type: ParcelType;
+    parcel_type: FlatData.ParcelType;
     parcel_id: long;
     result_amount: long;
-    condition_parcel_type: ParcelType;
+    condition_parcel_type: FlatData.ParcelType;
     condition_parcel_id: long;
 }
 

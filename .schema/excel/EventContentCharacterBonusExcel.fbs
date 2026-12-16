@@ -1,11 +1,11 @@
-include "EventContentItemType.fbs";
+include "../flatdata/EventContentItemType.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentCharacterBonusExcel {
     event_content_id: long;
     character_id: long;
-    event_content_item_type: [EventContentItemType];
+    event_content_item_type: [FlatData.EventContentItemType];
     bonus_percentage: [long];
 }
 

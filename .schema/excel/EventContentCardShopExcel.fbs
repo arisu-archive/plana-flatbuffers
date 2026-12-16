@@ -1,19 +1,19 @@
-include "ParcelType.fbs";
-include "Rarity.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/Rarity.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentCardShopExcel {
     event_content_id: long;
     id: long;
-    rarity: Rarity;
+    rarity: FlatData.Rarity;
     cost_goods_id: long;
     card_group_id: int;
     is_legacy: bool;
     refresh_group: int;
     prob: int;
     prob_weight1: int;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
     reward_parcel_amount: [long];
 }

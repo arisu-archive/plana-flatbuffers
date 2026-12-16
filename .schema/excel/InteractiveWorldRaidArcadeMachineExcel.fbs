@@ -1,10 +1,10 @@
-include "EventContentType.fbs";
+include "../flatdata/EventContentType.fbs";
 
 namespace MX.Data.Excel;
 
 table InteractiveWorldRaidArcadeMachineExcel {
     event_content_id: long;
-    mini_game_type: [EventContentType];
+    mini_game_type: [FlatData.EventContentType];
     mini_game_cost_item_id: [long];
     mini_game_cost_item_amount: [long];
     mini_game_soft_limit_item_id: [string];

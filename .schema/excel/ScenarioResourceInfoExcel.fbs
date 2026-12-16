@@ -1,4 +1,4 @@
-include "ScenarioModeSubTypes.fbs";
+include "../flatdata/ScenarioModeSubTypes.fbs";
 
 namespace MX.Data.Excel;
 
@@ -14,7 +14,7 @@ table ScenarioResourceInfoExcel {
     ratio: int;
     lobby_ani_path: string;
     movie_cg_path: string;
-    scenario_force_enter: ScenarioModeSubTypes;
+    scenario_force_enter: FlatData.ScenarioModeSubTypes;
     localize_id: uint;
     academy_lobby_character_id: [long];
     sweep_animation: [string];

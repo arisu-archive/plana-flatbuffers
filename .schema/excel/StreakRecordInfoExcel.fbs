@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,7 +11,7 @@ table StreakRecordInfoExcel {
     purchase_reward_group_id: long;
     title_image_path: string;
     decoration_image_path: string;
-    restore_cost_parcel_type: ParcelType;
+    restore_cost_parcel_type: FlatData.ParcelType;
     restore_cost_parcel_id: long;
     restore_cost_parcel_amount: long;
     cost_increase_day_max: long;

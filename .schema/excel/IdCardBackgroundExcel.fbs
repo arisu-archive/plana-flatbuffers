@@ -1,10 +1,10 @@
-include "Rarity.fbs";
+include "../flatdata/Rarity.fbs";
 
 namespace MX.Data.Excel;
 
 table IdCardBackgroundExcel {
     id: long;
-    rarity: Rarity;
+    rarity: FlatData.Rarity;
     display_order: long;
     collection_visible: bool;
     is_default: bool;

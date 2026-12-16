@@ -1,6 +1,6 @@
-include "ParcelType.fbs";
-include "StarGoalType.fbs";
-include "TankRacingStageType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/StarGoalType.fbs";
+include "../flatdata/TankRacingStageType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -9,14 +9,14 @@ table MiniGameTankStageExcel {
     unique_id: long;
     stage_number: long;
     name: uint;
-    stage_type: TankRacingStageType;
+    stage_type: FlatData.TankRacingStageType;
     prev_stage_id: long;
     stage_duration: long;
-    cost_parcel_type: ParcelType;
+    cost_parcel_type: FlatData.ParcelType;
     cost_parcel_id: long;
     cost_parcel_amount: int;
     reward_group_id: long;
-    star_goal: [StarGoalType];
+    star_goal: [FlatData.StarGoalType];
     star_goal_amount: [int];
     boss_entry_player_tank_group_ids: [long];
     boss_entry_boss_group_ids: [long];

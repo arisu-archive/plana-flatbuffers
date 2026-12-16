@@ -1,9 +1,9 @@
-include "VoiceEvent.fbs";
+include "../flatdata/VoiceEvent.fbs";
 
 namespace MX.Data.Excel;
 
 table VoiceCommonExcel {
-    voice_event: VoiceEvent;
+    voice_event: FlatData.VoiceEvent;
     rate: long;
     voice_hash: [uint];
 }

@@ -1,10 +1,10 @@
-include "RaidBossGroupType.fbs";
+include "../flatdata/RaidBossGroupType.fbs";
 
 namespace MX.Data.Excel;
 
 table RaidContentPlayGuideExcel {
     id: long;
-    raid_boss_group_type: RaidBossGroupType;
+    raid_boss_group_type: FlatData.RaidBossGroupType;
     is_pc_build: bool;
     display_order: int;
     guide_title: uint;

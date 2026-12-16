@@ -1,11 +1,11 @@
-include "CCGCardType.fbs";
-include "CCGTagType.fbs";
+include "../flatdata/CCGCardType.fbs";
+include "../flatdata/CCGTagType.fbs";
 
 namespace MX.Data.Excel;
 
 table MinigameCCGCardExcel {
     id: long;
-    type: CCGCardType;
+    type: FlatData.CCGCardType;
     is_disposal: bool;
     active_skill_id: int;
     active_skill_cost: int;
@@ -16,7 +16,7 @@ table MinigameCCGCardExcel {
     description: string;
     image_path: string;
     ui_image_path: string;
-    tags: [CCGTagType];
+    tags: [FlatData.CCGTagType];
 }
 
 root_type MinigameCCGCardExcel;

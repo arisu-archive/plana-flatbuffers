@@ -1,5 +1,5 @@
-include "EchelonExtensionType.fbs";
-include "WorldRaidDifficulty.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/WorldRaidDifficulty.fbs";
 
 namespace MX.Data.Excel;
 
@@ -13,7 +13,7 @@ table WorldRaidStageExcel {
     raid_character_id: long;
     boss_character_id: [long];
     assist_character_limit_count: long;
-    world_raid_difficulty: WorldRaidDifficulty;
+    world_raid_difficulty: FlatData.WorldRaidDifficulty;
     difficulty_open_condition: bool;
     raid_enter_amount: long;
     re_enter_amount: long;
@@ -38,7 +38,7 @@ table WorldRaidStageExcel {
     ally_passive_skill: [string];
     ally_passive_skill_level: [int];
     save_current_local_boss_hp: bool;
-    echelon_extension_type: EchelonExtensionType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
 }
 
 root_type WorldRaidStageExcel;

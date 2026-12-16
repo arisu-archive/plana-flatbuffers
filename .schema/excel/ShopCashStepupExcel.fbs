@@ -1,7 +1,7 @@
-include "ProductCategory.fbs";
-include "ProductDisplayTag.fbs";
-include "ProductSaleType.fbs";
-include "TargetGroup.fbs";
+include "../flatdata/ProductCategory.fbs";
+include "../flatdata/ProductDisplayTag.fbs";
+include "../flatdata/ProductSaleType.fbs";
+include "../flatdata/TargetGroup.fbs";
 
 namespace MX.Data.Excel;
 
@@ -10,14 +10,14 @@ table ShopCashStepupExcel {
     step: int;
     is_free_product: bool;
     shop_cash_ids: [long];
-    target_group: TargetGroup;
+    target_group: FlatData.TargetGroup;
     title_path: string;
     colors: [string];
     localize_code_id: uint;
     bottom_box_prefab_name: string;
-    category_type: ProductCategory;
-    stepup_display_tag: ProductDisplayTag;
-    product_sale_type: ProductSaleType;
+    category_type: FlatData.ProductCategory;
+    stepup_display_tag: FlatData.ProductDisplayTag;
+    product_sale_type: FlatData.ProductSaleType;
     sale_period_from: string;
     sale_period_to: string;
     product_sale_day: long;

@@ -1,10 +1,10 @@
-include "Geas.fbs";
+include "../flatdata/Geas.fbs";
 
 namespace MX.Data.Excel;
 
 table MiniGameShootingGeasExcel {
     unique_id: long;
-    geas_type: Geas;
+    geas_type: FlatData.Geas;
     icon: string;
     probability: long;
     max_overlap_count: int;

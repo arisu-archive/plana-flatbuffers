@@ -1,4 +1,4 @@
-include "DreamMakerParameterType.fbs";
+include "../flatdata/DreamMakerParameterType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -6,7 +6,7 @@ table MiniGameDreamCollectionScenarioExcel {
     id: long;
     is_skip: bool;
     event_content_id: long;
-    parameter: [DreamMakerParameterType];
+    parameter: [FlatData.DreamMakerParameterType];
     parameter_amount: [long];
     scenario_group_id: long;
 }

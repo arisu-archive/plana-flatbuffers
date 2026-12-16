@@ -1,7 +1,0 @@
-namespace MX.Data.Excel;
-
-enum ConcentrationRewardType: int {
-    None = 0,
-    PairMatch = 1,
-    RoundRenewal = 2,
-}

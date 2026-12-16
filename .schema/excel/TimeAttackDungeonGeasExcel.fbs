@@ -1,10 +1,10 @@
-include "TimeAttackDungeonType.fbs";
+include "../flatdata/TimeAttackDungeonType.fbs";
 
 namespace MX.Data.Excel;
 
 table TimeAttackDungeonGeasExcel {
     id: long;
-    time_attack_dungeon_type: TimeAttackDungeonType;
+    time_attack_dungeon_type: FlatData.TimeAttackDungeonType;
     localize_etc_key: uint;
     battle_duration: long;
     clear_default_point: long;

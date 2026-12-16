@@ -1,4 +1,4 @@
-include "Difficulty.fbs";
+include "../flatdata/Difficulty.fbs";
 
 namespace MX.Data.Excel;
 
@@ -6,7 +6,7 @@ table MiniGameShootingStageExcel {
     unique_id: long;
     bgm_id: [long];
     cost_goods_id: long;
-    difficulty: Difficulty;
+    difficulty: FlatData.Difficulty;
     design_level: string;
     art_level: string;
     start_battle_duration: long;

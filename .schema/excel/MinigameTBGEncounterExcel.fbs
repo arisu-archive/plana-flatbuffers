@@ -1,5 +1,5 @@
-include "TBGObjectType.fbs";
-include "TBGThemaType.fbs";
+include "../flatdata/TBGObjectType.fbs";
+include "../flatdata/TBGThemaType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,8 +8,8 @@ table MinigameTBGEncounterExcel {
     unique_id: long;
     all_thema: bool;
     thema_index: int;
-    thema_type: TBGThemaType;
-    object_type: TBGObjectType;
+    thema_type: FlatData.TBGThemaType;
+    object_type: FlatData.TBGObjectType;
     enemy_image_path: string;
     enemy_prefab_name: string;
     enemy_name_localize: string;

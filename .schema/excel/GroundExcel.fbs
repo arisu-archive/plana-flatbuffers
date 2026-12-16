@@ -1,10 +1,10 @@
-include "ArmorType.fbs";
-include "BulletType.fbs";
-include "ShowSkillCutIn.fbs";
-include "StageTopography.fbs";
-include "TacticSkillUse.fbs";
-include "TacticSpeed.fbs";
-include "UIEnemyCountType.fbs";
+include "../flatdata/ArmorType.fbs";
+include "../flatdata/BulletType.fbs";
+include "../flatdata/ShowSkillCutIn.fbs";
+include "../flatdata/StageTopography.fbs";
+include "../flatdata/TacticSkillUse.fbs";
+include "../flatdata/TacticSpeed.fbs";
+include "../flatdata/UIEnemyCountType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -13,10 +13,10 @@ table GroundExcel {
     stage_file_name: [string];
     ground_scene_name: string;
     formation_group_id: long;
-    stage_topography: [StageTopography];
-    enemy_bullet_type: BulletType;
-    enemy_armor_type: ArmorType;
-    enemy_sub_armor_type: ArmorType;
+    stage_topography: [FlatData.StageTopography];
+    enemy_bullet_type: FlatData.BulletType;
+    enemy_armor_type: FlatData.ArmorType;
+    enemy_sub_armor_type: FlatData.ArmorType;
     level_npc: long;
     level_minion: long;
     level_elite: long;
@@ -49,12 +49,12 @@ table GroundExcel {
     bgm_id: long;
     warning_ui: bool;
     tss_hatch_open: bool;
-    forced_tactic_speed: TacticSpeed;
-    forced_skill_use: TacticSkillUse;
-    show_npc_skill_cut_in: ShowSkillCutIn;
+    forced_tactic_speed: FlatData.TacticSpeed;
+    forced_skill_use: FlatData.TacticSkillUse;
+    show_npc_skill_cut_in: FlatData.ShowSkillCutIn;
     immune_hit_before_time_out_end: bool;
     ui_battle_hide_from_scratch: bool;
-    ui_enemy_count: UIEnemyCountType;
+    ui_enemy_count: FlatData.UIEnemyCountType;
     battle_ready_timeline_path: string;
     before_victory_timeline_path: string;
     skip_battle_end: bool;

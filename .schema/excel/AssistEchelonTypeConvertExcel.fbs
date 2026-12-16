@@ -1,10 +1,10 @@
-include "EchelonType.fbs";
+include "../flatdata/EchelonType.fbs";
 
 namespace MX.Data.Excel;
 
 table AssistEchelonTypeConvertExcel {
-    contents: EchelonType;
-    convert_to: EchelonType;
+    contents: FlatData.EchelonType;
+    convert_to: FlatData.EchelonType;
 }
 
 root_type AssistEchelonTypeConvertExcel;

@@ -1,6 +1,0 @@
-namespace MX.Data.Excel;
-
-enum AttendanceCountRule: int {
-    Accumulation = 0,
-    Date = 1,
-}

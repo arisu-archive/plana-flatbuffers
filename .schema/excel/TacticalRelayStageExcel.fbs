@@ -1,9 +1,9 @@
-include "ArmorType.fbs";
-include "Difficulty.fbs";
-include "EchelonExtensionType.fbs";
-include "ParcelType.fbs";
-include "StageTopography.fbs";
-include "TacticalRelayStageType.fbs";
+include "../flatdata/ArmorType.fbs";
+include "../flatdata/Difficulty.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/StageTopography.fbs";
+include "../flatdata/TacticalRelayStageType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,9 +11,9 @@ table TacticalRelayStageExcel {
     id: long;
     name: string;
     season_id: long;
-    stage_type: TacticalRelayStageType;
+    stage_type: FlatData.TacticalRelayStageType;
     stage_number: string;
-    stage_difficulty: Difficulty;
+    stage_difficulty: FlatData.Difficulty;
     waves_per_sections: [int];
     battle_duration: long;
     recommand_level: int;
@@ -22,10 +22,10 @@ table TacticalRelayStageExcel {
     min_skill_level_for_guide: [long];
     prev_stage_id: long;
     ground_id: long;
-    stage_topography: StageTopography;
-    enemy_armor_type: ArmorType;
-    enemy_sub_armor_type: ArmorType;
-    stage_enter_cost_type: ParcelType;
+    stage_topography: FlatData.StageTopography;
+    enemy_armor_type: FlatData.ArmorType;
+    enemy_sub_armor_type: FlatData.ArmorType;
+    stage_enter_cost_type: FlatData.ParcelType;
     stage_enter_cost_id: long;
     stage_enter_cost_amount: int;
     tactic_reward_exp: long;
@@ -38,7 +38,7 @@ table TacticalRelayStageExcel {
     echelon_count: int;
     apc_slot_define_id: long;
     favor_collection_score_bonus_id: long;
-    echelon_extension_type: EchelonExtensionType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
     assist_slot: int;
     stage_hint: uint;
     wave_info_tip_icon_path: [string];

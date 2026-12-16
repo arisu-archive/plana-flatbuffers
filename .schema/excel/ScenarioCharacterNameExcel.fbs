@@ -1,16 +1,16 @@
-include "ProductionStep.fbs";
-include "ScenarioCharacterShapes.fbs";
+include "../flatdata/ProductionStep.fbs";
+include "../flatdata/ScenarioCharacterShapes.fbs";
 
 namespace MX.Data.Excel;
 
 table ScenarioCharacterNameExcel {
     character_name: uint;
-    production_step: ProductionStep;
+    production_step: FlatData.ProductionStep;
     name_kr: string;
     nickname_kr: string;
     name_jp: string;
     nickname_jp: string;
-    shape: ScenarioCharacterShapes;
+    shape: FlatData.ScenarioCharacterShapes;
     spine_prefab_name: string;
     small_portrait: string;
 }

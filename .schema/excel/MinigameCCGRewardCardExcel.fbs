@@ -1,11 +1,11 @@
-include "CCGEntityType.fbs";
+include "../flatdata/CCGEntityType.fbs";
 
 namespace MX.Data.Excel;
 
 table MinigameCCGRewardCardExcel {
     id: long;
     group_id: long;
-    entity_type: CCGEntityType;
+    entity_type: FlatData.CCGEntityType;
     card_id: long;
     card_rarity: int;
 }

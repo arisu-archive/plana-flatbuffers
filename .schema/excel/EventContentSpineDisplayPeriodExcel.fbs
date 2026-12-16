@@ -1,10 +1,10 @@
-include "DialogCategory.fbs";
+include "../flatdata/DialogCategory.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentSpineDisplayPeriodExcel {
     event_content_id: long;
-    dialog_category: DialogCategory;
+    dialog_category: FlatData.DialogCategory;
     costume_unique_id: long;
     show_period_from: string;
     show_period_to: string;

@@ -1,10 +1,10 @@
-include "RecommendPageType.fbs";
+include "../flatdata/RecommendPageType.fbs";
 
 namespace MX.Data.Excel;
 
 table ShopCashRecommendExcel {
     id: long;
-    recommend_page_type: RecommendPageType;
+    recommend_page_type: FlatData.RecommendPageType;
     shop_cash_id: long;
     display_order: int;
     visible_period_from: string;

@@ -1,5 +1,5 @@
-include "CVCollectionType.fbs";
-include "CVUnlockScenarioType.fbs";
+include "../flatdata/CVCollectionType.fbs";
+include "../flatdata/CVUnlockScenarioType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -17,8 +17,8 @@ table CharacterDialogEmojiExcel {
     costume_unique_id: long;
     display_order: long;
     collection_visible: bool;
-    cv_collection_type: CVCollectionType;
-    cv_unlock_scenario_type: CVUnlockScenarioType;
+    cv_collection_type: FlatData.CVCollectionType;
+    cv_unlock_scenario_type: FlatData.CVUnlockScenarioType;
     scenario_group_id: long;
     unlock_event_season: long;
     localize_cv_group: string;

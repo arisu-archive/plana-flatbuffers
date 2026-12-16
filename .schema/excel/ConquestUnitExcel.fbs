@@ -1,9 +1,9 @@
-include "ConquestEnemyType.fbs";
-include "ConquestTeamType.fbs";
-include "EchelonExtensionType.fbs";
-include "ParcelType.fbs";
-include "StageTopography.fbs";
-include "StarGoalType.fbs";
+include "../flatdata/ConquestEnemyType.fbs";
+include "../flatdata/ConquestTeamType.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/StageTopography.fbs";
+include "../flatdata/StarGoalType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -17,29 +17,29 @@ table ConquestUnitExcel {
     shield_effect_scale: float;
     unit_fx_prefab_name: string;
     point_animation: string;
-    enemy_type: ConquestEnemyType;
-    team: ConquestTeamType;
+    enemy_type: FlatData.ConquestEnemyType;
+    team: FlatData.ConquestTeamType;
     unit_group: long;
     prev_unit_group: long;
     battle_duration: long;
     ground_id: long;
-    star_goal: [StarGoalType];
+    star_goal: [FlatData.StarGoalType];
     star_goal_amount: [int];
     group_buff_id: long;
-    stage_enter_cost_type: ParcelType;
+    stage_enter_cost_type: FlatData.ParcelType;
     stage_enter_cost_id: long;
     stage_enter_cost_amount: int;
-    manage_echelon_stage_enter_cost_type: ParcelType;
+    manage_echelon_stage_enter_cost_type: FlatData.ParcelType;
     manage_echelon_stage_enter_cost_id: long;
     manage_echelon_stage_enter_cost_amount: int;
     enter_scenario_group_id: long;
     clear_scenario_group_id: long;
     conquest_reward_id: long;
-    stage_topography: StageTopography;
+    stage_topography: FlatData.StageTopography;
     recommand_level: int;
     tactic_reward_exp: long;
     fixed_echelon_id: long;
-    echelon_extension_type: EchelonExtensionType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
 }
 
 root_type ConquestUnitExcel;

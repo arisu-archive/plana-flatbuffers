@@ -1,15 +1,15 @@
-include "ArenaRewardType.fbs";
-include "ParcelType.fbs";
+include "../flatdata/ArenaRewardType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table ArenaRewardExcel {
     unique_id: long;
-    arena_reward_type: ArenaRewardType;
+    arena_reward_type: FlatData.ArenaRewardType;
     rank_start: long;
     rank_end: long;
     rank_icon_path: string;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_unique_id: [long];
     reward_parcel_amount: [long];
 }

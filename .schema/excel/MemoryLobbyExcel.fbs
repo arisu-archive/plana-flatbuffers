@@ -1,15 +1,15 @@
-include "MemoryLobbyCategory.fbs";
-include "ProductionStep.fbs";
+include "../flatdata/MemoryLobbyCategory.fbs";
+include "../flatdata/ProductionStep.fbs";
 
 namespace MX.Data.Excel;
 
 table MemoryLobbyExcel {
     id: long;
-    production_step: ProductionStep;
+    production_step: FlatData.ProductionStep;
     localize_etc_id: uint;
     character_id: long;
     prefab_name: string;
-    memory_lobby_category: MemoryLobbyCategory;
+    memory_lobby_category: FlatData.MemoryLobbyCategory;
     slot_texture_name: string;
     reward_texture_name: string;
     bgm_id: long;

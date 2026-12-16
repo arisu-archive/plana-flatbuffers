@@ -1,6 +1,6 @@
-include "GuideMissionTabType.fbs";
-include "ParcelType.fbs";
-include "TargetGroup.fbs";
+include "../flatdata/GuideMissionTabType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/TargetGroup.fbs";
 
 namespace MX.Data.Excel;
 
@@ -9,7 +9,7 @@ table GuideMissionSeasonExcel {
     title_localize_code: string;
     permanent_infomation_localize_code: string;
     infomation_localize_code: string;
-    target_group: TargetGroup;
+    target_group: FlatData.TargetGroup;
     enabled: bool;
     banner_open_date: string;
     start_date: string;
@@ -25,10 +25,10 @@ table GuideMissionSeasonExcel {
     lobby_banner_image: string;
     background_image: string;
     title_image: string;
-    requirement_parcel_type: ParcelType;
+    requirement_parcel_type: FlatData.ParcelType;
     requirement_parcel_id: long;
     requirement_parcel_amount: int;
-    tab_type: GuideMissionTabType;
+    tab_type: FlatData.GuideMissionTabType;
     is_permanent: bool;
     pre_season_id: long;
 }

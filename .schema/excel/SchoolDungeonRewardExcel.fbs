@@ -1,14 +1,14 @@
-include "ParcelType.fbs";
-include "RewardTag.fbs";
-include "SchoolDungeonType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/RewardTag.fbs";
+include "../flatdata/SchoolDungeonType.fbs";
 
 namespace MX.Data.Excel;
 
 table SchoolDungeonRewardExcel {
     group_id: long;
-    dungeon_type: SchoolDungeonType;
-    reward_tag: RewardTag;
-    reward_parcel_type: ParcelType;
+    dungeon_type: FlatData.SchoolDungeonType;
+    reward_tag: FlatData.RewardTag;
+    reward_parcel_type: FlatData.ParcelType;
     reward_parcel_id: long;
     reward_parcel_amount: long;
     reward_parcel_probability: long;

@@ -1,11 +1,11 @@
-include "VoiceMailType.fbs";
+include "../flatdata/VoiceMailType.fbs";
 
 namespace MX.Data.Excel;
 
 table VoiceMailExcel {
     voice_mail_id: long;
     character_id: long;
-    voice_mail_type: VoiceMailType;
+    voice_mail_type: FlatData.VoiceMailType;
     unlock_favor_level: long;
     pre_condition_voice_mail_id: [long];
     voice_mail_reward_id: long;

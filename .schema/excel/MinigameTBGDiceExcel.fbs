@@ -1,4 +1,4 @@
-include "TBGProbModifyCondition.fbs";
+include "../flatdata/TBGProbModifyCondition.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,7 +8,7 @@ table MinigameTBGDiceExcel {
     dice_group: int;
     dice_result: int;
     prob: int;
-    prob_modify_condition: [TBGProbModifyCondition];
+    prob_modify_condition: [FlatData.TBGProbModifyCondition];
     prob_modify_value: [int];
     prob_modify_limit: [int];
 }

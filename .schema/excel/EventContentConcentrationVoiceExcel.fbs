@@ -1,11 +1,11 @@
-include "ConcentrationVoiceCondition.fbs";
+include "../flatdata/ConcentrationVoiceCondition.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentConcentrationVoiceExcel {
     event_content_id: long;
     unique_id: long;
-    voice_condition: ConcentrationVoiceCondition;
+    voice_condition: FlatData.ConcentrationVoiceCondition;
     voice_clip: uint;
 }
 

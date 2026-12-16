@@ -1,7 +1,7 @@
-include "Club.fbs";
-include "School.fbs";
-include "TacticRole.fbs";
-include "WeaponType.fbs";
+include "../flatdata/Club.fbs";
+include "../flatdata/School.fbs";
+include "../flatdata/TacticRole.fbs";
+include "../flatdata/WeaponType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -10,10 +10,10 @@ table EchelonConstraintExcel {
     is_white_list: bool;
     character_id: [long];
     personality_id: [long];
-    weapon_type: WeaponType;
-    school: School;
-    club: Club;
-    role: TacticRole;
+    weapon_type: FlatData.WeaponType;
+    school: FlatData.School;
+    club: FlatData.Club;
+    role: FlatData.TacticRole;
 }
 
 root_type EchelonConstraintExcel;

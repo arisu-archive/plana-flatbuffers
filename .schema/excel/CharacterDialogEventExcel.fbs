@@ -1,11 +1,11 @@
-include "CVCollectionType.fbs";
-include "CVUnlockScenarioType.fbs";
-include "DialogCategory.fbs";
-include "DialogCondition.fbs";
-include "DialogConditionDetail.fbs";
-include "DialogType.fbs";
-include "ProductionStep.fbs";
-include "ScenarioCharacterShapes.fbs";
+include "../flatdata/CVCollectionType.fbs";
+include "../flatdata/CVUnlockScenarioType.fbs";
+include "../flatdata/DialogCategory.fbs";
+include "../flatdata/DialogCondition.fbs";
+include "../flatdata/DialogConditionDetail.fbs";
+include "../flatdata/DialogType.fbs";
+include "../flatdata/ProductionStep.fbs";
+include "../flatdata/ScenarioCharacterShapes.fbs";
 
 namespace MX.Data.Excel;
 
@@ -14,13 +14,13 @@ table CharacterDialogEventExcel {
     original_character_id: long;
     display_order: long;
     event_id: long;
-    production_step: ProductionStep;
-    dialog_category: DialogCategory;
-    dialog_condition: DialogCondition;
-    dialog_condition_detail: DialogConditionDetail;
+    production_step: FlatData.ProductionStep;
+    dialog_category: FlatData.DialogCategory;
+    dialog_condition: FlatData.DialogCondition;
+    dialog_condition_detail: FlatData.DialogConditionDetail;
     dialog_condition_detail_value: long;
     group_id: long;
-    dialog_type: DialogType;
+    dialog_type: FlatData.DialogType;
     action_name: string;
     duration: long;
     animation_name: string;
@@ -28,12 +28,12 @@ table CharacterDialogEventExcel {
     localize_jp: string;
     voice_id: [uint];
     collection_visible: bool;
-    cv_collection_type: CVCollectionType;
-    cv_unlock_scenario_type: CVUnlockScenarioType;
+    cv_collection_type: FlatData.CVCollectionType;
+    cv_unlock_scenario_type: FlatData.CVUnlockScenarioType;
     unlock_event_season: long;
     scenario_group_id: long;
     localize_cv_group: string;
-    scenario_character_shapes: ScenarioCharacterShapes;
+    scenario_character_shapes: FlatData.ScenarioCharacterShapes;
 }
 
 root_type CharacterDialogEventExcel;

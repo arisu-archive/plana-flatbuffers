@@ -1,12 +1,12 @@
-include "EngageType.fbs";
-include "PositioningType.fbs";
+include "../flatdata/EngageType.fbs";
+include "../flatdata/PositioningType.fbs";
 
 namespace MX.Data.Excel;
 
 table CharacterAIExcel {
     id: long;
-    engage_type: EngageType;
-    positioning: PositioningType;
+    engage_type: FlatData.EngageType;
+    positioning: FlatData.PositioningType;
     check_can_use_auto_skill: bool;
     distance_reduce_ratio_obstacle_path: long;
     distance_reduce_obstacle_path: long;

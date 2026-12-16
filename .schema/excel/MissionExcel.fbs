@@ -1,21 +1,21 @@
-include "ContentType.fbs";
-include "MissionCategory.fbs";
-include "MissionCompleteConditionType.fbs";
-include "MissionResetType.fbs";
-include "MissionToastDisplayConditionType.fbs";
-include "ParcelType.fbs";
-include "SuddenMissionContentType.fbs";
-include "Tag.fbs";
-include "TargetGroup.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/MissionCategory.fbs";
+include "../flatdata/MissionCompleteConditionType.fbs";
+include "../flatdata/MissionResetType.fbs";
+include "../flatdata/MissionToastDisplayConditionType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/SuddenMissionContentType.fbs";
+include "../flatdata/Tag.fbs";
+include "../flatdata/TargetGroup.fbs";
 
 namespace MX.Data.Excel;
 
 table MissionExcel {
     id: long;
-    category: MissionCategory;
+    category: FlatData.MissionCategory;
     description: uint;
-    reset_type: MissionResetType;
-    toast_display_type: MissionToastDisplayConditionType;
+    reset_type: FlatData.MissionResetType;
+    toast_display_type: FlatData.MissionToastDisplayConditionType;
     toast_image_path: string;
     view_flag: bool;
     limit: bool;
@@ -23,20 +23,20 @@ table MissionExcel {
     end_date: string;
     end_day: long;
     startable_end_date: string;
-    date_auto_refer: ContentType;
+    date_auto_refer: FlatData.ContentType;
     display_order: long;
     pre_mission_id: [long];
-    target_group: TargetGroup;
+    target_group: FlatData.TargetGroup;
     account_level: long;
-    content_tags: [SuddenMissionContentType];
+    content_tags: [FlatData.SuddenMissionContentType];
     shortcut_ui: [string];
     challenge_stage_shortcut: long;
-    complete_condition_type: MissionCompleteConditionType;
+    complete_condition_type: FlatData.MissionCompleteConditionType;
     complete_condition_count: long;
     complete_condition_parameter: [long];
-    complete_condition_parameter_tag: [Tag];
+    complete_condition_parameter_tag: [FlatData.Tag];
     reward_icon: string;
-    mission_reward_parcel_type: [ParcelType];
+    mission_reward_parcel_type: [FlatData.ParcelType];
     mission_reward_parcel_id: [long];
     mission_reward_amount: [int];
 }

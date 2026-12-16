@@ -1,4 +1,4 @@
-include "ScenarioContentType.fbs";
+include "../flatdata/ScenarioContentType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -6,7 +6,7 @@ table ContentsScenarioExcel {
     id: uint;
     localize_id: uint;
     display_order: int;
-    scenario_content_type: ScenarioContentType;
+    scenario_content_type: FlatData.ScenarioContentType;
     scenario_group_id: [long];
 }
 

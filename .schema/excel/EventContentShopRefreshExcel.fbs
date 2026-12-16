@@ -1,4 +1,4 @@
-include "ShopCategoryType.fbs";
+include "../flatdata/ShopCategoryType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -9,7 +9,7 @@ table EventContentShopRefreshExcel {
     is_legacy: bool;
     goods_id: long;
     display_order: long;
-    category_type: ShopCategoryType;
+    category_type: FlatData.ShopCategoryType;
     refresh_group: int;
     prob: int;
     buy_report_event_name: string;

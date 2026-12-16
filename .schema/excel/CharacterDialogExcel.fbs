@@ -1,9 +1,9 @@
-include "Anniversary.fbs";
-include "CVCollectionType.fbs";
-include "DialogCategory.fbs";
-include "DialogCondition.fbs";
-include "DialogType.fbs";
-include "ProductionStep.fbs";
+include "../flatdata/Anniversary.fbs";
+include "../flatdata/CVCollectionType.fbs";
+include "../flatdata/DialogCategory.fbs";
+include "../flatdata/DialogCondition.fbs";
+include "../flatdata/DialogType.fbs";
+include "../flatdata/ProductionStep.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,14 +11,14 @@ table CharacterDialogExcel {
     character_id: long;
     costume_unique_id: long;
     display_order: long;
-    production_step: ProductionStep;
-    dialog_category: DialogCategory;
-    dialog_condition: DialogCondition;
-    anniversary: Anniversary;
+    production_step: FlatData.ProductionStep;
+    dialog_category: FlatData.DialogCategory;
+    dialog_condition: FlatData.DialogCondition;
+    anniversary: FlatData.Anniversary;
     start_date: string;
     end_date: string;
     group_id: long;
-    dialog_type: DialogType;
+    dialog_type: FlatData.DialogType;
     action_name: string;
     duration: long;
     animation_name: string;
@@ -29,7 +29,7 @@ table CharacterDialogExcel {
     pos_x: float;
     pos_y: float;
     collection_visible: bool;
-    cv_collection_type: CVCollectionType;
+    cv_collection_type: FlatData.CVCollectionType;
     unlock_favor_rank: long;
     unlock_equip_weapon: bool;
     localize_cv_group: string;

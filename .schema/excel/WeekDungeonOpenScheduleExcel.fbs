@@ -1,11 +1,11 @@
-include "WeekDay.fbs";
-include "WeekDungeonType.fbs";
+include "../flatdata/WeekDay.fbs";
+include "../flatdata/WeekDungeonType.fbs";
 
 namespace MX.Data.Excel;
 
 table WeekDungeonOpenScheduleExcel {
-    week_day: WeekDay;
-    open: [WeekDungeonType];
+    week_day: FlatData.WeekDay;
+    open: [FlatData.WeekDungeonType];
 }
 
 root_type WeekDungeonOpenScheduleExcel;

@@ -1,11 +1,11 @@
-include "DreamMakerParameterType.fbs";
+include "../flatdata/DreamMakerParameterType.fbs";
 
 namespace MX.Data.Excel;
 
 table MiniGameDreamParameterExcel {
     id: long;
     event_content_id: long;
-    parameter_type: DreamMakerParameterType;
+    parameter_type: FlatData.DreamMakerParameterType;
     localize_etc_id: uint;
     icon_path: string;
     parameter_base: long;

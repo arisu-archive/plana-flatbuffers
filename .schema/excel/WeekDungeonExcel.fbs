@@ -1,31 +1,31 @@
-include "EchelonExtensionType.fbs";
-include "ParcelType.fbs";
-include "StageTopography.fbs";
-include "StarGoalType.fbs";
-include "WeekDungeonType.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/StageTopography.fbs";
+include "../flatdata/StarGoalType.fbs";
+include "../flatdata/WeekDungeonType.fbs";
 
 namespace MX.Data.Excel;
 
 table WeekDungeonExcel {
     stage_id: long;
-    week_dungeon_type: WeekDungeonType;
+    week_dungeon_type: FlatData.WeekDungeonType;
     difficulty: int;
     battle_duration: long;
     prev_stage_id: long;
-    stage_enter_cost_type: [ParcelType];
+    stage_enter_cost_type: [FlatData.ParcelType];
     stage_enter_cost_id: [long];
     stage_enter_cost_amount: [int];
     ground_id: int;
-    star_goal: [StarGoalType];
+    star_goal: [FlatData.StarGoalType];
     star_goal_amount: [int];
-    stage_topography: StageTopography;
+    stage_topography: FlatData.StageTopography;
     recommand_level: long;
     stage_reward_id: long;
     play_time_limit_in_seconds: long;
     battle_reward_exp: long;
     battle_reward_player_exp: long;
     group_buff_id: [long];
-    echelon_extension_type: EchelonExtensionType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
     echelon_recommend_preset_id: int;
     hide_chaser_portrait_spawn_template_id: [string];
 }

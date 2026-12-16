@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -12,7 +12,7 @@ table AcademyFavorScheduleExcel {
     favor_rank: long;
     secret_stone_amount: long;
     scenario_sript_group_id: long;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
     reward_amount: [long];
 }

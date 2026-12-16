@@ -1,27 +1,27 @@
-include "ConsumeCondition.fbs";
-include "GachaTicketType.fbs";
-include "ParcelType.fbs";
-include "Rarity.fbs";
+include "../flatdata/ConsumeCondition.fbs";
+include "../flatdata/GachaTicketType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/Rarity.fbs";
 
 namespace MX.Data.Excel;
 
 table GoodsExcel {
     id: long;
     type: int;
-    rarity: Rarity;
+    rarity: FlatData.Rarity;
     icon_path: string;
-    consume_parcel_type: [ParcelType];
+    consume_parcel_type: [FlatData.ParcelType];
     consume_parcel_id: [long];
     consume_parcel_amount: [long];
-    consume_condition: [ConsumeCondition];
-    consume_gacha_ticket_type: [GachaTicketType];
+    consume_condition: [FlatData.ConsumeCondition];
+    consume_gacha_ticket_type: [FlatData.GachaTicketType];
     consume_gacha_ticket_type_amount: [long];
     combined_gacha_cost_id: long;
     product_id: string;
     consume_extra_step: [long];
     consume_extra_amount: [long];
     state: int;
-    parcel_type: [ParcelType];
+    parcel_type: [FlatData.ParcelType];
     parcel_id: [long];
     parcel_amount: [long];
 }

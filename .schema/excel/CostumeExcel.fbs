@@ -1,6 +1,6 @@
-include "EntityMaterialType.fbs";
-include "ProductionStep.fbs";
-include "Rarity.fbs";
+include "../flatdata/EntityMaterialType.fbs";
+include "../flatdata/ProductionStep.fbs";
+include "../flatdata/Rarity.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,20 +8,20 @@ table CostumeExcel {
     costume_group_id: long;
     costume_unique_id: long;
     dev_name: string;
-    production_step: ProductionStep;
+    production_step: FlatData.ProductionStep;
     is_default: bool;
     collection_visible: bool;
     release_date: string;
     collection_visible_start_date: string;
     collection_visible_end_date: string;
-    rarity: Rarity;
+    rarity: FlatData.Rarity;
     character_skill_list_group_id: long;
     spine_resource_name: string;
     campaign_complete_animation_name: string;
     campaign_fail_animation_name: string;
     spine_resource_name_diorama: string;
     spine_resource_name_diorama_for_form_conversion: [string];
-    entity_material_type: EntityMaterialType;
+    entity_material_type: FlatData.EntityMaterialType;
     model_prefab_name: string;
     animator_name: string;
     cafe_model_prefab_name: string;

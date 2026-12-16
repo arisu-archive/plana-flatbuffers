@@ -1,11 +1,11 @@
-include "ConquestEventType.fbs";
+include "../flatdata/ConquestEventType.fbs";
 
 namespace MX.Data.Excel;
 
 table ConquestEventExcel {
     event_content_id: long;
     main_story_event_content_id: long;
-    conquest_event_type: ConquestEventType;
+    conquest_event_type: FlatData.ConquestEventType;
     use_erosion: bool;
     use_unexpected_event: bool;
     use_calculate: bool;

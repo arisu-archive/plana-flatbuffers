@@ -1,13 +1,13 @@
-include "ContentType.fbs";
-include "SpoilerPopupType.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/SpoilerPopupType.fbs";
 
 namespace MX.Data.Excel;
 
 table ContentSpoilerPopupExcel {
-    content_type: ContentType;
+    content_type: FlatData.ContentType;
     spoiler_popup_title: uint;
     spoiler_popup_description: uint;
-    popup_type: SpoilerPopupType;
+    popup_type: FlatData.SpoilerPopupType;
     condition_scenario_mode_id: long;
 }
 
