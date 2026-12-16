@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.20.0](https://github.com/arisu-archive/plana-flatbuffers/compare/v0.19.0...v0.20.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **schema:** FlatData.StatType (and MX.Data.Excel.StatType) previously captured the 10-entry MX.MinigameShooting.StatType enum instead of the 102-entry FlatData.StatType enum, causing incorrect numeric IDs (for example AttackPower 0 -> 2, DefensePower 1 -> 3, MoveSpeed 2 -> 13, CriticalDamageRate 5 -> 12) and six minigame-only names (AttackRange, CriticalRate, EvasionRate, Hp, LifeStealRate, ShotTime) that are removed with no aliases. In addition, MX.Data.Excel.ConquestConditionType (9 wrong entries -> 5 canonical FlatData entries) and MX.Data.Excel.MultipleConditionCheckType (2 entries -> 3 entries adding Count = 2) now alias their canonical FlatData definitions, and FlatData.CharacterDialogEmojiExcel (18 -> 7 fields) and FlatData.GachaSelectPickupGroupExcel (3 -> 4 fields) now match their original FlatData C# layouts while MX.Data.Excel keeps its independent 18- and 3-field layouts. Planned for v0.20.0 subject to Release Please tags.
+
+### Bug Fixes
+
+* **schema:** regenerate 1.75.479435 with canonical FlatData enums and tables ([344ff61](https://github.com/arisu-archive/plana-flatbuffers/commit/344ff61b6fc735ca5ab79c3aa7fa85956cf0f5cb))
+
 ## [0.19.0](https://github.com/arisu-archive/plana-flatbuffers/compare/v0.18.0...v0.19.0) (2026-12-08)
 
 
