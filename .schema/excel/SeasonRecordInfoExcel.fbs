@@ -1,10 +1,10 @@
-include "TargetGroup.fbs";
+include "../flatdata/TargetGroup.fbs";
 
 namespace MX.Data.Excel;
 
 table SeasonRecordInfoExcel {
     id: long;
-    target_group: TargetGroup;
+    target_group: FlatData.TargetGroup;
     account_level_limit: long;
     title: string;
     start_date: string;

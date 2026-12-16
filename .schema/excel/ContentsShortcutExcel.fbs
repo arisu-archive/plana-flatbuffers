@@ -1,22 +1,22 @@
-include "ContentType.fbs";
-include "ScenarioModeSubTypes.fbs";
-include "ScenarioModeTypes.fbs";
-include "StageDifficulty.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/ScenarioModeSubTypes.fbs";
+include "../flatdata/ScenarioModeTypes.fbs";
+include "../flatdata/StageDifficulty.fbs";
 
 namespace MX.Data.Excel;
 
 table ContentsShortcutExcel {
     unique_id: long;
-    content_type: ContentType;
+    content_type: FlatData.ContentType;
     event_content_id: long;
-    scenario_mode_type: ScenarioModeTypes;
-    scenario_mode_sub_type: ScenarioModeSubTypes;
+    scenario_mode_type: FlatData.ScenarioModeTypes;
+    scenario_mode_sub_type: FlatData.ScenarioModeSubTypes;
     scenario_mode_volume: long;
     scenario_mode_chapter: long;
     shortcut_open_time: string;
     shortcut_close_time: string;
     condition_content_id: long;
-    conquest_map_difficulty: StageDifficulty;
+    conquest_map_difficulty: FlatData.StageDifficulty;
     conquest_step_index: int;
     shortcut_content_id: long;
     shortcut_ui_name: [string];

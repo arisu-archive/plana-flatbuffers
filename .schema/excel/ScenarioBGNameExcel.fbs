@@ -1,13 +1,13 @@
-include "ProductionStep.fbs";
-include "ScenarioBGType.fbs";
+include "../flatdata/ProductionStep.fbs";
+include "../flatdata/ScenarioBGType.fbs";
 
 namespace MX.Data.Excel;
 
 table ScenarioBGNameExcel {
     name: uint;
-    production_step: ProductionStep;
+    production_step: FlatData.ProductionStep;
     bg_file_name: string;
-    bg_type: ScenarioBGType;
+    bg_type: FlatData.ScenarioBGType;
     animation_root: string;
     animation_name: string;
     spine_scale: float;

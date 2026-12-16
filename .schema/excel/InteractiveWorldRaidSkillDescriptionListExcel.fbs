@@ -1,19 +1,19 @@
-include "EchelonExtensionType.fbs";
-include "SkillSlotHighLightType.fbs";
-include "SkillSlotShowType.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/SkillSlotHighLightType.fbs";
+include "../flatdata/SkillSlotShowType.fbs";
 
 namespace MX.Data.Excel;
 
 table InteractiveWorldRaidSkillDescriptionListExcel {
     id: long;
-    skill_parcel_echelon_type: EchelonExtensionType;
+    skill_parcel_echelon_type: FlatData.EchelonExtensionType;
     global_skill_group_id: [string];
     global_skill_remove_condition: [long];
-    global_skill_show_skill_slot: [SkillSlotShowType];
-    global_skill_highlight_resource: [SkillSlotHighLightType];
+    global_skill_show_skill_slot: [FlatData.SkillSlotShowType];
+    global_skill_highlight_resource: [FlatData.SkillSlotHighLightType];
     skill_group_id: [string];
-    show_skill_slot: [SkillSlotShowType];
-    highlight_resource: [SkillSlotHighLightType];
+    show_skill_slot: [FlatData.SkillSlotShowType];
+    highlight_resource: [FlatData.SkillSlotHighLightType];
 }
 
 root_type InteractiveWorldRaidSkillDescriptionListExcel;

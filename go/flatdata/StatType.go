@@ -7,42 +7,318 @@ import "strconv"
 type StatType int32
 
 const (
-	StatTypeAttackPower        StatType = 0
-	StatTypeDefensePower       StatType = 1
-	StatTypeMoveSpeed          StatType = 2
-	StatTypeAttackRange        StatType = 3
-	StatTypeCriticalRate       StatType = 4
-	StatTypeCriticalDamageRate StatType = 5
-	StatTypeShotTime           StatType = 6
-	StatTypeHp                 StatType = 7
-	StatTypeLifeStealRate      StatType = 8
-	StatTypeEvasionRate        StatType = 9
+	StatTypeNone                            StatType = 0
+	StatTypeMaxHP                           StatType = 1
+	StatTypeAttackPower                     StatType = 2
+	StatTypeDefensePower                    StatType = 3
+	StatTypeHealPower                       StatType = 4
+	StatTypeAccuracyPoint                   StatType = 5
+	StatTypeAccuracyRate                    StatType = 6
+	StatTypeDodgePoint                      StatType = 7
+	StatTypeDodgeRate                       StatType = 8
+	StatTypeCriticalPoint                   StatType = 9
+	StatTypeCriticalChanceRate              StatType = 10
+	StatTypeCriticalResistChanceRate        StatType = 11
+	StatTypeCriticalDamageRate              StatType = 12
+	StatTypeMoveSpeed                       StatType = 13
+	StatTypeSightRange                      StatType = 14
+	StatTypeActiveGauge                     StatType = 15
+	StatTypeStabilityPoint                  StatType = 16
+	StatTypeStabilityRate                   StatType = 17
+	StatTypeReloadTime                      StatType = 18
+	StatTypeMaxBulletCount                  StatType = 19
+	StatTypeIgnoreDelayCount                StatType = 20
+	StatTypeWeaponRange                     StatType = 21
+	StatTypeBlockRate                       StatType = 22
+	StatTypeBodyRadius                      StatType = 23
+	StatTypeActionCount                     StatType = 24
+	StatTypeStrategyMobility                StatType = 25
+	StatTypeStrategySightRange              StatType = 26
+	StatTypeStreetBattleAdaptation          StatType = 27
+	StatTypeOutdoorBattleAdaptation         StatType = 28
+	StatTypeIndoorBattleAdaptation          StatType = 29
+	StatTypeHealEffectivenessRate           StatType = 30
+	StatTypeCriticalChanceResistPoint       StatType = 31
+	StatTypeCriticalDamageResistRate        StatType = 32
+	StatTypeLifeRecoverOnHit                StatType = 33
+	StatTypeNormalAttackSpeed               StatType = 34
+	StatTypeAmmoCost                        StatType = 35
+	StatTypeGroggyGauge                     StatType = 36
+	StatTypeGroggyTime                      StatType = 37
+	StatTypeDamageRatio                     StatType = 38
+	StatTypeDamagedRatio                    StatType = 39
+	StatTypeOppressionPower                 StatType = 40
+	StatTypeOppressionResist                StatType = 41
+	StatTypeRegenCost                       StatType = 42
+	StatTypeInitialWeaponRangeRate          StatType = 43
+	StatTypeDefensePenetration              StatType = 44
+	StatTypeDefensePenetrationResisit       StatType = 45
+	StatTypeExtendBuffDuration              StatType = 46
+	StatTypeExtendDebuffDuration            StatType = 47
+	StatTypeExtendCrowdControlDuration      StatType = 48
+	StatTypeEnhanceExplosionRate            StatType = 49
+	StatTypeEnhancePierceRate               StatType = 50
+	StatTypeEnhanceMysticRate               StatType = 51
+	StatTypeEnhanceLightArmorRate           StatType = 52
+	StatTypeEnhanceHeavyArmorRate           StatType = 53
+	StatTypeEnhanceUnarmedRate              StatType = 54
+	StatTypeEnhanceSiegeRate                StatType = 55
+	StatTypeEnhanceNormalRate               StatType = 56
+	StatTypeEnhanceStructureRate            StatType = 57
+	StatTypeEnhanceNormalArmorRate          StatType = 58
+	StatTypeDamageRatio2Increase            StatType = 59
+	StatTypeDamageRatio2Decrease            StatType = 60
+	StatTypeDamagedRatio2Increase           StatType = 61
+	StatTypeDamagedRatio2Decrease           StatType = 62
+	StatTypeEnhanceSonicRate                StatType = 63
+	StatTypeEnhanceElasticArmorRate         StatType = 64
+	StatTypeExDamagedRatioIncrease          StatType = 65
+	StatTypeExDamagedRatioDecrease          StatType = 66
+	StatTypeEnhanceExDamageRate             StatType = 67
+	StatTypeReduceExDamagedRate             StatType = 68
+	StatTypeEnhanceBasicsDamageRate         StatType = 69
+	StatTypeReduceBasicsDamagedRate         StatType = 70
+	StatTypeHealRate                        StatType = 71
+	StatTypeHealLightArmorRate              StatType = 72
+	StatTypeHealHeavyArmorRate              StatType = 73
+	StatTypeHealUnarmedRate                 StatType = 74
+	StatTypeHealElasticArmorRate            StatType = 75
+	StatTypeHealNormalArmorRate             StatType = 76
+	StatTypeHealedExplosionRate             StatType = 77
+	StatTypeHealedPierceRate                StatType = 78
+	StatTypeHealedMysticRate                StatType = 79
+	StatTypeHealedSonicRate                 StatType = 80
+	StatTypeHealedNormalRate                StatType = 81
+	StatTypeGrowthScore                     StatType = 82
+	StatTypeCharacterBulletTypeEnhanceRate  StatType = 83
+	StatTypeMaxCostIncrease                 StatType = 84
+	StatTypeEnhanceChemicalRate             StatType = 85
+	StatTypeEnhanceCompositeArmorRate       StatType = 86
+	StatTypeEnhanceWeakDamageRate           StatType = 87
+	StatTypeReduceWeakDamagedRate           StatType = 88
+	StatTypeWeakDamagedRatio                StatType = 89
+	StatTypeEffectiveDamagedRatio           StatType = 90
+	StatTypeNormalDamagedRatio              StatType = 91
+	StatTypeResistDamagedRatio              StatType = 92
+	StatTypeAddDamageRatioSynergyBulletType StatType = 93
+	StatTypeAddStreetTerrainFactor          StatType = 94
+	StatTypeAddOutdoorTerrainFactor         StatType = 95
+	StatTypeAddIndoorTerrainFactor          StatType = 96
+	StatTypeEnhanceResistDamageRate         StatType = 97
+	StatTypeReduceResistDamagedRate         StatType = 98
+	StatTypeAddSummonedObstacleDamagedRatio StatType = 99
+	StatTypeDamagedRatio_Obstacle           StatType = 100
+	StatTypeMax                             StatType = 101
 )
 
 var EnumNamesStatType = map[StatType]string{
-	StatTypeAttackPower:        "AttackPower",
-	StatTypeDefensePower:       "DefensePower",
-	StatTypeMoveSpeed:          "MoveSpeed",
-	StatTypeAttackRange:        "AttackRange",
-	StatTypeCriticalRate:       "CriticalRate",
-	StatTypeCriticalDamageRate: "CriticalDamageRate",
-	StatTypeShotTime:           "ShotTime",
-	StatTypeHp:                 "Hp",
-	StatTypeLifeStealRate:      "LifeStealRate",
-	StatTypeEvasionRate:        "EvasionRate",
+	StatTypeNone:                            "None",
+	StatTypeMaxHP:                           "MaxHP",
+	StatTypeAttackPower:                     "AttackPower",
+	StatTypeDefensePower:                    "DefensePower",
+	StatTypeHealPower:                       "HealPower",
+	StatTypeAccuracyPoint:                   "AccuracyPoint",
+	StatTypeAccuracyRate:                    "AccuracyRate",
+	StatTypeDodgePoint:                      "DodgePoint",
+	StatTypeDodgeRate:                       "DodgeRate",
+	StatTypeCriticalPoint:                   "CriticalPoint",
+	StatTypeCriticalChanceRate:              "CriticalChanceRate",
+	StatTypeCriticalResistChanceRate:        "CriticalResistChanceRate",
+	StatTypeCriticalDamageRate:              "CriticalDamageRate",
+	StatTypeMoveSpeed:                       "MoveSpeed",
+	StatTypeSightRange:                      "SightRange",
+	StatTypeActiveGauge:                     "ActiveGauge",
+	StatTypeStabilityPoint:                  "StabilityPoint",
+	StatTypeStabilityRate:                   "StabilityRate",
+	StatTypeReloadTime:                      "ReloadTime",
+	StatTypeMaxBulletCount:                  "MaxBulletCount",
+	StatTypeIgnoreDelayCount:                "IgnoreDelayCount",
+	StatTypeWeaponRange:                     "WeaponRange",
+	StatTypeBlockRate:                       "BlockRate",
+	StatTypeBodyRadius:                      "BodyRadius",
+	StatTypeActionCount:                     "ActionCount",
+	StatTypeStrategyMobility:                "StrategyMobility",
+	StatTypeStrategySightRange:              "StrategySightRange",
+	StatTypeStreetBattleAdaptation:          "StreetBattleAdaptation",
+	StatTypeOutdoorBattleAdaptation:         "OutdoorBattleAdaptation",
+	StatTypeIndoorBattleAdaptation:          "IndoorBattleAdaptation",
+	StatTypeHealEffectivenessRate:           "HealEffectivenessRate",
+	StatTypeCriticalChanceResistPoint:       "CriticalChanceResistPoint",
+	StatTypeCriticalDamageResistRate:        "CriticalDamageResistRate",
+	StatTypeLifeRecoverOnHit:                "LifeRecoverOnHit",
+	StatTypeNormalAttackSpeed:               "NormalAttackSpeed",
+	StatTypeAmmoCost:                        "AmmoCost",
+	StatTypeGroggyGauge:                     "GroggyGauge",
+	StatTypeGroggyTime:                      "GroggyTime",
+	StatTypeDamageRatio:                     "DamageRatio",
+	StatTypeDamagedRatio:                    "DamagedRatio",
+	StatTypeOppressionPower:                 "OppressionPower",
+	StatTypeOppressionResist:                "OppressionResist",
+	StatTypeRegenCost:                       "RegenCost",
+	StatTypeInitialWeaponRangeRate:          "InitialWeaponRangeRate",
+	StatTypeDefensePenetration:              "DefensePenetration",
+	StatTypeDefensePenetrationResisit:       "DefensePenetrationResisit",
+	StatTypeExtendBuffDuration:              "ExtendBuffDuration",
+	StatTypeExtendDebuffDuration:            "ExtendDebuffDuration",
+	StatTypeExtendCrowdControlDuration:      "ExtendCrowdControlDuration",
+	StatTypeEnhanceExplosionRate:            "EnhanceExplosionRate",
+	StatTypeEnhancePierceRate:               "EnhancePierceRate",
+	StatTypeEnhanceMysticRate:               "EnhanceMysticRate",
+	StatTypeEnhanceLightArmorRate:           "EnhanceLightArmorRate",
+	StatTypeEnhanceHeavyArmorRate:           "EnhanceHeavyArmorRate",
+	StatTypeEnhanceUnarmedRate:              "EnhanceUnarmedRate",
+	StatTypeEnhanceSiegeRate:                "EnhanceSiegeRate",
+	StatTypeEnhanceNormalRate:               "EnhanceNormalRate",
+	StatTypeEnhanceStructureRate:            "EnhanceStructureRate",
+	StatTypeEnhanceNormalArmorRate:          "EnhanceNormalArmorRate",
+	StatTypeDamageRatio2Increase:            "DamageRatio2Increase",
+	StatTypeDamageRatio2Decrease:            "DamageRatio2Decrease",
+	StatTypeDamagedRatio2Increase:           "DamagedRatio2Increase",
+	StatTypeDamagedRatio2Decrease:           "DamagedRatio2Decrease",
+	StatTypeEnhanceSonicRate:                "EnhanceSonicRate",
+	StatTypeEnhanceElasticArmorRate:         "EnhanceElasticArmorRate",
+	StatTypeExDamagedRatioIncrease:          "ExDamagedRatioIncrease",
+	StatTypeExDamagedRatioDecrease:          "ExDamagedRatioDecrease",
+	StatTypeEnhanceExDamageRate:             "EnhanceExDamageRate",
+	StatTypeReduceExDamagedRate:             "ReduceExDamagedRate",
+	StatTypeEnhanceBasicsDamageRate:         "EnhanceBasicsDamageRate",
+	StatTypeReduceBasicsDamagedRate:         "ReduceBasicsDamagedRate",
+	StatTypeHealRate:                        "HealRate",
+	StatTypeHealLightArmorRate:              "HealLightArmorRate",
+	StatTypeHealHeavyArmorRate:              "HealHeavyArmorRate",
+	StatTypeHealUnarmedRate:                 "HealUnarmedRate",
+	StatTypeHealElasticArmorRate:            "HealElasticArmorRate",
+	StatTypeHealNormalArmorRate:             "HealNormalArmorRate",
+	StatTypeHealedExplosionRate:             "HealedExplosionRate",
+	StatTypeHealedPierceRate:                "HealedPierceRate",
+	StatTypeHealedMysticRate:                "HealedMysticRate",
+	StatTypeHealedSonicRate:                 "HealedSonicRate",
+	StatTypeHealedNormalRate:                "HealedNormalRate",
+	StatTypeGrowthScore:                     "GrowthScore",
+	StatTypeCharacterBulletTypeEnhanceRate:  "CharacterBulletTypeEnhanceRate",
+	StatTypeMaxCostIncrease:                 "MaxCostIncrease",
+	StatTypeEnhanceChemicalRate:             "EnhanceChemicalRate",
+	StatTypeEnhanceCompositeArmorRate:       "EnhanceCompositeArmorRate",
+	StatTypeEnhanceWeakDamageRate:           "EnhanceWeakDamageRate",
+	StatTypeReduceWeakDamagedRate:           "ReduceWeakDamagedRate",
+	StatTypeWeakDamagedRatio:                "WeakDamagedRatio",
+	StatTypeEffectiveDamagedRatio:           "EffectiveDamagedRatio",
+	StatTypeNormalDamagedRatio:              "NormalDamagedRatio",
+	StatTypeResistDamagedRatio:              "ResistDamagedRatio",
+	StatTypeAddDamageRatioSynergyBulletType: "AddDamageRatioSynergyBulletType",
+	StatTypeAddStreetTerrainFactor:          "AddStreetTerrainFactor",
+	StatTypeAddOutdoorTerrainFactor:         "AddOutdoorTerrainFactor",
+	StatTypeAddIndoorTerrainFactor:          "AddIndoorTerrainFactor",
+	StatTypeEnhanceResistDamageRate:         "EnhanceResistDamageRate",
+	StatTypeReduceResistDamagedRate:         "ReduceResistDamagedRate",
+	StatTypeAddSummonedObstacleDamagedRatio: "AddSummonedObstacleDamagedRatio",
+	StatTypeDamagedRatio_Obstacle:           "DamagedRatio_Obstacle",
+	StatTypeMax:                             "Max",
 }
 
 var EnumValuesStatType = map[string]StatType{
-	"AttackPower":        StatTypeAttackPower,
-	"DefensePower":       StatTypeDefensePower,
-	"MoveSpeed":          StatTypeMoveSpeed,
-	"AttackRange":        StatTypeAttackRange,
-	"CriticalRate":       StatTypeCriticalRate,
-	"CriticalDamageRate": StatTypeCriticalDamageRate,
-	"ShotTime":           StatTypeShotTime,
-	"Hp":                 StatTypeHp,
-	"LifeStealRate":      StatTypeLifeStealRate,
-	"EvasionRate":        StatTypeEvasionRate,
+	"None":                            StatTypeNone,
+	"MaxHP":                           StatTypeMaxHP,
+	"AttackPower":                     StatTypeAttackPower,
+	"DefensePower":                    StatTypeDefensePower,
+	"HealPower":                       StatTypeHealPower,
+	"AccuracyPoint":                   StatTypeAccuracyPoint,
+	"AccuracyRate":                    StatTypeAccuracyRate,
+	"DodgePoint":                      StatTypeDodgePoint,
+	"DodgeRate":                       StatTypeDodgeRate,
+	"CriticalPoint":                   StatTypeCriticalPoint,
+	"CriticalChanceRate":              StatTypeCriticalChanceRate,
+	"CriticalResistChanceRate":        StatTypeCriticalResistChanceRate,
+	"CriticalDamageRate":              StatTypeCriticalDamageRate,
+	"MoveSpeed":                       StatTypeMoveSpeed,
+	"SightRange":                      StatTypeSightRange,
+	"ActiveGauge":                     StatTypeActiveGauge,
+	"StabilityPoint":                  StatTypeStabilityPoint,
+	"StabilityRate":                   StatTypeStabilityRate,
+	"ReloadTime":                      StatTypeReloadTime,
+	"MaxBulletCount":                  StatTypeMaxBulletCount,
+	"IgnoreDelayCount":                StatTypeIgnoreDelayCount,
+	"WeaponRange":                     StatTypeWeaponRange,
+	"BlockRate":                       StatTypeBlockRate,
+	"BodyRadius":                      StatTypeBodyRadius,
+	"ActionCount":                     StatTypeActionCount,
+	"StrategyMobility":                StatTypeStrategyMobility,
+	"StrategySightRange":              StatTypeStrategySightRange,
+	"StreetBattleAdaptation":          StatTypeStreetBattleAdaptation,
+	"OutdoorBattleAdaptation":         StatTypeOutdoorBattleAdaptation,
+	"IndoorBattleAdaptation":          StatTypeIndoorBattleAdaptation,
+	"HealEffectivenessRate":           StatTypeHealEffectivenessRate,
+	"CriticalChanceResistPoint":       StatTypeCriticalChanceResistPoint,
+	"CriticalDamageResistRate":        StatTypeCriticalDamageResistRate,
+	"LifeRecoverOnHit":                StatTypeLifeRecoverOnHit,
+	"NormalAttackSpeed":               StatTypeNormalAttackSpeed,
+	"AmmoCost":                        StatTypeAmmoCost,
+	"GroggyGauge":                     StatTypeGroggyGauge,
+	"GroggyTime":                      StatTypeGroggyTime,
+	"DamageRatio":                     StatTypeDamageRatio,
+	"DamagedRatio":                    StatTypeDamagedRatio,
+	"OppressionPower":                 StatTypeOppressionPower,
+	"OppressionResist":                StatTypeOppressionResist,
+	"RegenCost":                       StatTypeRegenCost,
+	"InitialWeaponRangeRate":          StatTypeInitialWeaponRangeRate,
+	"DefensePenetration":              StatTypeDefensePenetration,
+	"DefensePenetrationResisit":       StatTypeDefensePenetrationResisit,
+	"ExtendBuffDuration":              StatTypeExtendBuffDuration,
+	"ExtendDebuffDuration":            StatTypeExtendDebuffDuration,
+	"ExtendCrowdControlDuration":      StatTypeExtendCrowdControlDuration,
+	"EnhanceExplosionRate":            StatTypeEnhanceExplosionRate,
+	"EnhancePierceRate":               StatTypeEnhancePierceRate,
+	"EnhanceMysticRate":               StatTypeEnhanceMysticRate,
+	"EnhanceLightArmorRate":           StatTypeEnhanceLightArmorRate,
+	"EnhanceHeavyArmorRate":           StatTypeEnhanceHeavyArmorRate,
+	"EnhanceUnarmedRate":              StatTypeEnhanceUnarmedRate,
+	"EnhanceSiegeRate":                StatTypeEnhanceSiegeRate,
+	"EnhanceNormalRate":               StatTypeEnhanceNormalRate,
+	"EnhanceStructureRate":            StatTypeEnhanceStructureRate,
+	"EnhanceNormalArmorRate":          StatTypeEnhanceNormalArmorRate,
+	"DamageRatio2Increase":            StatTypeDamageRatio2Increase,
+	"DamageRatio2Decrease":            StatTypeDamageRatio2Decrease,
+	"DamagedRatio2Increase":           StatTypeDamagedRatio2Increase,
+	"DamagedRatio2Decrease":           StatTypeDamagedRatio2Decrease,
+	"EnhanceSonicRate":                StatTypeEnhanceSonicRate,
+	"EnhanceElasticArmorRate":         StatTypeEnhanceElasticArmorRate,
+	"ExDamagedRatioIncrease":          StatTypeExDamagedRatioIncrease,
+	"ExDamagedRatioDecrease":          StatTypeExDamagedRatioDecrease,
+	"EnhanceExDamageRate":             StatTypeEnhanceExDamageRate,
+	"ReduceExDamagedRate":             StatTypeReduceExDamagedRate,
+	"EnhanceBasicsDamageRate":         StatTypeEnhanceBasicsDamageRate,
+	"ReduceBasicsDamagedRate":         StatTypeReduceBasicsDamagedRate,
+	"HealRate":                        StatTypeHealRate,
+	"HealLightArmorRate":              StatTypeHealLightArmorRate,
+	"HealHeavyArmorRate":              StatTypeHealHeavyArmorRate,
+	"HealUnarmedRate":                 StatTypeHealUnarmedRate,
+	"HealElasticArmorRate":            StatTypeHealElasticArmorRate,
+	"HealNormalArmorRate":             StatTypeHealNormalArmorRate,
+	"HealedExplosionRate":             StatTypeHealedExplosionRate,
+	"HealedPierceRate":                StatTypeHealedPierceRate,
+	"HealedMysticRate":                StatTypeHealedMysticRate,
+	"HealedSonicRate":                 StatTypeHealedSonicRate,
+	"HealedNormalRate":                StatTypeHealedNormalRate,
+	"GrowthScore":                     StatTypeGrowthScore,
+	"CharacterBulletTypeEnhanceRate":  StatTypeCharacterBulletTypeEnhanceRate,
+	"MaxCostIncrease":                 StatTypeMaxCostIncrease,
+	"EnhanceChemicalRate":             StatTypeEnhanceChemicalRate,
+	"EnhanceCompositeArmorRate":       StatTypeEnhanceCompositeArmorRate,
+	"EnhanceWeakDamageRate":           StatTypeEnhanceWeakDamageRate,
+	"ReduceWeakDamagedRate":           StatTypeReduceWeakDamagedRate,
+	"WeakDamagedRatio":                StatTypeWeakDamagedRatio,
+	"EffectiveDamagedRatio":           StatTypeEffectiveDamagedRatio,
+	"NormalDamagedRatio":              StatTypeNormalDamagedRatio,
+	"ResistDamagedRatio":              StatTypeResistDamagedRatio,
+	"AddDamageRatioSynergyBulletType": StatTypeAddDamageRatioSynergyBulletType,
+	"AddStreetTerrainFactor":          StatTypeAddStreetTerrainFactor,
+	"AddOutdoorTerrainFactor":         StatTypeAddOutdoorTerrainFactor,
+	"AddIndoorTerrainFactor":          StatTypeAddIndoorTerrainFactor,
+	"EnhanceResistDamageRate":         StatTypeEnhanceResistDamageRate,
+	"ReduceResistDamagedRate":         StatTypeReduceResistDamagedRate,
+	"AddSummonedObstacleDamagedRatio": StatTypeAddSummonedObstacleDamagedRatio,
+	"DamagedRatio_Obstacle":           StatTypeDamagedRatio_Obstacle,
+	"Max":                             StatTypeMax,
 }
 
 func (v StatType) String() string {

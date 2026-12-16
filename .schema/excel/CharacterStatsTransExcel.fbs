@@ -1,14 +1,14 @@
-include "EchelonExtensionType.fbs";
-include "StatTransType.fbs";
-include "StatType.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/StatTransType.fbs";
+include "../flatdata/StatType.fbs";
 
 namespace MX.Data.Excel;
 
 table CharacterStatsTransExcel {
-    trans_support_stats: StatType;
-    echelon_extension_type: EchelonExtensionType;
+    trans_support_stats: FlatData.StatType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
     trans_support_stats_factor: int;
-    stat_trans_type: StatTransType;
+    stat_trans_type: FlatData.StatTransType;
 }
 
 root_type CharacterStatsTransExcel;

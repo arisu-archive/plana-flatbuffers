@@ -1,11 +1,11 @@
-include "MultipleConditionCheckType.fbs";
-include "OpenConditionContent.fbs";
-include "WeekDay.fbs";
+include "../flatdata/MultipleConditionCheckType.fbs";
+include "../flatdata/OpenConditionContent.fbs";
+include "../flatdata/WeekDay.fbs";
 
 namespace MX.Data.Excel;
 
 table OpenConditionExcel {
-    open_condition_content_type: OpenConditionContent;
+    open_condition_content_type: FlatData.OpenConditionContent;
     lock_ui: [string];
     shortcut_popup_priority: long;
     shortcut_ui_name: [string];
@@ -15,10 +15,10 @@ table OpenConditionExcel {
     account_level: long;
     scenario_mode_id: long;
     campaign_stage_id: long;
-    multiple_condition_check_type: MultipleConditionCheckType;
-    open_day_of_week: WeekDay;
+    multiple_condition_check_type: FlatData.MultipleConditionCheckType;
+    open_day_of_week: FlatData.WeekDay;
     open_hour: long;
-    close_day_of_week: WeekDay;
+    close_day_of_week: FlatData.WeekDay;
     close_hour: long;
     opened_cafe_id: long;
     cafe_idfor_cafe_rank: long;

@@ -1,10 +1,10 @@
-include "CVPrintType.fbs";
+include "../flatdata/CVPrintType.fbs";
 
 namespace MX.Data.Excel;
 
 table VoiceRoomExceptionExcel {
     costume_unique_id: long;
-    linked_character_voice_print_type: CVPrintType;
+    linked_character_voice_print_type: FlatData.CVPrintType;
     linked_costume_unique_id: long;
 }
 

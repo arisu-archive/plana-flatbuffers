@@ -1,4 +1,4 @@
-include "Rarity.fbs";
+include "../flatdata/Rarity.fbs";
 
 namespace MX.Data.Excel;
 
@@ -9,7 +9,7 @@ table ArenaNPCExcel {
     npc_level: long;
     npc_level_deviation: long;
     npc_star_grade: long;
-    exception_character_rarities: [Rarity];
+    exception_character_rarities: [FlatData.Rarity];
     exception_main_character_ids: [long];
     exception_support_character_ids: [long];
     exception_tss_ids: [long];

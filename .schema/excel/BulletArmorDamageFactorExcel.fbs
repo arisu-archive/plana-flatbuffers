@@ -1,15 +1,15 @@
-include "ArmorType.fbs";
-include "BulletType.fbs";
-include "DamageAttribute.fbs";
+include "../flatdata/ArmorType.fbs";
+include "../flatdata/BulletType.fbs";
+include "../flatdata/DamageAttribute.fbs";
 
 namespace MX.Data.Excel;
 
 table BulletArmorDamageFactorExcel {
     damage_factor_group_id: string;
-    bullet_type: BulletType;
-    armor_type: ArmorType;
+    bullet_type: FlatData.BulletType;
+    armor_type: FlatData.ArmorType;
     damage_rate: long;
-    damage_attribute: DamageAttribute;
+    damage_attribute: FlatData.DamageAttribute;
     min_damage_rate: long;
     max_damage_rate: long;
     show_highlight_floater: bool;

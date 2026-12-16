@@ -1,12 +1,12 @@
-include "TBGItemEffectType.fbs";
-include "TBGItemType.fbs";
+include "../flatdata/TBGItemEffectType.fbs";
+include "../flatdata/TBGItemType.fbs";
 
 namespace MX.Data.Excel;
 
 table MinigameTBGItemExcel {
     unique_id: long;
-    item_type: TBGItemType;
-    tbg_item_effect_type: TBGItemEffectType;
+    item_type: FlatData.TBGItemType;
+    tbg_item_effect_type: FlatData.TBGItemEffectType;
     item_parameter: int;
     localize_etc_id: string;
     icon: string;

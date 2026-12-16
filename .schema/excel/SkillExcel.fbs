@@ -1,6 +1,6 @@
-include "BulletType.fbs";
-include "SkillDamagedTargetCountingRule.fbs";
-include "SkillKind.fbs";
+include "../flatdata/BulletType.fbs";
+include "../flatdata/SkillDamagedTargetCountingRule.fbs";
+include "../flatdata/SkillKind.fbs";
 
 namespace MX.Data.Excel;
 
@@ -17,7 +17,7 @@ table SkillExcel {
     extra_enemy_skill_cost: int;
     npc_skill_cost: int;
     extra_npc_skill_cost: int;
-    bullet_type: BulletType;
+    bullet_type: FlatData.BulletType;
     start_cool_time: int;
     cool_time: int;
     enemy_start_cool_time: int;
@@ -36,9 +36,9 @@ table SkillExcel {
     texture_skill_card_for_form_conversion: string;
     skill_card_label_path: string;
     skill_remain_count_override: string;
-    skill_damage_target_count: SkillDamagedTargetCountingRule;
+    skill_damage_target_count: FlatData.SkillDamagedTargetCountingRule;
     skill_filter_activate: bool;
-    skill_kind: SkillKind;
+    skill_kind: FlatData.SkillKind;
 }
 
 root_type SkillExcel;

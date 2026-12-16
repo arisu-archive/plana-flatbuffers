@@ -1,4 +1,4 @@
-include "EventContentType.fbs";
+include "../flatdata/EventContentType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -6,7 +6,7 @@ table PermanentMiniGameExcel {
     event_content_group_id: long;
     original_event_content_id: long;
     permanent_event_content_id: long;
-    event_content_type: EventContentType;
+    event_content_type: FlatData.EventContentType;
     display_order: long;
     score_reward_group_id: long;
     session_cost_currency_icon: string;

@@ -1,10 +1,10 @@
-include "EventContentDiceRaceResultType.fbs";
+include "../flatdata/EventContentDiceRaceResultType.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentDiceRaceProbExcel {
     event_content_id: long;
-    event_content_dice_race_result_type: EventContentDiceRaceResultType;
+    event_content_dice_race_result_type: FlatData.EventContentDiceRaceResultType;
     cost_item_id: long;
     cost_item_amount: int;
     dice_result: int;

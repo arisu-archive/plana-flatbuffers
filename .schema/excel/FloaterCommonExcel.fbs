@@ -1,10 +1,10 @@
-include "TacticEntityType.fbs";
+include "../flatdata/TacticEntityType.fbs";
 
 namespace MX.Data.Excel;
 
 table FloaterCommonExcel {
     id: long;
-    tactic_entity_type: TacticEntityType;
+    tactic_entity_type: FlatData.TacticEntityType;
     floater_offset_pos_x: int;
     floater_offset_pos_y: int;
     floater_random_pos_range_x: int;

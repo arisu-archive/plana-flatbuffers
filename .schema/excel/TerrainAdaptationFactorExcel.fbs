@@ -1,11 +1,11 @@
-include "StageTopography.fbs";
-include "TerrainAdaptationStat.fbs";
+include "../flatdata/StageTopography.fbs";
+include "../flatdata/TerrainAdaptationStat.fbs";
 
 namespace MX.Data.Excel;
 
 table TerrainAdaptationFactorExcel {
-    terrain_adaptation: StageTopography;
-    terrain_adaptation_stat: TerrainAdaptationStat;
+    terrain_adaptation: FlatData.StageTopography;
+    terrain_adaptation_stat: FlatData.TerrainAdaptationStat;
     shot_factor: long;
     block_factor: long;
     accuracy_factor: long;

@@ -1,6 +1,6 @@
-include "ContentType.fbs";
-include "StageTopography.fbs";
-include "StrategyEnvironment.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/StageTopography.fbs";
+include "../flatdata/StrategyEnvironment.fbs";
 
 namespace MX.Data.Excel;
 
@@ -14,9 +14,9 @@ table StoryStrategyExcel {
     strategy_map: string;
     strategy_map_bg: string;
     max_turn: int;
-    stage_topography: StageTopography;
-    strategy_environment: StrategyEnvironment;
-    content_type: ContentType;
+    stage_topography: FlatData.StageTopography;
+    strategy_environment: FlatData.StrategyEnvironment;
+    content_type: FlatData.ContentType;
     bgm_id: long;
     first_clear_report_event_name: string;
 }

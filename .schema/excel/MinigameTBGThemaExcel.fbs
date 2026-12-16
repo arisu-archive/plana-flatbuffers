@@ -1,5 +1,5 @@
-include "TBGPortalCondition.fbs";
-include "TBGThemaType.fbs";
+include "../flatdata/TBGPortalCondition.fbs";
+include "../flatdata/TBGThemaType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,10 +7,10 @@ table MinigameTBGThemaExcel {
     event_content_id: long;
     unique_id: long;
     thema_index: int;
-    thema_type: TBGThemaType;
+    thema_type: FlatData.TBGThemaType;
     thema_map: string;
     thema_map_bg: string;
-    portal_condition: [TBGPortalCondition];
+    portal_condition: [FlatData.TBGPortalCondition];
     portal_condition_parameter: [string];
     thema_name_localize: string;
     thema_loading_image: string;

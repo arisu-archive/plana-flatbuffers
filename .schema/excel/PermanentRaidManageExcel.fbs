@@ -1,9 +1,9 @@
-include "RaidBossGroupType.fbs";
+include "../flatdata/RaidBossGroupType.fbs";
 
 namespace MX.Data.Excel;
 
 table PermanentRaidManageExcel {
-    type: RaidBossGroupType;
+    type: FlatData.RaidBossGroupType;
     open_raid_boss_group: [string];
     hide_difficulty: [string];
     open_date: string;

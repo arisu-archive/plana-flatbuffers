@@ -1,11 +1,11 @@
-include "EquipmentOptionType.fbs";
+include "../flatdata/EquipmentOptionType.fbs";
 
 namespace MX.Data.Excel;
 
 table FavorLevelRewardExcel {
     character_id: long;
     favor_level: long;
-    stat_type: [EquipmentOptionType];
+    stat_type: [FlatData.EquipmentOptionType];
     stat_value: [long];
 }
 

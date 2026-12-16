@@ -1,10 +1,10 @@
-include "EventContentType.fbs";
+include "../flatdata/EventContentType.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentSpineDialogOffsetExcel {
     event_content_id: long;
-    event_content_type: EventContentType;
+    event_content_type: FlatData.EventContentType;
     costume_unique_id: long;
     spine_offset_x: float;
     spine_offset_y: float;

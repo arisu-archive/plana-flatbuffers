@@ -1,10 +1,10 @@
-include "TutorialFailureContentType.fbs";
+include "../flatdata/TutorialFailureContentType.fbs";
 
 namespace MX.Data.Excel;
 
 table TutorialFailureImageExcel {
     id: long;
-    contents: TutorialFailureContentType;
+    contents: FlatData.TutorialFailureContentType;
     type: string;
     image_path_kr: string;
     image_path_jp: string;

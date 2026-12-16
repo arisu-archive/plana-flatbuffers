@@ -1,11 +1,11 @@
-include "AccountState.fbs";
-include "TargetGroup.fbs";
+include "../flatdata/AccountState.fbs";
+include "../flatdata/TargetGroup.fbs";
 
 namespace MX.Data.Excel;
 
 table ContentTargetGroupExcel {
-    target_group: TargetGroup;
-    account_type: [AccountState];
+    target_group: FlatData.TargetGroup;
+    account_type: [FlatData.AccountState];
 }
 
 root_type ContentTargetGroupExcel;

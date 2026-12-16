@@ -1,5 +1,5 @@
-include "MultipleConditionCheckType.fbs";
-include "WorldRaidConditionType.fbs";
+include "../flatdata/MultipleConditionCheckType.fbs";
+include "../flatdata/WorldRaidConditionType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,9 +8,9 @@ table InteractiveWorldRaidConditionExcel {
     world_raid_season_id: long;
     world_raid_phase_id: long;
     priority: long;
-    multiple_condition_check_type: MultipleConditionCheckType;
+    multiple_condition_check_type: FlatData.MultipleConditionCheckType;
     multiple_condition_check_parameter: long;
-    condition_type: [WorldRaidConditionType];
+    condition_type: [FlatData.WorldRaidConditionType];
     condition_value: [long];
 }
 

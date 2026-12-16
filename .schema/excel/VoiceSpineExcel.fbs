@@ -1,11 +1,11 @@
-include "Nation.fbs";
+include "../flatdata/Nation.fbs";
 
 namespace MX.Data.Excel;
 
 table VoiceSpineExcel {
     unique_id: long;
     id: uint;
-    nation: [Nation];
+    nation: [FlatData.Nation];
     path: [string];
     sound_volume: [float];
 }

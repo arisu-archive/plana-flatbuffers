@@ -53,19 +53,15 @@ func (rcv *GachaSelectPickupGroupExcel) MutateId(n int64) bool {
 	return rcv._tab.MutateInt64Slot(4, n)
 }
 
-func (rcv *GachaSelectPickupGroupExcel) GachaGroupId() int64 {
+func (rcv *GachaSelectPickupGroupExcel) NameKr() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(6))
 	if o != 0 {
-		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
 	}
-	return 0
+	return nil
 }
 
-func (rcv *GachaSelectPickupGroupExcel) MutateGachaGroupId(n int64) bool {
-	return rcv._tab.MutateInt64Slot(6, n)
-}
-
-func (rcv *GachaSelectPickupGroupExcel) CharacterId() int64 {
+func (rcv *GachaSelectPickupGroupExcel) GachaGroupId() int64 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(8))
 	if o != 0 {
 		return rcv._tab.GetInt64(o + rcv._tab.Pos)
@@ -73,21 +69,36 @@ func (rcv *GachaSelectPickupGroupExcel) CharacterId() int64 {
 	return 0
 }
 
-func (rcv *GachaSelectPickupGroupExcel) MutateCharacterId(n int64) bool {
+func (rcv *GachaSelectPickupGroupExcel) MutateGachaGroupId(n int64) bool {
 	return rcv._tab.MutateInt64Slot(8, n)
 }
 
+func (rcv *GachaSelectPickupGroupExcel) CharacterId() int64 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(10))
+	if o != 0 {
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *GachaSelectPickupGroupExcel) MutateCharacterId(n int64) bool {
+	return rcv._tab.MutateInt64Slot(10, n)
+}
+
 func GachaSelectPickupGroupExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(3)
+	builder.StartObject(4)
 }
 func GachaSelectPickupGroupExcelAddId(builder *flatbuffers.Builder, id int64) {
 	builder.PrependInt64Slot(0, id, 0)
 }
+func GachaSelectPickupGroupExcelAddNameKr(builder *flatbuffers.Builder, nameKr flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(1, flatbuffers.UOffsetT(nameKr), 0)
+}
 func GachaSelectPickupGroupExcelAddGachaGroupId(builder *flatbuffers.Builder, gachaGroupId int64) {
-	builder.PrependInt64Slot(1, gachaGroupId, 0)
+	builder.PrependInt64Slot(2, gachaGroupId, 0)
 }
 func GachaSelectPickupGroupExcelAddCharacterId(builder *flatbuffers.Builder, characterId int64) {
-	builder.PrependInt64Slot(2, characterId, 0)
+	builder.PrependInt64Slot(3, characterId, 0)
 }
 func GachaSelectPickupGroupExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

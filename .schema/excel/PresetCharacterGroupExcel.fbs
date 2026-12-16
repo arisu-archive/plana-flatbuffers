@@ -1,4 +1,4 @@
-include "PotentialStatBonusRateType.fbs";
+include "../flatdata/PotentialStatBonusRateType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -30,11 +30,11 @@ table PresetCharacterGroupExcel {
     equip_character_gear: bool;
     equip_character_gear_tier: int;
     equip_character_gear_level: int;
-    potential_type01: PotentialStatBonusRateType;
+    potential_type01: FlatData.PotentialStatBonusRateType;
     potential_level01: int;
-    potential_type02: PotentialStatBonusRateType;
+    potential_type02: FlatData.PotentialStatBonusRateType;
     potential_level02: int;
-    potential_type03: PotentialStatBonusRateType;
+    potential_type03: FlatData.PotentialStatBonusRateType;
     potential_level03: int;
     engrave_normal_node_index: int;
     engrave_special_node_indices: [int];

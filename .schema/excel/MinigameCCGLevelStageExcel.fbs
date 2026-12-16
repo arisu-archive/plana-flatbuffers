@@ -1,5 +1,5 @@
-include "CCGStageRewardType.fbs";
-include "CCGStageType.fbs";
+include "../flatdata/CCGStageRewardType.fbs";
+include "../flatdata/CCGStageType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,11 +7,11 @@ table MinigameCCGLevelStageExcel {
     id: long;
     group_id: long;
     enemy_group_id: [long];
-    stage_type: CCGStageType;
+    stage_type: FlatData.CCGStageType;
     camp_discard_card_count: int;
     camp_spr_path: string;
     camp_background_path: string;
-    reward_type: CCGStageRewardType;
+    reward_type: FlatData.CCGStageRewardType;
     reward_count: int;
     reward_card_group_id: long;
     card_rarity_group_id: long;

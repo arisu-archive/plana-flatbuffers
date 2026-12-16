@@ -1,6 +1,6 @@
-include "ProductDisplayTag.fbs";
-include "ShopCategoryType.fbs";
-include "ShopPurchasePopupType.fbs";
+include "../flatdata/ProductDisplayTag.fbs";
+include "../flatdata/ShopCategoryType.fbs";
+include "../flatdata/ShopPurchasePopupType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -10,17 +10,17 @@ table ShopRefreshExcel {
     is_legacy: bool;
     goods_id: long;
     is_bundle: bool;
-    shop_purchase_popup_type: ShopPurchasePopupType;
+    shop_purchase_popup_type: FlatData.ShopPurchasePopupType;
     visible_amount: long;
     purchase_count_limit: long;
     display_order: long;
-    category_type: ShopCategoryType;
+    category_type: FlatData.ShopCategoryType;
     refresh_group: int;
     prob: int;
     discount_ratio: int;
     buy_report_event_name: string;
     product_update_time: string;
-    display_tag: ProductDisplayTag;
+    display_tag: FlatData.ProductDisplayTag;
 }
 
 root_type ShopRefreshExcel;

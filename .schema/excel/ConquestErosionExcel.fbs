@@ -1,21 +1,21 @@
-include "ConquestConditionType.fbs";
-include "ConquestErosionType.fbs";
-include "ParcelType.fbs";
+include "../flatdata/ConquestConditionType.fbs";
+include "../flatdata/ConquestErosionType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table ConquestErosionExcel {
     event_content_id: long;
     id: long;
-    erosion_type: ConquestErosionType;
+    erosion_type: FlatData.ConquestErosionType;
     phase: int;
     phase_alarm: bool;
     step_index: int;
-    phase_start_condition_type: [ConquestConditionType];
+    phase_start_condition_type: [FlatData.ConquestConditionType];
     phase_start_condition_parameter: [string];
-    phase_before_expose_condition_type: [ConquestConditionType];
+    phase_before_expose_condition_type: [FlatData.ConquestConditionType];
     phase_before_expose_condition_parameter: [string];
-    erosion_battle_condition_parcel_type: ParcelType;
+    erosion_battle_condition_parcel_type: FlatData.ParcelType;
     erosion_battle_condition_parcel_unique_id: long;
     erosion_battle_condition_parcel_amount: long;
     conquest_reward_id: long;

@@ -1,11 +1,11 @@
-include "ShortcutContentType.fbs";
+include "../flatdata/ShortcutContentType.fbs";
 
 namespace MX.Data.Excel;
 
 table ShortcutTypeExcel {
     id: long;
     is_ascending: bool;
-    content_type: [ShortcutContentType];
+    content_type: [FlatData.ShortcutContentType];
 }
 
 root_type ShortcutTypeExcel;

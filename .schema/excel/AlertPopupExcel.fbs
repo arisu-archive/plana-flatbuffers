@@ -1,4 +1,4 @@
-include "SpoilerPopupType.fbs";
+include "../flatdata/SpoilerPopupType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -9,7 +9,7 @@ table AlertPopupExcel {
     system_popup_description: uint;
     spoiler_popup_title: uint;
     spoiler_popup_description: uint;
-    popup_type: SpoilerPopupType;
+    popup_type: FlatData.SpoilerPopupType;
 }
 
 root_type AlertPopupExcel;

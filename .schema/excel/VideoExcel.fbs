@@ -1,10 +1,10 @@
-include "Nation.fbs";
+include "../flatdata/Nation.fbs";
 
 namespace MX.Data.Excel;
 
 table VideoExcel {
     id: long;
-    nation: [Nation];
+    nation: [FlatData.Nation];
     video_path: [string];
     sound_path: [string];
     sound_volume: [float];

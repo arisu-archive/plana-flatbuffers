@@ -1,10 +1,10 @@
-include "EventContentDiceRaceResultType.fbs";
+include "../flatdata/EventContentDiceRaceResultType.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentDiceRaceEffectExcel {
     event_content_id: long;
-    event_content_dice_race_result_type: EventContentDiceRaceResultType;
+    event_content_dice_race_result_type: FlatData.EventContentDiceRaceResultType;
     is_dice_result: bool;
     ani_clip: string;
     voice_id: [uint];

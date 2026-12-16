@@ -1,10 +1,10 @@
-include "EchelonType.fbs";
+include "../flatdata/EchelonType.fbs";
 
 namespace MX.Data.Excel;
 
 table AssistSlotExcel {
     slot_id: long;
-    echelon_type: EchelonType;
+    echelon_type: FlatData.EchelonType;
     slot_number: long;
     assist_term_reward_period_from_sec: long;
     assist_reward_limit: long;

@@ -1,11 +1,11 @@
-include "RoadPuzzleVoiceCondition.fbs";
+include "../flatdata/RoadPuzzleVoiceCondition.fbs";
 
 namespace MX.Data.Excel;
 
 table MiniGameRoadPuzzleVoiceExcel {
     event_content_id: long;
     unique_id: long;
-    voice_condition: RoadPuzzleVoiceCondition;
+    voice_condition: FlatData.RoadPuzzleVoiceCondition;
     voice_clip: uint;
 }
 

@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,7 +8,7 @@ table EventContentClueExcel {
     localize_etc_id: uint;
     slot_clue_image_path: string;
     clue_image_path: string;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
     reward_parcel_amount: [long];
     hint_use: bool;

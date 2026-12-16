@@ -1,7 +1,0 @@
-namespace MX.Data.Excel;
-
-enum ScenarioBGScroll: int {
-    None = 0,
-    Vertical = 1,
-    Horizontal = 2,
-}

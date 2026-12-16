@@ -1,10 +1,10 @@
-include "EventContentType.fbs";
+include "../flatdata/EventContentType.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentLobbyMenuExcel {
     event_content_id: long;
-    event_content_type: EventContentType;
+    event_content_type: FlatData.EventContentType;
     icon_sprite_name: string;
     button_text: string;
     display_order: int;

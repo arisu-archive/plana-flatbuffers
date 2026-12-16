@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,7 +8,7 @@ table ShopRecruitMileageExcel {
     mileage_reward_group_id: long;
     is_loop: bool;
     required_recruit_amount: long;
-    reward_parcel_type: [ParcelType];
+    reward_parcel_type: [FlatData.ParcelType];
     reward_parcel_id: [long];
     reward_parcel_amount: [long];
 }

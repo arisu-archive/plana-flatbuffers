@@ -1,10 +1,10 @@
-include "GrowthFactor.fbs";
+include "../flatdata/GrowthFactor.fbs";
 
 namespace MX.Data.Excel;
 
 table GrowthScoreCalculationExcel {
     id: long;
-    include_growth_factor: GrowthFactor;
+    include_growth_factor: FlatData.GrowthFactor;
     conversion_coefficient: long;
 }
 

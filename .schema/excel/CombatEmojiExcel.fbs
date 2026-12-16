@@ -1,10 +1,10 @@
-include "EmojiEvent.fbs";
+include "../flatdata/EmojiEvent.fbs";
 
 namespace MX.Data.Excel;
 
 table CombatEmojiExcel {
     unique_id: long;
-    emoji_event: EmojiEvent;
+    emoji_event: FlatData.EmojiEvent;
     order_of_priority: int;
     emoji_duration: bool;
     emoji_reversal: bool;

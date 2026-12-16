@@ -1,9 +1,9 @@
-include "CVCollectionType.fbs";
-include "DialogCategory.fbs";
-include "DialogCondition.fbs";
-include "DialogConditionDetail.fbs";
-include "DialogType.fbs";
-include "ProductionStep.fbs";
+include "../flatdata/CVCollectionType.fbs";
+include "../flatdata/DialogCategory.fbs";
+include "../flatdata/DialogCondition.fbs";
+include "../flatdata/DialogConditionDetail.fbs";
+include "../flatdata/DialogType.fbs";
+include "../flatdata/ProductionStep.fbs";
 
 namespace MX.Data.Excel;
 
@@ -12,20 +12,20 @@ table CharacterDialogBattlePassExcel {
     original_character_id: long;
     display_order: long;
     battle_pass_id: long;
-    production_step: ProductionStep;
-    dialog_category: DialogCategory;
-    dialog_condition: DialogCondition;
-    dialog_condition_detail: DialogConditionDetail;
+    production_step: FlatData.ProductionStep;
+    dialog_category: FlatData.DialogCategory;
+    dialog_condition: FlatData.DialogCondition;
+    dialog_condition_detail: FlatData.DialogConditionDetail;
     dialog_condition_detail_value: long;
     group_id: long;
-    dialog_type: DialogType;
+    dialog_type: FlatData.DialogType;
     duration: long;
     animation_name: string;
     localize_kr: string;
     localize_jp: string;
     voice_id: [uint];
     collection_visible: bool;
-    cv_collection_type: CVCollectionType;
+    cv_collection_type: FlatData.CVCollectionType;
     unlock_battle_pass_id: long;
     localize_cv_group: string;
 }

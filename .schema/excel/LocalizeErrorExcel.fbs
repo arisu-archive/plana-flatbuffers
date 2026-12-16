@@ -1,10 +1,10 @@
-include "WebAPIErrorLevel.fbs";
+include "../flatdata/WebAPIErrorLevel.fbs";
 
 namespace MX.Data.Excel;
 
 table LocalizeErrorExcel {
     key: uint;
-    error_level: WebAPIErrorLevel;
+    error_level: FlatData.WebAPIErrorLevel;
     kr: string;
     jp: string;
 }

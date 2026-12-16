@@ -1,14 +1,14 @@
-include "ContentType.fbs";
-include "SchoolDungeonType.fbs";
-include "WeekDungeonType.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/SchoolDungeonType.fbs";
+include "../flatdata/WeekDungeonType.fbs";
 
 namespace MX.Data.Excel;
 
 table FarmingDungeonLocationManageExcel {
     farming_dungeon_location_id: long;
-    content_type: ContentType;
-    week_dungeon_type: WeekDungeonType;
-    school_dungeon_type: SchoolDungeonType;
+    content_type: FlatData.ContentType;
+    week_dungeon_type: FlatData.WeekDungeonType;
+    school_dungeon_type: FlatData.SchoolDungeonType;
     order: long;
     open_start_date_time: string;
     open_end_date_time: string;

@@ -1,11 +1,11 @@
-include "FeverBattleType.fbs";
-include "SkillPriorityCheckTarget.fbs";
+include "../flatdata/FeverBattleType.fbs";
+include "../flatdata/SkillPriorityCheckTarget.fbs";
 
 namespace MX.Data.Excel;
 
 table ContentsFeverExcel {
-    condition_content: FeverBattleType;
-    skill_fever_check_condition: SkillPriorityCheckTarget;
+    condition_content: FlatData.FeverBattleType;
+    skill_fever_check_condition: FlatData.SkillPriorityCheckTarget;
     skill_cost_fever: long;
     fever_start_time: long;
     fever_duration_time: long;

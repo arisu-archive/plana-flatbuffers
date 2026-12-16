@@ -1,5 +1,5 @@
-include "CVCollectionType.fbs";
-include "Nation.fbs";
+include "../flatdata/CVCollectionType.fbs";
+include "../flatdata/Nation.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,10 +11,10 @@ table CharacterVoiceExcel {
     priority: int;
     display_order: long;
     collection_visible: bool;
-    cv_collection_type: CVCollectionType;
+    cv_collection_type: FlatData.CVCollectionType;
     unlock_favor_rank: long;
     localize_cv_group: string;
-    nation: [Nation];
+    nation: [FlatData.Nation];
     volume: [float];
     delay: [float];
     path: [string];

@@ -1,10 +1,10 @@
-include "ToastType.fbs";
+include "../flatdata/ToastType.fbs";
 
 namespace MX.Data.Excel;
 
 table ToastExcel {
     id: uint;
-    toast_type: ToastType;
+    toast_type: FlatData.ToastType;
     mission_id: uint;
     text_id: uint;
     life_time: long;

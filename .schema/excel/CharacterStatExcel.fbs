@@ -1,4 +1,4 @@
-include "TerrainAdaptationStat.fbs";
+include "../flatdata/TerrainAdaptationStat.fbs";
 
 namespace MX.Data.Excel;
 
@@ -96,9 +96,9 @@ table CharacterStatExcel {
     add_street_terrain_factor: long;
     add_outdoor_terrain_factor: long;
     add_indoor_terrain_factor: long;
-    street_battle_adaptation: TerrainAdaptationStat;
-    outdoor_battle_adaptation: TerrainAdaptationStat;
-    indoor_battle_adaptation: TerrainAdaptationStat;
+    street_battle_adaptation: FlatData.TerrainAdaptationStat;
+    outdoor_battle_adaptation: FlatData.TerrainAdaptationStat;
+    indoor_battle_adaptation: FlatData.TerrainAdaptationStat;
     regen_cost: long;
 }
 

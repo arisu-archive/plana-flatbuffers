@@ -1,21 +1,21 @@
-include "CurrencyTypes.fbs";
-include "EquipmentCategory.fbs";
-include "EquipmentOptionType.fbs";
-include "StatLevelUpType.fbs";
+include "../flatdata/CurrencyTypes.fbs";
+include "../flatdata/EquipmentCategory.fbs";
+include "../flatdata/EquipmentOptionType.fbs";
+include "../flatdata/StatLevelUpType.fbs";
 
 namespace MX.Data.Excel;
 
 table EquipmentStatExcel {
     equipment_id: long;
-    stat_level_up_type: StatLevelUpType;
-    stat_type: [EquipmentOptionType];
+    stat_level_up_type: FlatData.StatLevelUpType;
+    stat_type: [FlatData.EquipmentOptionType];
     min_stat: [long];
     max_stat: [long];
     level_up_insert_limit: int;
     level_up_feed_exp: long;
-    level_up_feed_cost_currency: CurrencyTypes;
+    level_up_feed_cost_currency: FlatData.CurrencyTypes;
     level_up_feed_cost_amount: long;
-    equipment_category: EquipmentCategory;
+    equipment_category: FlatData.EquipmentCategory;
     level_up_feed_add_exp: long;
     default_max_level: int;
     transcendence_max: int;

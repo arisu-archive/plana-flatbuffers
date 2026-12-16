@@ -1,5 +1,5 @@
-include "SkillSlotHighLightType.fbs";
-include "SkillSlotShowType.fbs";
+include "../flatdata/SkillSlotHighLightType.fbs";
+include "../flatdata/SkillSlotShowType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -9,8 +9,8 @@ table RaidSkillDescriptionListExcel {
     phase_name_override_key: string;
     skill_group_id: [string];
     skill_use_phase: [long];
-    show_skill_slot: [SkillSlotShowType];
-    highlight_resource: [SkillSlotHighLightType];
+    show_skill_slot: [FlatData.SkillSlotShowType];
+    highlight_resource: [FlatData.SkillSlotHighLightType];
 }
 
 root_type RaidSkillDescriptionListExcel;

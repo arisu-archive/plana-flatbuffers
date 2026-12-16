@@ -1,4 +1,4 @@
-include "WorldRaidMapType.fbs";
+include "../flatdata/WorldRaidMapType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,7 +11,7 @@ table InteractiveWorldRaidCarrierMapExcel {
     replay_season_original_phase_id: long;
     recent_clear_boss_group_id: long;
     recent_clear_event_stage_id: long;
-    change_target: WorldRaidMapType;
+    change_target: FlatData.WorldRaidMapType;
     priority: long;
     art_level_path: string;
     design_level_path: string;

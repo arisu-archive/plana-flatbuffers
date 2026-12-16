@@ -1,10 +1,10 @@
-include "Nation.fbs";
+include "../flatdata/Nation.fbs";
 
 namespace MX.Data.Excel;
 
 table BGMExcel {
     id: long;
-    nation: [Nation];
+    nation: [FlatData.Nation];
     path: [string];
     volume: [float];
     loop_start_time: [float];

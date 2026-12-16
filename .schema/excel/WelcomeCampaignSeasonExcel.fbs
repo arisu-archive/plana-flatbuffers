@@ -1,11 +1,11 @@
-include "TargetGroup.fbs";
+include "../flatdata/TargetGroup.fbs";
 
 namespace MX.Data.Excel;
 
 table WelcomeCampaignSeasonExcel {
     id: long;
     title_localize_code: uint;
-    target_group: TargetGroup;
+    target_group: FlatData.TargetGroup;
     active_order: int;
     start_date: string;
     end_date: string;

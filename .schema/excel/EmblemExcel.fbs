@@ -1,14 +1,14 @@
-include "EmblemCategory.fbs";
-include "EmblemCheckPassType.fbs";
-include "EmblemDisplayType.fbs";
-include "Rarity.fbs";
+include "../flatdata/EmblemCategory.fbs";
+include "../flatdata/EmblemCheckPassType.fbs";
+include "../flatdata/EmblemDisplayType.fbs";
+include "../flatdata/Rarity.fbs";
 
 namespace MX.Data.Excel;
 
 table EmblemExcel {
     id: long;
-    category: EmblemCategory;
-    rarity: Rarity;
+    category: FlatData.EmblemCategory;
+    rarity: FlatData.Rarity;
     display_order: long;
     localize_etc_id: uint;
     localize_code_id: uint;
@@ -21,11 +21,11 @@ table EmblemExcel {
     emblem_bg_path_jp: string;
     emblem_bg_path_kr: string;
     emblem_effect_path: string;
-    display_type: EmblemDisplayType;
+    display_type: FlatData.EmblemDisplayType;
     display_start_date: string;
     display_end_date: string;
     dislpay_favor_level: int;
-    check_pass_type: EmblemCheckPassType;
+    check_pass_type: FlatData.EmblemCheckPassType;
     emblem_parameter: long;
     check_pass_count: long;
 }

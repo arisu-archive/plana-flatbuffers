@@ -1,20 +1,20 @@
-include "GachaDisplayTag.fbs";
-include "PurchaseCountResetType.fbs";
-include "ShopCategoryType.fbs";
-include "WishListConfig.fbs";
+include "../flatdata/GachaDisplayTag.fbs";
+include "../flatdata/PurchaseCountResetType.fbs";
+include "../flatdata/ShopCategoryType.fbs";
+include "../flatdata/WishListConfig.fbs";
 
 namespace MX.Data.Excel;
 
 table ShopRecruitExcel {
     id: long;
-    category_type: ShopCategoryType;
+    category_type: FlatData.ShopCategoryType;
     is_legacy: bool;
     one_gacha_goods_id: long;
     ten_gacha_goods_id: long;
     wish_list_one_gacha_goods_id: long;
     wish_list_ten_gacha_goods_id: long;
     goods_dev_name: string;
-    display_tag: GachaDisplayTag;
+    display_tag: FlatData.GachaDisplayTag;
     display_order: long;
     gacha_banner_path: string;
     video_id: [long];
@@ -30,7 +30,7 @@ table ShopRecruitExcel {
     mileage_count_free_recruit: bool;
     purchase_cooltime_min: long;
     purchase_count_limit: long;
-    purchase_count_reset_type: PurchaseCountResetType;
+    purchase_count_reset_type: FlatData.PurchaseCountResetType;
     sale_period_day_parameter: long;
     is_override_sale_period_to: bool;
     is_newbie: bool;
@@ -43,7 +43,7 @@ table ShopRecruitExcel {
     half_stack_display_item_id: long;
     half_stack_gacha_group_id: long;
     full_stack_gacha_group_id: long;
-    wish_list_config: WishListConfig;
+    wish_list_config: FlatData.WishListConfig;
     wish_list_half_stack_gacha_group_id: long;
     wish_list_full_stack_gacha_group_id: long;
     recruit_season: long;

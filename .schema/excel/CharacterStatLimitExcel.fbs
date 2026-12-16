@@ -1,12 +1,12 @@
-include "StatType.fbs";
-include "TacticEntityType.fbs";
+include "../flatdata/StatType.fbs";
+include "../flatdata/TacticEntityType.fbs";
 
 namespace MX.Data.Excel;
 
 table CharacterStatLimitExcel {
     id: long;
-    tactic_entity_type: TacticEntityType;
-    stat_type: StatType;
+    tactic_entity_type: FlatData.TacticEntityType;
+    stat_type: FlatData.StatType;
     stat_min_value: long;
     stat_max_value: long;
     stat_ratio_min_value: long;

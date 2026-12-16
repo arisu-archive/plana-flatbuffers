@@ -1,9 +1,9 @@
-include "ContentType.fbs";
-include "EchelonExtensionType.fbs";
-include "ParcelType.fbs";
-include "StageDifficulty.fbs";
-include "StageTopography.fbs";
-include "StarGoalType.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/StageDifficulty.fbs";
+include "../flatdata/StageTopography.fbs";
+include "../flatdata/StarGoalType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,24 +11,24 @@ table MiniGameDefenseStageExcel {
     id: long;
     name: string;
     event_content_id: long;
-    stage_difficulty: StageDifficulty;
+    stage_difficulty: FlatData.StageDifficulty;
     stage_difficulty_localize: uint;
     stage_number: int;
     stage_display: int;
     prev_stage_id: long;
-    echelon_extension_type: EchelonExtensionType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
     battle_duration: long;
-    stage_enter_cost_type: ParcelType;
+    stage_enter_cost_type: FlatData.ParcelType;
     stage_enter_cost_id: long;
     stage_enter_cost_amount: int;
     event_content_stage_reward_id: long;
     enter_scenario_group_id: [long];
     clear_scenario_group_id: [long];
-    stage_topography: StageTopography;
+    stage_topography: FlatData.StageTopography;
     recommand_level: int;
     ground_id: long;
-    content_type: ContentType;
-    star_goal: [StarGoalType];
+    content_type: FlatData.ContentType;
+    star_goal: [FlatData.StarGoalType];
     star_goal_amount: [int];
     defense_formation_bg_prefab: string;
     defense_formation_bg_prefab_scale: float;

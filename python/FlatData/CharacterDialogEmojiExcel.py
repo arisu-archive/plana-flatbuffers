@@ -53,125 +53,28 @@ class CharacterDialogEmojiExcel(object):
         return 0
 
     # CharacterDialogEmojiExcel
-    def DurationAdd(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterDialogEmojiExcel
     def HideUi(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
     # CharacterDialogEmojiExcel
     def LocalizeKr(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # CharacterDialogEmojiExcel
     def LocalizeJp(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
-        if o != 0:
-            return self._tab.String(o + self._tab.Pos)
-        return None
-
-    # CharacterDialogEmojiExcel
-    def VoiceId(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
-        if o != 0:
-            a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Uint32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def VoiceIdAsNumpy(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
-        if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Uint32Flags, o)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def VoiceIdLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
-        if o != 0:
-            return self._tab.VectorLen(o)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def VoiceIdIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
-        return o == 0
-
-    # CharacterDialogEmojiExcel
-    def CharacterId(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def CostumeUniqueId(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def DisplayOrder(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def CollectionVisible(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
-        if o != 0:
-            return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
-        return False
-
-    # CharacterDialogEmojiExcel
-    def CvCollectionType(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def CvUnlockScenarioType(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def ScenarioGroupId(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def UnlockEventSeason(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
-        return 0
-
-    # CharacterDialogEmojiExcel
-    def LocalizeCvGroup(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
 def CharacterDialogEmojiExcelStart(builder):
-    builder.StartObject(18)
+    builder.StartObject(7)
 
 def Start(builder):
     CharacterDialogEmojiExcelStart(builder)
@@ -200,95 +103,23 @@ def CharacterDialogEmojiExcelAddDuration(builder, duration):
 def AddDuration(builder, duration):
     CharacterDialogEmojiExcelAddDuration(builder, duration)
 
-def CharacterDialogEmojiExcelAddDurationAdd(builder, durationAdd):
-    builder.PrependInt64Slot(4, durationAdd, 0)
-
-def AddDurationAdd(builder, durationAdd):
-    CharacterDialogEmojiExcelAddDurationAdd(builder, durationAdd)
-
 def CharacterDialogEmojiExcelAddHideUi(builder, hideUi):
-    builder.PrependBoolSlot(5, hideUi, 0)
+    builder.PrependBoolSlot(4, hideUi, 0)
 
 def AddHideUi(builder, hideUi):
     CharacterDialogEmojiExcelAddHideUi(builder, hideUi)
 
 def CharacterDialogEmojiExcelAddLocalizeKr(builder, localizeKr):
-    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKr), 0)
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKr), 0)
 
 def AddLocalizeKr(builder, localizeKr):
     CharacterDialogEmojiExcelAddLocalizeKr(builder, localizeKr)
 
 def CharacterDialogEmojiExcelAddLocalizeJp(builder, localizeJp):
-    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJp), 0)
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJp), 0)
 
 def AddLocalizeJp(builder, localizeJp):
     CharacterDialogEmojiExcelAddLocalizeJp(builder, localizeJp)
-
-def CharacterDialogEmojiExcelAddVoiceId(builder, voiceId):
-    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(voiceId), 0)
-
-def AddVoiceId(builder, voiceId):
-    CharacterDialogEmojiExcelAddVoiceId(builder, voiceId)
-
-def CharacterDialogEmojiExcelStartVoiceIdVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
-
-def StartVoiceIdVector(builder, numElems):
-    return CharacterDialogEmojiExcelStartVoiceIdVector(builder, numElems)
-
-def CharacterDialogEmojiExcelAddCharacterId(builder, characterId):
-    builder.PrependInt64Slot(9, characterId, 0)
-
-def AddCharacterId(builder, characterId):
-    CharacterDialogEmojiExcelAddCharacterId(builder, characterId)
-
-def CharacterDialogEmojiExcelAddCostumeUniqueId(builder, costumeUniqueId):
-    builder.PrependInt64Slot(10, costumeUniqueId, 0)
-
-def AddCostumeUniqueId(builder, costumeUniqueId):
-    CharacterDialogEmojiExcelAddCostumeUniqueId(builder, costumeUniqueId)
-
-def CharacterDialogEmojiExcelAddDisplayOrder(builder, displayOrder):
-    builder.PrependInt64Slot(11, displayOrder, 0)
-
-def AddDisplayOrder(builder, displayOrder):
-    CharacterDialogEmojiExcelAddDisplayOrder(builder, displayOrder)
-
-def CharacterDialogEmojiExcelAddCollectionVisible(builder, collectionVisible):
-    builder.PrependBoolSlot(12, collectionVisible, 0)
-
-def AddCollectionVisible(builder, collectionVisible):
-    CharacterDialogEmojiExcelAddCollectionVisible(builder, collectionVisible)
-
-def CharacterDialogEmojiExcelAddCvCollectionType(builder, cvCollectionType):
-    builder.PrependInt32Slot(13, cvCollectionType, 0)
-
-def AddCvCollectionType(builder, cvCollectionType):
-    CharacterDialogEmojiExcelAddCvCollectionType(builder, cvCollectionType)
-
-def CharacterDialogEmojiExcelAddCvUnlockScenarioType(builder, cvUnlockScenarioType):
-    builder.PrependInt32Slot(14, cvUnlockScenarioType, 0)
-
-def AddCvUnlockScenarioType(builder, cvUnlockScenarioType):
-    CharacterDialogEmojiExcelAddCvUnlockScenarioType(builder, cvUnlockScenarioType)
-
-def CharacterDialogEmojiExcelAddScenarioGroupId(builder, scenarioGroupId):
-    builder.PrependInt64Slot(15, scenarioGroupId, 0)
-
-def AddScenarioGroupId(builder, scenarioGroupId):
-    CharacterDialogEmojiExcelAddScenarioGroupId(builder, scenarioGroupId)
-
-def CharacterDialogEmojiExcelAddUnlockEventSeason(builder, unlockEventSeason):
-    builder.PrependInt64Slot(16, unlockEventSeason, 0)
-
-def AddUnlockEventSeason(builder, unlockEventSeason):
-    CharacterDialogEmojiExcelAddUnlockEventSeason(builder, unlockEventSeason)
-
-def CharacterDialogEmojiExcelAddLocalizeCvGroup(builder, localizeCvGroup):
-    builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(localizeCvGroup), 0)
-
-def AddLocalizeCvGroup(builder, localizeCvGroup):
-    CharacterDialogEmojiExcelAddLocalizeCvGroup(builder, localizeCvGroup)
 
 def CharacterDialogEmojiExcelEnd(builder):
     return builder.EndObject()
@@ -296,10 +127,6 @@ def CharacterDialogEmojiExcelEnd(builder):
 def End(builder):
     return CharacterDialogEmojiExcelEnd(builder)
 
-try:
-    from typing import List
-except:
-    pass
 
 class CharacterDialogEmojiExcelT(object):
 
@@ -310,39 +137,17 @@ class CharacterDialogEmojiExcelT(object):
         targetIndex = 0,
         dialogType = None,
         duration = 0,
-        durationAdd = 0,
         hideUi = False,
         localizeKr = None,
         localizeJp = None,
-        voiceId = None,
-        characterId = 0,
-        costumeUniqueId = 0,
-        displayOrder = 0,
-        collectionVisible = False,
-        cvCollectionType = 0,
-        cvUnlockScenarioType = 0,
-        scenarioGroupId = 0,
-        unlockEventSeason = 0,
-        localizeCvGroup = None,
     ):
         self.groupId = groupId  # type: int
         self.targetIndex = targetIndex  # type: int
         self.dialogType = dialogType  # type: Optional[str]
         self.duration = duration  # type: int
-        self.durationAdd = durationAdd  # type: int
         self.hideUi = hideUi  # type: bool
         self.localizeKr = localizeKr  # type: Optional[str]
         self.localizeJp = localizeJp  # type: Optional[str]
-        self.voiceId = voiceId  # type: Optional[List[int]]
-        self.characterId = characterId  # type: int
-        self.costumeUniqueId = costumeUniqueId  # type: int
-        self.displayOrder = displayOrder  # type: int
-        self.collectionVisible = collectionVisible  # type: bool
-        self.cvCollectionType = cvCollectionType  # type: int
-        self.cvUnlockScenarioType = cvUnlockScenarioType  # type: int
-        self.scenarioGroupId = scenarioGroupId  # type: int
-        self.unlockEventSeason = unlockEventSeason  # type: int
-        self.localizeCvGroup = localizeCvGroup  # type: Optional[str]
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -369,26 +174,9 @@ class CharacterDialogEmojiExcelT(object):
         self.targetIndex = characterDialogEmojiExcel.TargetIndex()
         self.dialogType = characterDialogEmojiExcel.DialogType()
         self.duration = characterDialogEmojiExcel.Duration()
-        self.durationAdd = characterDialogEmojiExcel.DurationAdd()
         self.hideUi = characterDialogEmojiExcel.HideUi()
         self.localizeKr = characterDialogEmojiExcel.LocalizeKr()
         self.localizeJp = characterDialogEmojiExcel.LocalizeJp()
-        if not characterDialogEmojiExcel.VoiceIdIsNone():
-            if np is None:
-                self.voiceId = []
-                for i in range(characterDialogEmojiExcel.VoiceIdLength()):
-                    self.voiceId.append(characterDialogEmojiExcel.VoiceId(i))
-            else:
-                self.voiceId = characterDialogEmojiExcel.VoiceIdAsNumpy()
-        self.characterId = characterDialogEmojiExcel.CharacterId()
-        self.costumeUniqueId = characterDialogEmojiExcel.CostumeUniqueId()
-        self.displayOrder = characterDialogEmojiExcel.DisplayOrder()
-        self.collectionVisible = characterDialogEmojiExcel.CollectionVisible()
-        self.cvCollectionType = characterDialogEmojiExcel.CvCollectionType()
-        self.cvUnlockScenarioType = characterDialogEmojiExcel.CvUnlockScenarioType()
-        self.scenarioGroupId = characterDialogEmojiExcel.ScenarioGroupId()
-        self.unlockEventSeason = characterDialogEmojiExcel.UnlockEventSeason()
-        self.localizeCvGroup = characterDialogEmojiExcel.LocalizeCvGroup()
 
     # CharacterDialogEmojiExcelT
     def Pack(self, builder):
@@ -398,43 +186,20 @@ class CharacterDialogEmojiExcelT(object):
             localizeKr = builder.CreateString(self.localizeKr)
         if self.localizeJp is not None:
             localizeJp = builder.CreateString(self.localizeJp)
-        if self.voiceId is not None:
-            if np is not None and type(self.voiceId) is np.ndarray:
-                voiceId = builder.CreateNumpyVector(self.voiceId)
-            else:
-                CharacterDialogEmojiExcelStartVoiceIdVector(builder, len(self.voiceId))
-                for i in reversed(range(len(self.voiceId))):
-                    builder.PrependUint32(self.voiceId[i])
-                voiceId = builder.EndVector()
-        if self.localizeCvGroup is not None:
-            localizeCvGroup = builder.CreateString(self.localizeCvGroup)
         CharacterDialogEmojiExcelStart(builder)
         CharacterDialogEmojiExcelAddGroupId(builder, self.groupId)
         CharacterDialogEmojiExcelAddTargetIndex(builder, self.targetIndex)
         if self.dialogType is not None:
             CharacterDialogEmojiExcelAddDialogType(builder, dialogType)
         CharacterDialogEmojiExcelAddDuration(builder, self.duration)
-        CharacterDialogEmojiExcelAddDurationAdd(builder, self.durationAdd)
         CharacterDialogEmojiExcelAddHideUi(builder, self.hideUi)
         if self.localizeKr is not None:
             CharacterDialogEmojiExcelAddLocalizeKr(builder, localizeKr)
         if self.localizeJp is not None:
             CharacterDialogEmojiExcelAddLocalizeJp(builder, localizeJp)
-        if self.voiceId is not None:
-            CharacterDialogEmojiExcelAddVoiceId(builder, voiceId)
-        CharacterDialogEmojiExcelAddCharacterId(builder, self.characterId)
-        CharacterDialogEmojiExcelAddCostumeUniqueId(builder, self.costumeUniqueId)
-        CharacterDialogEmojiExcelAddDisplayOrder(builder, self.displayOrder)
-        CharacterDialogEmojiExcelAddCollectionVisible(builder, self.collectionVisible)
-        CharacterDialogEmojiExcelAddCvCollectionType(builder, self.cvCollectionType)
-        CharacterDialogEmojiExcelAddCvUnlockScenarioType(builder, self.cvUnlockScenarioType)
-        CharacterDialogEmojiExcelAddScenarioGroupId(builder, self.scenarioGroupId)
-        CharacterDialogEmojiExcelAddUnlockEventSeason(builder, self.unlockEventSeason)
-        if self.localizeCvGroup is not None:
-            CharacterDialogEmojiExcelAddLocalizeCvGroup(builder, localizeCvGroup)
         characterDialogEmojiExcel = CharacterDialogEmojiExcelEnd(builder)
         return characterDialogEmojiExcel
 
 # plana-flatbuffer: object-api conversion
 from FlatData._conversion import install_object_api as _install_object_api
-_install_object_api(CharacterDialogEmojiExcelT, 'CharacterDialogEmojiExcel', (('groupId', 'int64', False), ('targetIndex', 'int32', False), ('dialogType', 'string', False), ('duration', 'int64', False), ('durationAdd', 'int64', False), ('localizeKr', 'string', False), ('localizeJp', 'string', False), ('voiceId', 'uint32', True), ('characterId', 'int64', False), ('costumeUniqueId', 'int64', False), ('displayOrder', 'int64', False), ('cvCollectionType', 'int32', False), ('cvUnlockScenarioType', 'int32', False), ('scenarioGroupId', 'int64', False), ('unlockEventSeason', 'int64', False), ('localizeCvGroup', 'string', False)))
+_install_object_api(CharacterDialogEmojiExcelT, 'CharacterDialogEmojiExcel', (('groupId', 'int64', False), ('targetIndex', 'int32', False), ('dialogType', 'string', False), ('duration', 'int64', False), ('localizeKr', 'string', False), ('localizeJp', 'string', False)))

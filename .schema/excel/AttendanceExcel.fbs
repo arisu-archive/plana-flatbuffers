@@ -1,30 +1,30 @@
-include "AttendanceCountRule.fbs";
-include "AttendanceResetType.fbs";
-include "AttendanceType.fbs";
-include "DialogCategory.fbs";
-include "MailType.fbs";
-include "TargetGroup.fbs";
+include "../flatdata/AttendanceCountRule.fbs";
+include "../flatdata/AttendanceResetType.fbs";
+include "../flatdata/AttendanceType.fbs";
+include "../flatdata/DialogCategory.fbs";
+include "../flatdata/MailType.fbs";
+include "../flatdata/TargetGroup.fbs";
 
 namespace MX.Data.Excel;
 
 table AttendanceExcel {
     id: long;
-    type: AttendanceType;
+    type: FlatData.AttendanceType;
     countdown_prefab: string;
     display_order: long;
-    target_group: TargetGroup;
+    target_group: FlatData.TargetGroup;
     account_level_limit: long;
     title: string;
     infomation_localize_code: string;
-    count_rule: AttendanceCountRule;
-    count_reset: AttendanceResetType;
+    count_rule: FlatData.AttendanceCountRule;
+    count_reset: FlatData.AttendanceResetType;
     book_size: long;
     start_date: string;
     startable_end_date: string;
     end_date: string;
     expiry_date: long;
-    mail_type: MailType;
-    dialog_category: DialogCategory;
+    mail_type: FlatData.MailType;
+    dialog_category: FlatData.DialogCategory;
     title_image_path: string;
     decoration_image_path: string;
     decoration_garland_image_path: string;

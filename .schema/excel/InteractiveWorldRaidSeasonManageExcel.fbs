@@ -1,4 +1,4 @@
-include "CurrencyTypes.fbs";
+include "../flatdata/CurrencyTypes.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,7 +7,7 @@ table InteractiveWorldRaidSeasonManageExcel {
     phase_id: long;
     phase_start_condition: long;
     is_replay_season: bool;
-    enter_ticket: CurrencyTypes;
+    enter_ticket: FlatData.CurrencyTypes;
     phase_start_time: string;
     phase_end_time: string;
     world_raid_lobby_scene: string;

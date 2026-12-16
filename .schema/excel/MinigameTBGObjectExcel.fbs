@@ -1,5 +1,5 @@
-include "ParcelType.fbs";
-include "TBGObjectType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/TBGObjectType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -7,8 +7,8 @@ table MinigameTBGObjectExcel {
     unique_id: long;
     key: string;
     prefab_name: string;
-    object_type: TBGObjectType;
-    object_cost_type: ParcelType;
+    object_type: FlatData.TBGObjectType;
+    object_cost_type: FlatData.ParcelType;
     object_cost_id: long;
     object_cost_amount: int;
     session_cost_id: long;

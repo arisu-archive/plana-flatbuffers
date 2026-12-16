@@ -1,4 +1,4 @@
-include "RoadPuzzleRailTileType.fbs";
+include "../flatdata/RoadPuzzleRailTileType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,7 +8,7 @@ table MinigameRoadPuzzleRailTileExcel {
     group_id: long;
     original_tile: bool;
     prefab_name: string;
-    rail_tile_type: RoadPuzzleRailTileType;
+    rail_tile_type: FlatData.RoadPuzzleRailTileType;
 }
 
 root_type MinigameRoadPuzzleRailTileExcel;

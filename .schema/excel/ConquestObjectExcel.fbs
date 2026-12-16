@@ -1,16 +1,16 @@
-include "ConquestObjectType.fbs";
-include "ParcelType.fbs";
+include "../flatdata/ConquestObjectType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table ConquestObjectExcel {
     id: long;
     event_content_id: long;
-    conquest_object_type: ConquestObjectType;
+    conquest_object_type: FlatData.ConquestObjectType;
     key: uint;
     name: string;
     prefab_name: string;
-    conquest_reward_parcel_type: ParcelType;
+    conquest_reward_parcel_type: FlatData.ParcelType;
     conquest_reward_id: long;
     conquest_reward_amount: int;
     disposable: bool;

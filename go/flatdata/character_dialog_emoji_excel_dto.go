@@ -10,24 +10,13 @@ import (
 // CharacterDialogEmojiExcelDto represents a FlatBuffers table.
 type CharacterDialogEmojiExcelDto struct {
 	fbsutils.FlatBuffer
-	GroupID              int64                `json:"group_id"`
-	TargetIndex          int32                `json:"target_index"`
-	DialogType           string               `json:"dialog_type"`
-	Duration             int64                `json:"duration"`
-	DurationAdd          int64                `json:"duration_add"`
-	HideUI               bool                 `json:"hide_ui"`
-	LocalizeKr           string               `json:"localize_kr"`
-	LocalizeJp           string               `json:"localize_jp"`
-	VoiceID              []uint32             `json:"voice_id"`
-	CharacterID          int64                `json:"character_id"`
-	CostumeUniqueID      int64                `json:"costume_unique_id"`
-	DisplayOrder         int64                `json:"display_order"`
-	CollectionVisible    bool                 `json:"collection_visible"`
-	CvCollectionType     CVCollectionType     `json:"cv_collection_type"`
-	CvUnlockScenarioType CVUnlockScenarioType `json:"cv_unlock_scenario_type"`
-	ScenarioGroupID      int64                `json:"scenario_group_id"`
-	UnlockEventSeason    int64                `json:"unlock_event_season"`
-	LocalizeCvGroup      string               `json:"localize_cv_group"`
+	GroupID     int64  `json:"group_id"`
+	TargetIndex int32  `json:"target_index"`
+	DialogType  string `json:"dialog_type"`
+	Duration    int64  `json:"duration"`
+	HideUI      bool   `json:"hide_ui"`
+	LocalizeKr  string `json:"localize_kr"`
+	LocalizeJp  string `json:"localize_jp"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -38,31 +27,14 @@ func (t *CharacterDialogEmojiExcelDto) MarshalModel(b *flatbuffers.Builder) flat
 	dialogTypeOffset := b.CreateString(fbsutils.Encode(t.DialogType, t.FlatBuffer.TableKey))
 	localizeKrOffset := b.CreateString(fbsutils.Encode(t.LocalizeKr, t.FlatBuffer.TableKey))
 	localizeJpOffset := b.CreateString(fbsutils.Encode(t.LocalizeJp, t.FlatBuffer.TableKey))
-	CharacterDialogEmojiExcelStartVoiceIdVector(b, len(t.VoiceID))
-	for i := len(t.VoiceID) - 1; i >= 0; i-- {
-		b.PrependUint32(fbsutils.Encode(t.VoiceID[i], t.FlatBuffer.TableKey))
-	}
-	voiceIDOffset := b.EndVector(len(t.VoiceID))
-	localizeCvGroupOffset := b.CreateString(fbsutils.Encode(t.LocalizeCvGroup, t.FlatBuffer.TableKey))
 	CharacterDialogEmojiExcelStart(b)
 	CharacterDialogEmojiExcelAddGroupId(b, fbsutils.Encode(t.GroupID, t.FlatBuffer.TableKey))
 	CharacterDialogEmojiExcelAddTargetIndex(b, fbsutils.Encode(t.TargetIndex, t.FlatBuffer.TableKey))
 	CharacterDialogEmojiExcelAddDialogType(b, dialogTypeOffset)
 	CharacterDialogEmojiExcelAddDuration(b, fbsutils.Encode(t.Duration, t.FlatBuffer.TableKey))
-	CharacterDialogEmojiExcelAddDurationAdd(b, fbsutils.Encode(t.DurationAdd, t.FlatBuffer.TableKey))
 	CharacterDialogEmojiExcelAddHideUi(b, t.HideUI)
 	CharacterDialogEmojiExcelAddLocalizeKr(b, localizeKrOffset)
 	CharacterDialogEmojiExcelAddLocalizeJp(b, localizeJpOffset)
-	CharacterDialogEmojiExcelAddVoiceId(b, voiceIDOffset)
-	CharacterDialogEmojiExcelAddCharacterId(b, fbsutils.Encode(t.CharacterID, t.FlatBuffer.TableKey))
-	CharacterDialogEmojiExcelAddCostumeUniqueId(b, fbsutils.Encode(t.CostumeUniqueID, t.FlatBuffer.TableKey))
-	CharacterDialogEmojiExcelAddDisplayOrder(b, fbsutils.Encode(t.DisplayOrder, t.FlatBuffer.TableKey))
-	CharacterDialogEmojiExcelAddCollectionVisible(b, t.CollectionVisible)
-	CharacterDialogEmojiExcelAddCvCollectionType(b, CVCollectionType(fbsutils.Encode(int32(t.CvCollectionType), t.FlatBuffer.TableKey)))
-	CharacterDialogEmojiExcelAddCvUnlockScenarioType(b, CVUnlockScenarioType(fbsutils.Encode(int32(t.CvUnlockScenarioType), t.FlatBuffer.TableKey)))
-	CharacterDialogEmojiExcelAddScenarioGroupId(b, fbsutils.Encode(t.ScenarioGroupID, t.FlatBuffer.TableKey))
-	CharacterDialogEmojiExcelAddUnlockEventSeason(b, fbsutils.Encode(t.UnlockEventSeason, t.FlatBuffer.TableKey))
-	CharacterDialogEmojiExcelAddLocalizeCvGroup(b, localizeCvGroupOffset)
 	return CharacterDialogEmojiExcelEnd(b)
 }
 
@@ -82,23 +54,9 @@ func (t *CharacterDialogEmojiExcelDto) UnmarshalMessage(e *CharacterDialogEmojiE
 	t.TargetIndex = fbsutils.Decode(e.TargetIndex(), t.FlatBuffer.TableKey)
 	t.DialogType = fbsutils.Decode(string(e.DialogType()), t.FlatBuffer.TableKey)
 	t.Duration = fbsutils.Decode(e.Duration(), t.FlatBuffer.TableKey)
-	t.DurationAdd = fbsutils.Decode(e.DurationAdd(), t.FlatBuffer.TableKey)
 	t.HideUI = e.HideUi()
 	t.LocalizeKr = fbsutils.Decode(string(e.LocalizeKr()), t.FlatBuffer.TableKey)
 	t.LocalizeJp = fbsutils.Decode(string(e.LocalizeJp()), t.FlatBuffer.TableKey)
-	t.VoiceID = make([]uint32, e.VoiceIdLength())
-	for i := 0; i < e.VoiceIdLength(); i++ {
-		t.VoiceID[i] = fbsutils.Decode(e.VoiceId(i), t.FlatBuffer.TableKey)
-	}
-	t.CharacterID = fbsutils.Decode(e.CharacterId(), t.FlatBuffer.TableKey)
-	t.CostumeUniqueID = fbsutils.Decode(e.CostumeUniqueId(), t.FlatBuffer.TableKey)
-	t.DisplayOrder = fbsutils.Decode(e.DisplayOrder(), t.FlatBuffer.TableKey)
-	t.CollectionVisible = e.CollectionVisible()
-	t.CvCollectionType = CVCollectionType(fbsutils.Decode(int32(e.CvCollectionType()), t.FlatBuffer.TableKey))
-	t.CvUnlockScenarioType = CVUnlockScenarioType(fbsutils.Decode(int32(e.CvUnlockScenarioType()), t.FlatBuffer.TableKey))
-	t.ScenarioGroupID = fbsutils.Decode(e.ScenarioGroupId(), t.FlatBuffer.TableKey)
-	t.UnlockEventSeason = fbsutils.Decode(e.UnlockEventSeason(), t.FlatBuffer.TableKey)
-	t.LocalizeCvGroup = fbsutils.Decode(string(e.LocalizeCvGroup()), t.FlatBuffer.TableKey)
 	return nil
 }
 

@@ -2,8 +2,7 @@ namespace FlatData;
 
 table GachaSelectPickupGroupExcel {
     id: long;
+    name_kr: string;
     gacha_group_id: long;
     character_id: long;
 }
-
-root_type GachaSelectPickupGroupExcel;

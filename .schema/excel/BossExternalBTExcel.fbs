@@ -1,17 +1,17 @@
-include "ExternalBTNodeType.fbs";
-include "ExternalBTTrigger.fbs";
-include "ExternalBehavior.fbs";
+include "../flatdata/ExternalBTNodeType.fbs";
+include "../flatdata/ExternalBTTrigger.fbs";
+include "../flatdata/ExternalBehavior.fbs";
 
 namespace MX.Data.Excel;
 
 table BossExternalBTExcel {
     external_bt_id: long;
     ai_phase: long;
-    external_bt_node_type: ExternalBTNodeType;
-    external_bt_trigger: ExternalBTTrigger;
+    external_bt_node_type: FlatData.ExternalBTNodeType;
+    external_bt_trigger: FlatData.ExternalBTTrigger;
     trigger_argument: string;
     behavior_rate: long;
-    external_behavior: ExternalBehavior;
+    external_behavior: FlatData.ExternalBehavior;
     behavior_argument: string;
 }
 

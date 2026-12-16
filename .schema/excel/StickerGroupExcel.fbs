@@ -1,4 +1,4 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,7 +8,7 @@ table StickerGroupExcel {
     unique_layout_path: string;
     sticker_group_iconpath: string;
     page_complete_slot: long;
-    page_complete_reward_parcel_type: ParcelType;
+    page_complete_reward_parcel_type: FlatData.ParcelType;
     page_complete_reward_parcel_id: long;
     page_complete_reward_amount: int;
     localize_title: uint;

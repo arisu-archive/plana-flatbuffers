@@ -1,4 +1,4 @@
-include "Difficulty.fbs";
+include "../flatdata/Difficulty.fbs";
 
 namespace MX.Data.Excel;
 
@@ -6,7 +6,7 @@ table MiniGameRhythmExcel {
     unique_id: long;
     rhythm_bgm_id: long;
     preset_name: string;
-    stage_difficulty: Difficulty;
+    stage_difficulty: FlatData.Difficulty;
     is_special: bool;
     open_stage_score_amount: long;
     max_hp: long;

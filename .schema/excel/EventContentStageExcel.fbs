@@ -1,11 +1,11 @@
-include "ContentType.fbs";
-include "EchelonExtensionType.fbs";
-include "EventContentType.fbs";
-include "ParcelType.fbs";
-include "StageDifficulty.fbs";
-include "StageTopography.fbs";
-include "StarGoalType.fbs";
-include "StrategyEnvironment.fbs";
+include "../flatdata/ContentType.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
+include "../flatdata/EventContentType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/StageDifficulty.fbs";
+include "../flatdata/StageTopography.fbs";
+include "../flatdata/StarGoalType.fbs";
+include "../flatdata/StrategyEnvironment.fbs";
 
 namespace MX.Data.Excel;
 
@@ -13,7 +13,7 @@ table EventContentStageExcel {
     id: long;
     name: string;
     event_content_id: long;
-    stage_difficulty: StageDifficulty;
+    stage_difficulty: FlatData.StageDifficulty;
     stage_number: string;
     stage_display: int;
     prev_stage_id: long;
@@ -22,10 +22,10 @@ table EventContentStageExcel {
     open_condition_scenario_permanent_sub_event_id: long;
     prev_stage_sub_event_id: long;
     open_condition_scenario_id: long;
-    open_condition_content_type: EventContentType;
+    open_condition_content_type: FlatData.EventContentType;
     open_condition_content_id: long;
     battle_duration: long;
-    stage_enter_cost_type: ParcelType;
+    stage_enter_cost_type: FlatData.ParcelType;
     stage_enter_cost_id: long;
     stage_enter_cost_amount: int;
     stage_enter_echelon_count: int;
@@ -37,22 +37,22 @@ table EventContentStageExcel {
     strategy_map_bg: string;
     event_content_stage_reward_id: long;
     max_turn: int;
-    stage_topography: StageTopography;
+    stage_topography: FlatData.StageTopography;
     recommand_level: int;
     bgm_id: string;
-    strategy_environment: StrategyEnvironment;
+    strategy_environment: FlatData.StrategyEnvironment;
     ground_id: long;
-    content_type: ContentType;
+    content_type: FlatData.ContentType;
     bgm_id_c9738509: long;
     instant_clear: bool;
     buff_content_id: long;
     fixed_echelon_id: long;
     challenge_display: bool;
-    star_goal: [StarGoalType];
+    star_goal: [FlatData.StarGoalType];
     star_goal_amount: [int];
     is_defeat_battle: bool;
     stage_hint: uint;
-    echelon_extension_type: EchelonExtensionType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
     echelon_recommend_preset_id: int;
 }
 

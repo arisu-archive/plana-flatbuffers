@@ -1,15 +1,15 @@
-include "ProductCategory.fbs";
-include "ProductDisplayTag.fbs";
-include "ProductGroupType.fbs";
+include "../flatdata/ProductCategory.fbs";
+include "../flatdata/ProductDisplayTag.fbs";
+include "../flatdata/ProductGroupType.fbs";
 
 namespace MX.Data.Excel;
 
 table ShopCashTabGroupExcel {
     id: long;
-    product_group_type: ProductGroupType;
+    product_group_type: FlatData.ProductGroupType;
     display_order: int;
-    display_tag: ProductDisplayTag;
-    product_category_type: [ProductCategory];
+    display_tag: FlatData.ProductDisplayTag;
+    product_category_type: [FlatData.ProductCategory];
     category_order: [int];
     category_localize_code_id: [uint];
 }

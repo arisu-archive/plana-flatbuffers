@@ -1,12 +1,12 @@
-include "BattleCalculationStat.fbs";
-include "TacticEntityType.fbs";
+include "../flatdata/BattleCalculationStat.fbs";
+include "../flatdata/TacticEntityType.fbs";
 
 namespace MX.Data.Excel;
 
 table CharacterCalculationLimitExcel {
     id: long;
-    tactic_entity_type: TacticEntityType;
-    calculation_value: BattleCalculationStat;
+    tactic_entity_type: FlatData.TacticEntityType;
+    calculation_value: FlatData.BattleCalculationStat;
     min_value: long;
     max_value: long;
     limit_start_value: [long];

@@ -1,10 +1,10 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table RaidStageSeasonRewardExcel {
     season_reward_id: long;
-    season_reward_parcel_type: [ParcelType];
+    season_reward_parcel_type: [FlatData.ParcelType];
     season_reward_parcel_unique_id: [long];
     season_reward_amount: [long];
 }

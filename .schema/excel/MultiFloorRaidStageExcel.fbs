@@ -1,10 +1,10 @@
-include "EchelonExtensionType.fbs";
+include "../flatdata/EchelonExtensionType.fbs";
 
 namespace MX.Data.Excel;
 
 table MultiFloorRaidStageExcel {
     id: long;
-    echelon_extension_type: EchelonExtensionType;
+    echelon_extension_type: FlatData.EchelonExtensionType;
     boss_group_id: string;
     assist_slot: int;
     stage_open_condition: long;

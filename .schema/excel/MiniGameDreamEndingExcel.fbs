@@ -1,15 +1,15 @@
-include "DreamMakerEndingCondition.fbs";
-include "DreamMakerEndingType.fbs";
+include "../flatdata/DreamMakerEndingCondition.fbs";
+include "../flatdata/DreamMakerEndingType.fbs";
 
 namespace MX.Data.Excel;
 
 table MiniGameDreamEndingExcel {
     event_content_id: long;
     ending_id: long;
-    dream_maker_ending_type: DreamMakerEndingType;
+    dream_maker_ending_type: FlatData.DreamMakerEndingType;
     order: int;
     scenario_group_id: long;
-    ending_condition: [DreamMakerEndingCondition];
+    ending_condition: [FlatData.DreamMakerEndingCondition];
     ending_condition_value: [long];
 }
 

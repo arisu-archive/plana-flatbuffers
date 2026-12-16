@@ -1,13 +1,13 @@
-include "ParcelType.fbs";
-include "ShopCategoryType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/ShopCategoryType.fbs";
 
 namespace MX.Data.Excel;
 
 table EventContentShopInfoExcel {
     event_content_id: long;
-    category_type: ShopCategoryType;
+    category_type: FlatData.ShopCategoryType;
     localize_code: uint;
-    cost_parcel_type: [ParcelType];
+    cost_parcel_type: [FlatData.ParcelType];
     cost_parcel_id: [long];
     is_refresh: bool;
     is_sold_out_dimmed: bool;

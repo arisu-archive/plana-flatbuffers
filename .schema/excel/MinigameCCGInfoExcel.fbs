@@ -1,15 +1,15 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table MinigameCCGInfoExcel {
     event_content_id: long;
     ccg_id: long;
-    cost_parcel_type: ParcelType;
+    cost_parcel_type: FlatData.ParcelType;
     cost_parcel_id: long;
     cost_parcel_amount: int;
     card_back_path: string;
-    perk_cost_parcel_type: ParcelType;
+    perk_cost_parcel_type: FlatData.ParcelType;
     perk_cost_parcel_id: long;
 }
 

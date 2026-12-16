@@ -1,10 +1,10 @@
-include "EngraveStage.fbs";
+include "../flatdata/EngraveStage.fbs";
 
 namespace MX.Data.Excel;
 
 table EngraveInfoExcel {
     id: long;
-    engrave_stage: EngraveStage;
+    engrave_stage: FlatData.EngraveStage;
     bg: string;
     scenario: uint;
     stage_name: uint;

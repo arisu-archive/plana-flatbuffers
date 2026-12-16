@@ -1,5 +1,5 @@
-include "ParcelType.fbs";
-include "StrategyObjectType.fbs";
+include "../flatdata/ParcelType.fbs";
+include "../flatdata/StrategyObjectType.fbs";
 
 namespace MX.Data.Excel;
 
@@ -8,8 +8,8 @@ table CampaignStrategyObjectExcel {
     key: uint;
     name: string;
     prefab_name: string;
-    strategy_object_type: StrategyObjectType;
-    strategy_reward_parcel_type: ParcelType;
+    strategy_object_type: FlatData.StrategyObjectType;
+    strategy_reward_parcel_type: FlatData.ParcelType;
     strategy_reward_id: long;
     strategy_reward_name: string;
     strategy_reward_amount: int;

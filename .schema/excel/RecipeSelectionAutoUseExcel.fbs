@@ -1,10 +1,10 @@
-include "ParcelType.fbs";
+include "../flatdata/ParcelType.fbs";
 
 namespace MX.Data.Excel;
 
 table RecipeSelectionAutoUseExcel {
     id: long;
-    parcel_type: ParcelType;
+    parcel_type: FlatData.ParcelType;
     target_item_id: long;
     priority: [long];
 }

@@ -1,4 +1,4 @@
-include "Tag.fbs";
+include "../flatdata/Tag.fbs";
 
 namespace MX.Data.Excel;
 
@@ -11,8 +11,8 @@ table EventContentZoneExcel {
     localize_etc_id: uint;
     student_visit_prob: [long];
     reward_group_id: long;
-    tags: [Tag];
-    white_list_tags: [Tag];
+    tags: [FlatData.Tag];
+    white_list_tags: [FlatData.Tag];
 }
 
 root_type EventContentZoneExcel;

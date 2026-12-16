@@ -1,4 +1,4 @@
-include "VoiceEvent.fbs";
+include "../flatdata/VoiceEvent.fbs";
 
 namespace MX.Data.Excel;
 
@@ -9,32 +9,32 @@ table CharacterVictoryInteractionExcel {
     position_index01: int;
     victory_start_animation_path01: string;
     victory_end_animation_path01: string;
-    voice_event01: VoiceEvent;
+    voice_event01: FlatData.VoiceEvent;
     costume_id02: long;
     position_index02: int;
     victory_start_animation_path02: string;
     victory_end_animation_path02: string;
-    voice_event02: VoiceEvent;
+    voice_event02: FlatData.VoiceEvent;
     costume_id03: long;
     position_index03: int;
     victory_start_animation_path03: string;
     victory_end_animation_path03: string;
-    voice_event03: VoiceEvent;
+    voice_event03: FlatData.VoiceEvent;
     costume_id04: long;
     position_index04: int;
     victory_start_animation_path04: string;
     victory_end_animation_path04: string;
-    voice_event04: VoiceEvent;
+    voice_event04: FlatData.VoiceEvent;
     costume_id05: long;
     position_index05: int;
     victory_start_animation_path05: string;
     victory_end_animation_path05: string;
-    voice_event05: VoiceEvent;
+    voice_event05: FlatData.VoiceEvent;
     costume_id06: long;
     position_index06: int;
     victory_start_animation_path06: string;
     victory_end_animation_path06: string;
-    voice_event06: VoiceEvent;
+    voice_event06: FlatData.VoiceEvent;
 }
 
 root_type CharacterVictoryInteractionExcel;

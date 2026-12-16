@@ -10,9 +10,10 @@ import (
 // GachaSelectPickupGroupExcelDto represents a FlatBuffers table.
 type GachaSelectPickupGroupExcelDto struct {
 	fbsutils.FlatBuffer
-	ID           int64 `json:"id"`
-	GachaGroupID int64 `json:"gacha_group_id"`
-	CharacterID  int64 `json:"character_id"`
+	ID           int64  `json:"id"`
+	NameKr       string `json:"name_kr"`
+	GachaGroupID int64  `json:"gacha_group_id"`
+	CharacterID  int64  `json:"character_id"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -20,8 +21,10 @@ func (t *GachaSelectPickupGroupExcelDto) MarshalModel(b *flatbuffers.Builder) fl
 	if t.FlatBuffer.TableKey == nil {
 		t.FlatBuffer.InitKey(fbsutils.CreateTableKey("GachaSelectPickupGroup"))
 	}
+	nameKrOffset := b.CreateString(fbsutils.Encode(t.NameKr, t.FlatBuffer.TableKey))
 	GachaSelectPickupGroupExcelStart(b)
 	GachaSelectPickupGroupExcelAddId(b, fbsutils.Encode(t.ID, t.FlatBuffer.TableKey))
+	GachaSelectPickupGroupExcelAddNameKr(b, nameKrOffset)
 	GachaSelectPickupGroupExcelAddGachaGroupId(b, fbsutils.Encode(t.GachaGroupID, t.FlatBuffer.TableKey))
 	GachaSelectPickupGroupExcelAddCharacterId(b, fbsutils.Encode(t.CharacterID, t.FlatBuffer.TableKey))
 	return GachaSelectPickupGroupExcelEnd(b)
@@ -40,6 +43,7 @@ func (t *GachaSelectPickupGroupExcelDto) UnmarshalMessage(e *GachaSelectPickupGr
 		t.FlatBuffer.InitKey(fbsutils.CreateTableKey("GachaSelectPickupGroup"))
 	}
 	t.ID = fbsutils.Decode(e.Id(), t.FlatBuffer.TableKey)
+	t.NameKr = fbsutils.Decode(string(e.NameKr()), t.FlatBuffer.TableKey)
 	t.GachaGroupID = fbsutils.Decode(e.GachaGroupId(), t.FlatBuffer.TableKey)
 	t.CharacterID = fbsutils.Decode(e.CharacterId(), t.FlatBuffer.TableKey)
 	return nil
