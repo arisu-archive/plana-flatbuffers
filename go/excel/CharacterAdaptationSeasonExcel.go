@@ -81,7 +81,7 @@ func (rcv *CharacterAdaptationSeasonExcel) EndDate() []byte {
 	return nil
 }
 
-func (rcv *CharacterAdaptationSeasonExcel) IconOrder() int64 {
+func (rcv *CharacterAdaptationSeasonExcel) PreSeasonId() int64 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(12))
 	if o != 0 {
 		return rcv._tab.GetInt64(o + rcv._tab.Pos)
@@ -89,12 +89,24 @@ func (rcv *CharacterAdaptationSeasonExcel) IconOrder() int64 {
 	return 0
 }
 
-func (rcv *CharacterAdaptationSeasonExcel) MutateIconOrder(n int64) bool {
+func (rcv *CharacterAdaptationSeasonExcel) MutatePreSeasonId(n int64) bool {
 	return rcv._tab.MutateInt64Slot(12, n)
 }
 
-func (rcv *CharacterAdaptationSeasonExcel) LobbyBannerImage() []byte {
+func (rcv *CharacterAdaptationSeasonExcel) IconOrder() int64 {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(14))
+	if o != 0 {
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *CharacterAdaptationSeasonExcel) MutateIconOrder(n int64) bool {
+	return rcv._tab.MutateInt64Slot(14, n)
+}
+
+func (rcv *CharacterAdaptationSeasonExcel) LobbyBannerImage() []byte {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(16))
 	if o != 0 {
 		return rcv._tab.ByteVector(o + rcv._tab.Pos)
 	}
@@ -102,7 +114,7 @@ func (rcv *CharacterAdaptationSeasonExcel) LobbyBannerImage() []byte {
 }
 
 func CharacterAdaptationSeasonExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(6)
+	builder.StartObject(7)
 }
 func CharacterAdaptationSeasonExcelAddId(builder *flatbuffers.Builder, id int64) {
 	builder.PrependInt64Slot(0, id, 0)
@@ -116,11 +128,14 @@ func CharacterAdaptationSeasonExcelAddStartDate(builder *flatbuffers.Builder, st
 func CharacterAdaptationSeasonExcelAddEndDate(builder *flatbuffers.Builder, endDate flatbuffers.UOffsetT) {
 	builder.PrependUOffsetTSlot(3, flatbuffers.UOffsetT(endDate), 0)
 }
+func CharacterAdaptationSeasonExcelAddPreSeasonId(builder *flatbuffers.Builder, preSeasonId int64) {
+	builder.PrependInt64Slot(4, preSeasonId, 0)
+}
 func CharacterAdaptationSeasonExcelAddIconOrder(builder *flatbuffers.Builder, iconOrder int64) {
-	builder.PrependInt64Slot(4, iconOrder, 0)
+	builder.PrependInt64Slot(5, iconOrder, 0)
 }
 func CharacterAdaptationSeasonExcelAddLobbyBannerImage(builder *flatbuffers.Builder, lobbyBannerImage flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(5, flatbuffers.UOffsetT(lobbyBannerImage), 0)
+	builder.PrependUOffsetTSlot(6, flatbuffers.UOffsetT(lobbyBannerImage), 0)
 }
 func CharacterAdaptationSeasonExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

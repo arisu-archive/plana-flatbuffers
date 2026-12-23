@@ -2,8 +2,7 @@
 
 # namespace: FlatData
 
-class EngraveTreeType(object):
+class RoadPuzzleSkillType(object):
     None_ = 0
-    Ego = 1
-    Conscious = 2
-    Unconscious = 3
+    RailChange = 1
+    UniversalRail = 2

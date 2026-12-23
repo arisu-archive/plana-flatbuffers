@@ -1,0 +1,11 @@
+namespace FlatData;
+
+table TacticalRelayEchelonBuffExcel {
+    cost_regen_rate_per_favor_rank: long;
+    bullet_type_synergy_required_count01: int;
+    bullet_type_synergy_rate01: long;
+    bullet_type_synergy_required_count02: int;
+    bullet_type_synergy_rate02: long;
+    bullet_type_synergy_required_count03: int;
+    bullet_type_synergy_rate03: long;
+}

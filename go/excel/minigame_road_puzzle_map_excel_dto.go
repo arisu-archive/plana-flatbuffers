@@ -16,6 +16,8 @@ type MinigameRoadPuzzleMapExcelDto struct {
 	Map                     string  `json:"map"`
 	MapBg                   string  `json:"map_bg"`
 	BgmID                   int64   `json:"bgm_id"`
+	SkillOpenRailCount      int64   `json:"skill_open_rail_count"`
+	SkillGroupID            int64   `json:"skill_group_id"`
 	AvailableRailTile       []int64 `json:"available_rail_tile"`
 	AvailableRailTileAmount []int64 `json:"available_rail_tile_amount"`
 	OriginalTileCount       []int64 `json:"original_tile_count"`
@@ -48,6 +50,8 @@ func (t *MinigameRoadPuzzleMapExcelDto) MarshalModel(b *flatbuffers.Builder) fla
 	MinigameRoadPuzzleMapExcelAddMap(b, mapOffset)
 	MinigameRoadPuzzleMapExcelAddMapBg(b, mapBgOffset)
 	MinigameRoadPuzzleMapExcelAddBgmId(b, t.BgmID)
+	MinigameRoadPuzzleMapExcelAddSkillOpenRailCount(b, t.SkillOpenRailCount)
+	MinigameRoadPuzzleMapExcelAddSkillGroupId(b, t.SkillGroupID)
 	MinigameRoadPuzzleMapExcelAddAvailableRailTile(b, availableRailTileOffset)
 	MinigameRoadPuzzleMapExcelAddAvailableRailTileAmount(b, availableRailTileAmountOffset)
 	MinigameRoadPuzzleMapExcelAddOriginalTileCount(b, originalTileCountOffset)
@@ -70,6 +74,8 @@ func (t *MinigameRoadPuzzleMapExcelDto) UnmarshalMessage(e *MinigameRoadPuzzleMa
 	t.Map = string(e.Map())
 	t.MapBg = string(e.MapBg())
 	t.BgmID = e.BgmId()
+	t.SkillOpenRailCount = e.SkillOpenRailCount()
+	t.SkillGroupID = e.SkillGroupId()
 	t.AvailableRailTile = make([]int64, e.AvailableRailTileLength())
 	for i := 0; i < e.AvailableRailTileLength(); i++ {
 		t.AvailableRailTile[i] = e.AvailableRailTile(i)

@@ -210,6 +210,7 @@ const (
 	MissionCompleteConditionTypeReset_ClearSpecificPermanentRaidCount                 MissionCompleteConditionType = 200
 	MissionCompleteConditionTypeReset_CharacterAtSpecificSkillLevelReachCount         MissionCompleteConditionType = 201
 	MissionCompleteConditionTypeAchieve_VoiceMailListenCount                          MissionCompleteConditionType = 202
+	MissionCompleteConditionTypeReset_KillEnemyCount                                  MissionCompleteConditionType = 203
 )
 
 var EnumNamesMissionCompleteConditionType = map[MissionCompleteConditionType]string{
@@ -416,6 +417,7 @@ var EnumNamesMissionCompleteConditionType = map[MissionCompleteConditionType]str
 	MissionCompleteConditionTypeReset_ClearSpecificPermanentRaidCount:                 "Reset_ClearSpecificPermanentRaidCount",
 	MissionCompleteConditionTypeReset_CharacterAtSpecificSkillLevelReachCount:         "Reset_CharacterAtSpecificSkillLevelReachCount",
 	MissionCompleteConditionTypeAchieve_VoiceMailListenCount:                          "Achieve_VoiceMailListenCount",
+	MissionCompleteConditionTypeReset_KillEnemyCount:                                  "Reset_KillEnemyCount",
 }
 
 var EnumValuesMissionCompleteConditionType = map[string]MissionCompleteConditionType{
@@ -622,6 +624,7 @@ var EnumValuesMissionCompleteConditionType = map[string]MissionCompleteCondition
 	"Reset_ClearSpecificPermanentRaidCount":                 MissionCompleteConditionTypeReset_ClearSpecificPermanentRaidCount,
 	"Reset_CharacterAtSpecificSkillLevelReachCount":         MissionCompleteConditionTypeReset_CharacterAtSpecificSkillLevelReachCount,
 	"Achieve_VoiceMailListenCount":                          MissionCompleteConditionTypeAchieve_VoiceMailListenCount,
+	"Reset_KillEnemyCount":                                  MissionCompleteConditionTypeReset_KillEnemyCount,
 }
 
 func (v MissionCompleteConditionType) String() string {

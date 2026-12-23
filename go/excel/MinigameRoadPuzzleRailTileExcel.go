@@ -109,8 +109,20 @@ func (rcv *MinigameRoadPuzzleRailTileExcel) MutateRailTileType(n RoadPuzzleRailT
 	return rcv._tab.MutateInt32Slot(14, int32(n))
 }
 
+func (rcv *MinigameRoadPuzzleRailTileExcel) IsUniversal() bool {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(16))
+	if o != 0 {
+		return rcv._tab.GetBool(o + rcv._tab.Pos)
+	}
+	return false
+}
+
+func (rcv *MinigameRoadPuzzleRailTileExcel) MutateIsUniversal(n bool) bool {
+	return rcv._tab.MutateBoolSlot(16, n)
+}
+
 func MinigameRoadPuzzleRailTileExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(6)
+	builder.StartObject(7)
 }
 func MinigameRoadPuzzleRailTileExcelAddEventContentId(builder *flatbuffers.Builder, eventContentId int64) {
 	builder.PrependInt64Slot(0, eventContentId, 0)
@@ -129,6 +141,9 @@ func MinigameRoadPuzzleRailTileExcelAddPrefabName(builder *flatbuffers.Builder, 
 }
 func MinigameRoadPuzzleRailTileExcelAddRailTileType(builder *flatbuffers.Builder, railTileType RoadPuzzleRailTileType) {
 	builder.PrependInt32Slot(5, int32(railTileType), 0)
+}
+func MinigameRoadPuzzleRailTileExcelAddIsUniversal(builder *flatbuffers.Builder, isUniversal bool) {
+	builder.PrependBoolSlot(6, isUniversal, false)
 }
 func MinigameRoadPuzzleRailTileExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

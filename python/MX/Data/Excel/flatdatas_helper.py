@@ -314,6 +314,7 @@ _MODELS = {
     'minigameroadpuzzlerewardexcel': ('MX.Data.Excel.MiniGameRoadPuzzleRewardExcel', 'MiniGameRoadPuzzleRewardExcelT'),
     'minigameroadpuzzleroadroundexcel': ('MX.Data.Excel.MinigameRoadPuzzleRoadRoundExcel', 'MinigameRoadPuzzleRoadRoundExcelT'),
     'minigameroadpuzzlevoiceexcel': ('MX.Data.Excel.MiniGameRoadPuzzleVoiceExcel', 'MiniGameRoadPuzzleVoiceExcelT'),
+    'minigameroadskillexcel': ('MX.Data.Excel.MiniGameRoadSkillExcel', 'MiniGameRoadSkillExcelT'),
     'minigameshootingcharacterexcel': ('MX.Data.Excel.MiniGameShootingCharacterExcel', 'MiniGameShootingCharacterExcelT'),
     'minigameshootinggeasexcel': ('MX.Data.Excel.MiniGameShootingGeasExcel', 'MiniGameShootingGeasExcelT'),
     'minigameshootingstageexcel': ('MX.Data.Excel.MiniGameShootingStageExcel', 'MiniGameShootingStageExcelT'),

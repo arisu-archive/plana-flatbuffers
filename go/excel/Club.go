@@ -68,6 +68,7 @@ const (
 	ClubDivingClub                 Club = flatdata.ClubDivingClub
 	ClubClass183                   Club = flatdata.ClubClass183
 	ClubAssemblyOfArts             Club = flatdata.ClubAssemblyOfArts
+	ClubGardeningClub              Club = flatdata.ClubGardeningClub
 )
 
 var EnumNamesClub = flatdata.EnumNamesClub

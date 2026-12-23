@@ -7,6 +7,8 @@ table MinigameRoadPuzzleMapExcel {
     map: string;
     map_bg: string;
     bgm_id: long;
+    skill_open_rail_count: long;
+    skill_group_id: long;
     available_rail_tile: [long];
     available_rail_tile_amount: [long];
     original_tile_count: [long];

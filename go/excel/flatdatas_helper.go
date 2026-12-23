@@ -317,6 +317,7 @@ var fbs = map[string]reflect.Type{
 	"minigameroadpuzzlerewardexcel": reflect.TypeOf((*MiniGameRoadPuzzleRewardExcelDto)(nil)).Elem(),
 	"minigameroadpuzzleroadroundexcel": reflect.TypeOf((*MinigameRoadPuzzleRoadRoundExcelDto)(nil)).Elem(),
 	"minigameroadpuzzlevoiceexcel": reflect.TypeOf((*MiniGameRoadPuzzleVoiceExcelDto)(nil)).Elem(),
+	"minigameroadskillexcel": reflect.TypeOf((*MiniGameRoadSkillExcelDto)(nil)).Elem(),
 	"minigameshootingcharacterexcel": reflect.TypeOf((*MiniGameShootingCharacterExcelDto)(nil)).Elem(),
 	"minigameshootinggeasexcel": reflect.TypeOf((*MiniGameShootingGeasExcelDto)(nil)).Elem(),
 	"minigameshootingstageexcel": reflect.TypeOf((*MiniGameShootingStageExcelDto)(nil)).Elem(),

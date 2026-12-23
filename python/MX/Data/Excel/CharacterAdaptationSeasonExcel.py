@@ -53,21 +53,28 @@ class CharacterAdaptationSeasonExcel(object):
         return None
 
     # CharacterAdaptationSeasonExcel
-    def IconOrder(self):
+    def PreSeasonId(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationSeasonExcel
-    def LobbyBannerImage(self):
+    def IconOrder(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # CharacterAdaptationSeasonExcel
+    def LobbyBannerImage(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
 def CharacterAdaptationSeasonExcelStart(builder):
-    builder.StartObject(6)
+    builder.StartObject(7)
 
 def Start(builder):
     CharacterAdaptationSeasonExcelStart(builder)
@@ -96,14 +103,20 @@ def CharacterAdaptationSeasonExcelAddEndDate(builder, endDate):
 def AddEndDate(builder, endDate):
     CharacterAdaptationSeasonExcelAddEndDate(builder, endDate)
 
+def CharacterAdaptationSeasonExcelAddPreSeasonId(builder, preSeasonId):
+    builder.PrependInt64Slot(4, preSeasonId, 0)
+
+def AddPreSeasonId(builder, preSeasonId):
+    CharacterAdaptationSeasonExcelAddPreSeasonId(builder, preSeasonId)
+
 def CharacterAdaptationSeasonExcelAddIconOrder(builder, iconOrder):
-    builder.PrependInt64Slot(4, iconOrder, 0)
+    builder.PrependInt64Slot(5, iconOrder, 0)
 
 def AddIconOrder(builder, iconOrder):
     CharacterAdaptationSeasonExcelAddIconOrder(builder, iconOrder)
 
 def CharacterAdaptationSeasonExcelAddLobbyBannerImage(builder, lobbyBannerImage):
-    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(lobbyBannerImage), 0)
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(lobbyBannerImage), 0)
 
 def AddLobbyBannerImage(builder, lobbyBannerImage):
     CharacterAdaptationSeasonExcelAddLobbyBannerImage(builder, lobbyBannerImage)
@@ -124,6 +137,7 @@ class CharacterAdaptationSeasonExcelT(object):
         enabled = False,
         startDate = None,
         endDate = None,
+        preSeasonId = 0,
         iconOrder = 0,
         lobbyBannerImage = None,
     ):
@@ -131,6 +145,7 @@ class CharacterAdaptationSeasonExcelT(object):
         self.enabled = enabled  # type: bool
         self.startDate = startDate  # type: Optional[str]
         self.endDate = endDate  # type: Optional[str]
+        self.preSeasonId = preSeasonId  # type: int
         self.iconOrder = iconOrder  # type: int
         self.lobbyBannerImage = lobbyBannerImage  # type: Optional[str]
 
@@ -159,6 +174,7 @@ class CharacterAdaptationSeasonExcelT(object):
         self.enabled = characterAdaptationSeasonExcel.Enabled()
         self.startDate = characterAdaptationSeasonExcel.StartDate()
         self.endDate = characterAdaptationSeasonExcel.EndDate()
+        self.preSeasonId = characterAdaptationSeasonExcel.PreSeasonId()
         self.iconOrder = characterAdaptationSeasonExcel.IconOrder()
         self.lobbyBannerImage = characterAdaptationSeasonExcel.LobbyBannerImage()
 
@@ -177,6 +193,7 @@ class CharacterAdaptationSeasonExcelT(object):
             CharacterAdaptationSeasonExcelAddStartDate(builder, startDate)
         if self.endDate is not None:
             CharacterAdaptationSeasonExcelAddEndDate(builder, endDate)
+        CharacterAdaptationSeasonExcelAddPreSeasonId(builder, self.preSeasonId)
         CharacterAdaptationSeasonExcelAddIconOrder(builder, self.iconOrder)
         if self.lobbyBannerImage is not None:
             CharacterAdaptationSeasonExcelAddLobbyBannerImage(builder, lobbyBannerImage)

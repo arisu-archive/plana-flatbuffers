@@ -15,4 +15,7 @@ table ConstContentsExcel {
     character_usage_aggregate_cycle_in_hours: int;
     voice_mail_character_cool_time_day: long;
     permanent_mini_game_initials: string;
+    voice_mail_bgm_volume_percent: int;
+    voice_mail_voice_volume_percent: int;
+    voice_mail_sfx_volume_percent: int;
 }

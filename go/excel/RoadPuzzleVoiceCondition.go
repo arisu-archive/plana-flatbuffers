@@ -11,6 +11,10 @@ const (
 	RoadPuzzleVoiceConditionTrainDepart        RoadPuzzleVoiceCondition = flatdata.RoadPuzzleVoiceConditionTrainDepart
 	RoadPuzzleVoiceConditionRailConnectSuccess RoadPuzzleVoiceCondition = flatdata.RoadPuzzleVoiceConditionRailConnectSuccess
 	RoadPuzzleVoiceConditionSaveSuccess        RoadPuzzleVoiceCondition = flatdata.RoadPuzzleVoiceConditionSaveSuccess
+	RoadPuzzleVoiceConditionSkillBranchOpen    RoadPuzzleVoiceCondition = flatdata.RoadPuzzleVoiceConditionSkillBranchOpen
+	RoadPuzzleVoiceConditionSkillSelect        RoadPuzzleVoiceCondition = flatdata.RoadPuzzleVoiceConditionSkillSelect
+	RoadPuzzleVoiceConditionSkillUse           RoadPuzzleVoiceCondition = flatdata.RoadPuzzleVoiceConditionSkillUse
+	RoadPuzzleVoiceConditionSkillBranchTouch   RoadPuzzleVoiceCondition = flatdata.RoadPuzzleVoiceConditionSkillBranchTouch
 )
 
 var EnumNamesRoadPuzzleVoiceCondition = flatdata.EnumNamesRoadPuzzleVoiceCondition

@@ -22,6 +22,9 @@ type ConstContentsExcelDto struct {
 	CharacterUsageAggregateCycleInHours     int32      `json:"character_usage_aggregate_cycle_in_hours"`
 	VoiceMailCharacterCoolTimeDay           int64      `json:"voice_mail_character_cool_time_day"`
 	PermanentMiniGameInitials               string     `json:"permanent_mini_game_initials"`
+	VoiceMailBgmVolumePercent               int32      `json:"voice_mail_bgm_volume_percent"`
+	VoiceMailVoiceVolumePercent             int32      `json:"voice_mail_voice_volume_percent"`
+	VoiceMailSfxVolumePercent               int32      `json:"voice_mail_sfx_volume_percent"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -43,6 +46,9 @@ func (t *ConstContentsExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuffers
 	ConstContentsExcelAddCharacterUsageAggregateCycleInHours(b, fbsutils.Encode(t.CharacterUsageAggregateCycleInHours, t.FlatBuffer.TableKey))
 	ConstContentsExcelAddVoiceMailCharacterCoolTimeDay(b, fbsutils.Encode(t.VoiceMailCharacterCoolTimeDay, t.FlatBuffer.TableKey))
 	ConstContentsExcelAddPermanentMiniGameInitials(b, permanentMiniGameInitialsOffset)
+	ConstContentsExcelAddVoiceMailBgmVolumePercent(b, fbsutils.Encode(t.VoiceMailBgmVolumePercent, t.FlatBuffer.TableKey))
+	ConstContentsExcelAddVoiceMailVoiceVolumePercent(b, fbsutils.Encode(t.VoiceMailVoiceVolumePercent, t.FlatBuffer.TableKey))
+	ConstContentsExcelAddVoiceMailSfxVolumePercent(b, fbsutils.Encode(t.VoiceMailSfxVolumePercent, t.FlatBuffer.TableKey))
 	return ConstContentsExcelEnd(b)
 }
 
@@ -70,6 +76,9 @@ func (t *ConstContentsExcelDto) UnmarshalMessage(e *ConstContentsExcel) error {
 	t.CharacterUsageAggregateCycleInHours = fbsutils.Decode(e.CharacterUsageAggregateCycleInHours(), t.FlatBuffer.TableKey)
 	t.VoiceMailCharacterCoolTimeDay = fbsutils.Decode(e.VoiceMailCharacterCoolTimeDay(), t.FlatBuffer.TableKey)
 	t.PermanentMiniGameInitials = fbsutils.Decode(string(e.PermanentMiniGameInitials()), t.FlatBuffer.TableKey)
+	t.VoiceMailBgmVolumePercent = fbsutils.Decode(e.VoiceMailBgmVolumePercent(), t.FlatBuffer.TableKey)
+	t.VoiceMailVoiceVolumePercent = fbsutils.Decode(e.VoiceMailVoiceVolumePercent(), t.FlatBuffer.TableKey)
+	t.VoiceMailSfxVolumePercent = fbsutils.Decode(e.VoiceMailSfxVolumePercent(), t.FlatBuffer.TableKey)
 	return nil
 }
 

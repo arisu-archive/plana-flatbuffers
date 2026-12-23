@@ -1,0 +1,7 @@
+namespace FlatData;
+
+enum RoadPuzzleSkillType: int {
+    None = 0,
+    RailChange = 1,
+    UniversalRail = 2,
+}

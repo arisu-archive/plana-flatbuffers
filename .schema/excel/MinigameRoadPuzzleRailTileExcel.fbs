@@ -9,6 +9,7 @@ table MinigameRoadPuzzleRailTileExcel {
     original_tile: bool;
     prefab_name: string;
     rail_tile_type: FlatData.RoadPuzzleRailTileType;
+    is_universal: bool;
 }
 
 root_type MinigameRoadPuzzleRailTileExcel;
