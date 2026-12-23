@@ -66,8 +66,15 @@ class MinigameRoadPuzzleRailTileExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
+    # MinigameRoadPuzzleRailTileExcel
+    def IsUniversal(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        if o != 0:
+            return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
+        return False
+
 def MinigameRoadPuzzleRailTileExcelStart(builder):
-    builder.StartObject(6)
+    builder.StartObject(7)
 
 def Start(builder):
     MinigameRoadPuzzleRailTileExcelStart(builder)
@@ -108,6 +115,12 @@ def MinigameRoadPuzzleRailTileExcelAddRailTileType(builder, railTileType):
 def AddRailTileType(builder, railTileType):
     MinigameRoadPuzzleRailTileExcelAddRailTileType(builder, railTileType)
 
+def MinigameRoadPuzzleRailTileExcelAddIsUniversal(builder, isUniversal):
+    builder.PrependBoolSlot(6, isUniversal, 0)
+
+def AddIsUniversal(builder, isUniversal):
+    MinigameRoadPuzzleRailTileExcelAddIsUniversal(builder, isUniversal)
+
 def MinigameRoadPuzzleRailTileExcelEnd(builder):
     return builder.EndObject()
 
@@ -126,6 +139,7 @@ class MinigameRoadPuzzleRailTileExcelT(object):
         originalTile = False,
         prefabName = None,
         railTileType = 0,
+        isUniversal = False,
     ):
         self.eventContentId = eventContentId  # type: int
         self.uniqueId = uniqueId  # type: int
@@ -133,6 +147,7 @@ class MinigameRoadPuzzleRailTileExcelT(object):
         self.originalTile = originalTile  # type: bool
         self.prefabName = prefabName  # type: Optional[str]
         self.railTileType = railTileType  # type: int
+        self.isUniversal = isUniversal  # type: bool
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -161,6 +176,7 @@ class MinigameRoadPuzzleRailTileExcelT(object):
         self.originalTile = minigameRoadPuzzleRailTileExcel.OriginalTile()
         self.prefabName = minigameRoadPuzzleRailTileExcel.PrefabName()
         self.railTileType = minigameRoadPuzzleRailTileExcel.RailTileType()
+        self.isUniversal = minigameRoadPuzzleRailTileExcel.IsUniversal()
 
     # MinigameRoadPuzzleRailTileExcelT
     def Pack(self, builder):
@@ -174,5 +190,6 @@ class MinigameRoadPuzzleRailTileExcelT(object):
         if self.prefabName is not None:
             MinigameRoadPuzzleRailTileExcelAddPrefabName(builder, prefabName)
         MinigameRoadPuzzleRailTileExcelAddRailTileType(builder, self.railTileType)
+        MinigameRoadPuzzleRailTileExcelAddIsUniversal(builder, self.isUniversal)
         minigameRoadPuzzleRailTileExcel = MinigameRoadPuzzleRailTileExcelEnd(builder)
         return minigameRoadPuzzleRailTileExcel

@@ -210,6 +210,7 @@ const (
 	MissionCompleteConditionTypeReset_ClearSpecificPermanentRaidCount                 MissionCompleteConditionType = flatdata.MissionCompleteConditionTypeReset_ClearSpecificPermanentRaidCount
 	MissionCompleteConditionTypeReset_CharacterAtSpecificSkillLevelReachCount         MissionCompleteConditionType = flatdata.MissionCompleteConditionTypeReset_CharacterAtSpecificSkillLevelReachCount
 	MissionCompleteConditionTypeAchieve_VoiceMailListenCount                          MissionCompleteConditionType = flatdata.MissionCompleteConditionTypeAchieve_VoiceMailListenCount
+	MissionCompleteConditionTypeReset_KillEnemyCount                                  MissionCompleteConditionType = flatdata.MissionCompleteConditionTypeReset_KillEnemyCount
 )
 
 var EnumNamesMissionCompleteConditionType = flatdata.EnumNamesMissionCompleteConditionType

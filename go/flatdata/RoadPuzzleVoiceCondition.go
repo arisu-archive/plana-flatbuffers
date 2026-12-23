@@ -11,6 +11,10 @@ const (
 	RoadPuzzleVoiceConditionTrainDepart        RoadPuzzleVoiceCondition = 1
 	RoadPuzzleVoiceConditionRailConnectSuccess RoadPuzzleVoiceCondition = 2
 	RoadPuzzleVoiceConditionSaveSuccess        RoadPuzzleVoiceCondition = 3
+	RoadPuzzleVoiceConditionSkillBranchOpen    RoadPuzzleVoiceCondition = 4
+	RoadPuzzleVoiceConditionSkillSelect        RoadPuzzleVoiceCondition = 5
+	RoadPuzzleVoiceConditionSkillUse           RoadPuzzleVoiceCondition = 6
+	RoadPuzzleVoiceConditionSkillBranchTouch   RoadPuzzleVoiceCondition = 7
 )
 
 var EnumNamesRoadPuzzleVoiceCondition = map[RoadPuzzleVoiceCondition]string{
@@ -18,6 +22,10 @@ var EnumNamesRoadPuzzleVoiceCondition = map[RoadPuzzleVoiceCondition]string{
 	RoadPuzzleVoiceConditionTrainDepart:        "TrainDepart",
 	RoadPuzzleVoiceConditionRailConnectSuccess: "RailConnectSuccess",
 	RoadPuzzleVoiceConditionSaveSuccess:        "SaveSuccess",
+	RoadPuzzleVoiceConditionSkillBranchOpen:    "SkillBranchOpen",
+	RoadPuzzleVoiceConditionSkillSelect:        "SkillSelect",
+	RoadPuzzleVoiceConditionSkillUse:           "SkillUse",
+	RoadPuzzleVoiceConditionSkillBranchTouch:   "SkillBranchTouch",
 }
 
 var EnumValuesRoadPuzzleVoiceCondition = map[string]RoadPuzzleVoiceCondition{
@@ -25,6 +33,10 @@ var EnumValuesRoadPuzzleVoiceCondition = map[string]RoadPuzzleVoiceCondition{
 	"TrainDepart":        RoadPuzzleVoiceConditionTrainDepart,
 	"RailConnectSuccess": RoadPuzzleVoiceConditionRailConnectSuccess,
 	"SaveSuccess":        RoadPuzzleVoiceConditionSaveSuccess,
+	"SkillBranchOpen":    RoadPuzzleVoiceConditionSkillBranchOpen,
+	"SkillSelect":        RoadPuzzleVoiceConditionSkillSelect,
+	"SkillUse":           RoadPuzzleVoiceConditionSkillUse,
+	"SkillBranchTouch":   RoadPuzzleVoiceConditionSkillBranchTouch,
 }
 
 func (v RoadPuzzleVoiceCondition) String() string {

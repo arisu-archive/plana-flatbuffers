@@ -170,6 +170,8 @@ var fbs = map[string]reflect.Type{
 	"stringtestexceltable": reflect.TypeOf((*StringTestExcelTableDto)(nil)).Elem(),
 	"systemmailexcel": reflect.TypeOf((*SystemMailExcelDto)(nil)).Elem(),
 	"systemmailexceltable": reflect.TypeOf((*SystemMailExcelTableDto)(nil)).Elem(),
+	"tacticalrelayechelonbuffexcel": reflect.TypeOf((*TacticalRelayEchelonBuffExcelDto)(nil)).Elem(),
+	"tacticalrelayechelonbuffexceltable": reflect.TypeOf((*TacticalRelayEchelonBuffExcelTableDto)(nil)).Elem(),
 	"tacticarenasimulatorsettingexcel": reflect.TypeOf((*TacticArenaSimulatorSettingExcelDto)(nil)).Elem(),
 	"tacticarenasimulatorsettingexceltable": reflect.TypeOf((*TacticArenaSimulatorSettingExcelTableDto)(nil)).Elem(),
 	"tacticdamagesimulatorsettingexcel": reflect.TypeOf((*TacticDamageSimulatorSettingExcelDto)(nil)).Elem(),

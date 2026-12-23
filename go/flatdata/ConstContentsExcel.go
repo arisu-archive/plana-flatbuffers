@@ -181,8 +181,44 @@ func (rcv *ConstContentsExcel) PermanentMiniGameInitials() []byte {
 	return nil
 }
 
+func (rcv *ConstContentsExcel) VoiceMailBgmVolumePercent() int32 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(28))
+	if o != 0 {
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *ConstContentsExcel) MutateVoiceMailBgmVolumePercent(n int32) bool {
+	return rcv._tab.MutateInt32Slot(28, n)
+}
+
+func (rcv *ConstContentsExcel) VoiceMailVoiceVolumePercent() int32 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(30))
+	if o != 0 {
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *ConstContentsExcel) MutateVoiceMailVoiceVolumePercent(n int32) bool {
+	return rcv._tab.MutateInt32Slot(30, n)
+}
+
+func (rcv *ConstContentsExcel) VoiceMailSfxVolumePercent() int32 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(32))
+	if o != 0 {
+		return rcv._tab.GetInt32(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *ConstContentsExcel) MutateVoiceMailSfxVolumePercent(n int32) bool {
+	return rcv._tab.MutateInt32Slot(32, n)
+}
+
 func ConstContentsExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(12)
+	builder.StartObject(15)
 }
 func ConstContentsExcelAddUseSearchFieldOptimize(builder *flatbuffers.Builder, useSearchFieldOptimize bool) {
 	builder.PrependBoolSlot(0, useSearchFieldOptimize, false)
@@ -219,6 +255,15 @@ func ConstContentsExcelAddVoiceMailCharacterCoolTimeDay(builder *flatbuffers.Bui
 }
 func ConstContentsExcelAddPermanentMiniGameInitials(builder *flatbuffers.Builder, permanentMiniGameInitials flatbuffers.UOffsetT) {
 	builder.PrependUOffsetTSlot(11, flatbuffers.UOffsetT(permanentMiniGameInitials), 0)
+}
+func ConstContentsExcelAddVoiceMailBgmVolumePercent(builder *flatbuffers.Builder, voiceMailBgmVolumePercent int32) {
+	builder.PrependInt32Slot(12, voiceMailBgmVolumePercent, 0)
+}
+func ConstContentsExcelAddVoiceMailVoiceVolumePercent(builder *flatbuffers.Builder, voiceMailVoiceVolumePercent int32) {
+	builder.PrependInt32Slot(13, voiceMailVoiceVolumePercent, 0)
+}
+func ConstContentsExcelAddVoiceMailSfxVolumePercent(builder *flatbuffers.Builder, voiceMailSfxVolumePercent int32) {
+	builder.PrependInt32Slot(14, voiceMailSfxVolumePercent, 0)
 }
 func ConstContentsExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

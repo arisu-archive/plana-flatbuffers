@@ -7,3 +7,7 @@ class RoadPuzzleVoiceCondition(object):
     TrainDepart = 1
     RailConnectSuccess = 2
     SaveSuccess = 3
+    SkillBranchOpen = 4
+    SkillSelect = 5
+    SkillUse = 6
+    SkillBranchTouch = 7

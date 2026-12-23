@@ -52,8 +52,43 @@ class MiniGameRoadPuzzleVoiceExcel(object):
             return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
         return 0
 
+    # MiniGameRoadPuzzleVoiceExcel
+    def SkillUniqueId(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # MiniGameRoadPuzzleVoiceExcel
+    def AnimationName(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # MiniGameRoadPuzzleVoiceExcel
+    def LocalizeKr(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # MiniGameRoadPuzzleVoiceExcel
+    def LocalizeJp(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # MiniGameRoadPuzzleVoiceExcel
+    def Duration(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
 def MiniGameRoadPuzzleVoiceExcelStart(builder):
-    builder.StartObject(4)
+    builder.StartObject(9)
 
 def Start(builder):
     MiniGameRoadPuzzleVoiceExcelStart(builder)
@@ -82,6 +117,36 @@ def MiniGameRoadPuzzleVoiceExcelAddVoiceClip(builder, voiceClip):
 def AddVoiceClip(builder, voiceClip):
     MiniGameRoadPuzzleVoiceExcelAddVoiceClip(builder, voiceClip)
 
+def MiniGameRoadPuzzleVoiceExcelAddSkillUniqueId(builder, skillUniqueId):
+    builder.PrependInt64Slot(4, skillUniqueId, 0)
+
+def AddSkillUniqueId(builder, skillUniqueId):
+    MiniGameRoadPuzzleVoiceExcelAddSkillUniqueId(builder, skillUniqueId)
+
+def MiniGameRoadPuzzleVoiceExcelAddAnimationName(builder, animationName):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(animationName), 0)
+
+def AddAnimationName(builder, animationName):
+    MiniGameRoadPuzzleVoiceExcelAddAnimationName(builder, animationName)
+
+def MiniGameRoadPuzzleVoiceExcelAddLocalizeKr(builder, localizeKr):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKr), 0)
+
+def AddLocalizeKr(builder, localizeKr):
+    MiniGameRoadPuzzleVoiceExcelAddLocalizeKr(builder, localizeKr)
+
+def MiniGameRoadPuzzleVoiceExcelAddLocalizeJp(builder, localizeJp):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJp), 0)
+
+def AddLocalizeJp(builder, localizeJp):
+    MiniGameRoadPuzzleVoiceExcelAddLocalizeJp(builder, localizeJp)
+
+def MiniGameRoadPuzzleVoiceExcelAddDuration(builder, duration):
+    builder.PrependInt64Slot(8, duration, 0)
+
+def AddDuration(builder, duration):
+    MiniGameRoadPuzzleVoiceExcelAddDuration(builder, duration)
+
 def MiniGameRoadPuzzleVoiceExcelEnd(builder):
     return builder.EndObject()
 
@@ -98,11 +163,21 @@ class MiniGameRoadPuzzleVoiceExcelT(object):
         uniqueId = 0,
         voiceCondition = 0,
         voiceClip = 0,
+        skillUniqueId = 0,
+        animationName = None,
+        localizeKr = None,
+        localizeJp = None,
+        duration = 0,
     ):
         self.eventContentId = eventContentId  # type: int
         self.uniqueId = uniqueId  # type: int
         self.voiceCondition = voiceCondition  # type: int
         self.voiceClip = voiceClip  # type: int
+        self.skillUniqueId = skillUniqueId  # type: int
+        self.animationName = animationName  # type: Optional[str]
+        self.localizeKr = localizeKr  # type: Optional[str]
+        self.localizeJp = localizeJp  # type: Optional[str]
+        self.duration = duration  # type: int
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -129,13 +204,32 @@ class MiniGameRoadPuzzleVoiceExcelT(object):
         self.uniqueId = miniGameRoadPuzzleVoiceExcel.UniqueId()
         self.voiceCondition = miniGameRoadPuzzleVoiceExcel.VoiceCondition()
         self.voiceClip = miniGameRoadPuzzleVoiceExcel.VoiceClip()
+        self.skillUniqueId = miniGameRoadPuzzleVoiceExcel.SkillUniqueId()
+        self.animationName = miniGameRoadPuzzleVoiceExcel.AnimationName()
+        self.localizeKr = miniGameRoadPuzzleVoiceExcel.LocalizeKr()
+        self.localizeJp = miniGameRoadPuzzleVoiceExcel.LocalizeJp()
+        self.duration = miniGameRoadPuzzleVoiceExcel.Duration()
 
     # MiniGameRoadPuzzleVoiceExcelT
     def Pack(self, builder):
+        if self.animationName is not None:
+            animationName = builder.CreateString(self.animationName)
+        if self.localizeKr is not None:
+            localizeKr = builder.CreateString(self.localizeKr)
+        if self.localizeJp is not None:
+            localizeJp = builder.CreateString(self.localizeJp)
         MiniGameRoadPuzzleVoiceExcelStart(builder)
         MiniGameRoadPuzzleVoiceExcelAddEventContentId(builder, self.eventContentId)
         MiniGameRoadPuzzleVoiceExcelAddUniqueId(builder, self.uniqueId)
         MiniGameRoadPuzzleVoiceExcelAddVoiceCondition(builder, self.voiceCondition)
         MiniGameRoadPuzzleVoiceExcelAddVoiceClip(builder, self.voiceClip)
+        MiniGameRoadPuzzleVoiceExcelAddSkillUniqueId(builder, self.skillUniqueId)
+        if self.animationName is not None:
+            MiniGameRoadPuzzleVoiceExcelAddAnimationName(builder, animationName)
+        if self.localizeKr is not None:
+            MiniGameRoadPuzzleVoiceExcelAddLocalizeKr(builder, localizeKr)
+        if self.localizeJp is not None:
+            MiniGameRoadPuzzleVoiceExcelAddLocalizeJp(builder, localizeJp)
+        MiniGameRoadPuzzleVoiceExcelAddDuration(builder, self.duration)
         miniGameRoadPuzzleVoiceExcel = MiniGameRoadPuzzleVoiceExcelEnd(builder)
         return miniGameRoadPuzzleVoiceExcel

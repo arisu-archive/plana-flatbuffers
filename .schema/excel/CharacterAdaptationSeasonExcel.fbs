@@ -5,6 +5,7 @@ table CharacterAdaptationSeasonExcel {
     enabled: bool;
     start_date: string;
     end_date: string;
+    pre_season_id: long;
     icon_order: long;
     lobby_banner_image: string;
 }

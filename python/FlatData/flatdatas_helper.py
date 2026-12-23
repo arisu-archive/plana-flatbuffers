@@ -167,6 +167,8 @@ _MODELS = {
     'stringtestexceltable': ('FlatData.StringTestExcelTable', 'StringTestExcelTableT'),
     'systemmailexcel': ('FlatData.SystemMailExcel', 'SystemMailExcelT'),
     'systemmailexceltable': ('FlatData.SystemMailExcelTable', 'SystemMailExcelTableT'),
+    'tacticalrelayechelonbuffexcel': ('FlatData.TacticalRelayEchelonBuffExcel', 'TacticalRelayEchelonBuffExcelT'),
+    'tacticalrelayechelonbuffexceltable': ('FlatData.TacticalRelayEchelonBuffExcelTable', 'TacticalRelayEchelonBuffExcelTableT'),
     'tacticarenasimulatorsettingexcel': ('FlatData.TacticArenaSimulatorSettingExcel', 'TacticArenaSimulatorSettingExcelT'),
     'tacticarenasimulatorsettingexceltable': ('FlatData.TacticArenaSimulatorSettingExcelTable', 'TacticArenaSimulatorSettingExcelTableT'),
     'tacticdamagesimulatorsettingexcel': ('FlatData.TacticDamageSimulatorSettingExcel', 'TacticDamageSimulatorSettingExcelT'),

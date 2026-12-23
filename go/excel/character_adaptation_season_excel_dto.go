@@ -14,6 +14,7 @@ type CharacterAdaptationSeasonExcelDto struct {
 	Enabled          bool   `json:"enabled"`
 	StartDate        string `json:"start_date"`
 	EndDate          string `json:"end_date"`
+	PreSeasonID      int64  `json:"pre_season_id"`
 	IconOrder        int64  `json:"icon_order"`
 	LobbyBannerImage string `json:"lobby_banner_image"`
 }
@@ -28,6 +29,7 @@ func (t *CharacterAdaptationSeasonExcelDto) MarshalModel(b *flatbuffers.Builder)
 	CharacterAdaptationSeasonExcelAddEnabled(b, t.Enabled)
 	CharacterAdaptationSeasonExcelAddStartDate(b, startDateOffset)
 	CharacterAdaptationSeasonExcelAddEndDate(b, endDateOffset)
+	CharacterAdaptationSeasonExcelAddPreSeasonId(b, t.PreSeasonID)
 	CharacterAdaptationSeasonExcelAddIconOrder(b, t.IconOrder)
 	CharacterAdaptationSeasonExcelAddLobbyBannerImage(b, lobbyBannerImageOffset)
 	return CharacterAdaptationSeasonExcelEnd(b)
@@ -46,6 +48,7 @@ func (t *CharacterAdaptationSeasonExcelDto) UnmarshalMessage(e *CharacterAdaptat
 	t.Enabled = e.Enabled()
 	t.StartDate = string(e.StartDate())
 	t.EndDate = string(e.EndDate())
+	t.PreSeasonID = e.PreSeasonId()
 	t.IconOrder = e.IconOrder()
 	t.LobbyBannerImage = string(e.LobbyBannerImage())
 	return nil

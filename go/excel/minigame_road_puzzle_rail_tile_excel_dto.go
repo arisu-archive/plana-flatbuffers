@@ -16,6 +16,7 @@ type MinigameRoadPuzzleRailTileExcelDto struct {
 	OriginalTile   bool                   `json:"original_tile"`
 	PrefabName     string                 `json:"prefab_name"`
 	RailTileType   RoadPuzzleRailTileType `json:"rail_tile_type"`
+	IsUniversal    bool                   `json:"is_universal"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -28,6 +29,7 @@ func (t *MinigameRoadPuzzleRailTileExcelDto) MarshalModel(b *flatbuffers.Builder
 	MinigameRoadPuzzleRailTileExcelAddOriginalTile(b, t.OriginalTile)
 	MinigameRoadPuzzleRailTileExcelAddPrefabName(b, prefabNameOffset)
 	MinigameRoadPuzzleRailTileExcelAddRailTileType(b, t.RailTileType)
+	MinigameRoadPuzzleRailTileExcelAddIsUniversal(b, t.IsUniversal)
 	return MinigameRoadPuzzleRailTileExcelEnd(b)
 }
 
@@ -46,6 +48,7 @@ func (t *MinigameRoadPuzzleRailTileExcelDto) UnmarshalMessage(e *MinigameRoadPuz
 	t.OriginalTile = e.OriginalTile()
 	t.PrefabName = string(e.PrefabName())
 	t.RailTileType = e.RailTileType()
+	t.IsUniversal = e.IsUniversal()
 	return nil
 }
 

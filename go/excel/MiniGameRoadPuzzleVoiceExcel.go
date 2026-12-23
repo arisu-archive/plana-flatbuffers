@@ -89,8 +89,56 @@ func (rcv *MiniGameRoadPuzzleVoiceExcel) MutateVoiceClip(n uint32) bool {
 	return rcv._tab.MutateUint32Slot(10, n)
 }
 
+func (rcv *MiniGameRoadPuzzleVoiceExcel) SkillUniqueId() int64 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(12))
+	if o != 0 {
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *MiniGameRoadPuzzleVoiceExcel) MutateSkillUniqueId(n int64) bool {
+	return rcv._tab.MutateInt64Slot(12, n)
+}
+
+func (rcv *MiniGameRoadPuzzleVoiceExcel) AnimationName() []byte {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(14))
+	if o != 0 {
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+	}
+	return nil
+}
+
+func (rcv *MiniGameRoadPuzzleVoiceExcel) LocalizeKr() []byte {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(16))
+	if o != 0 {
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+	}
+	return nil
+}
+
+func (rcv *MiniGameRoadPuzzleVoiceExcel) LocalizeJp() []byte {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(18))
+	if o != 0 {
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
+	}
+	return nil
+}
+
+func (rcv *MiniGameRoadPuzzleVoiceExcel) Duration() int64 {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(20))
+	if o != 0 {
+		return rcv._tab.GetInt64(o + rcv._tab.Pos)
+	}
+	return 0
+}
+
+func (rcv *MiniGameRoadPuzzleVoiceExcel) MutateDuration(n int64) bool {
+	return rcv._tab.MutateInt64Slot(20, n)
+}
+
 func MiniGameRoadPuzzleVoiceExcelStart(builder *flatbuffers.Builder) {
-	builder.StartObject(4)
+	builder.StartObject(9)
 }
 func MiniGameRoadPuzzleVoiceExcelAddEventContentId(builder *flatbuffers.Builder, eventContentId int64) {
 	builder.PrependInt64Slot(0, eventContentId, 0)
@@ -103,6 +151,21 @@ func MiniGameRoadPuzzleVoiceExcelAddVoiceCondition(builder *flatbuffers.Builder,
 }
 func MiniGameRoadPuzzleVoiceExcelAddVoiceClip(builder *flatbuffers.Builder, voiceClip uint32) {
 	builder.PrependUint32Slot(3, voiceClip, 0)
+}
+func MiniGameRoadPuzzleVoiceExcelAddSkillUniqueId(builder *flatbuffers.Builder, skillUniqueId int64) {
+	builder.PrependInt64Slot(4, skillUniqueId, 0)
+}
+func MiniGameRoadPuzzleVoiceExcelAddAnimationName(builder *flatbuffers.Builder, animationName flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(5, flatbuffers.UOffsetT(animationName), 0)
+}
+func MiniGameRoadPuzzleVoiceExcelAddLocalizeKr(builder *flatbuffers.Builder, localizeKr flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(6, flatbuffers.UOffsetT(localizeKr), 0)
+}
+func MiniGameRoadPuzzleVoiceExcelAddLocalizeJp(builder *flatbuffers.Builder, localizeJp flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(7, flatbuffers.UOffsetT(localizeJp), 0)
+}
+func MiniGameRoadPuzzleVoiceExcelAddDuration(builder *flatbuffers.Builder, duration int64) {
+	builder.PrependInt64Slot(8, duration, 0)
 }
 func MiniGameRoadPuzzleVoiceExcelEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

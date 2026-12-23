@@ -3,4 +3,5 @@ namespace FlatData;
 enum BattleUIPart: int {
     None = 0,
     CostGauge = 1,
+    RaidSet = 2,
 }

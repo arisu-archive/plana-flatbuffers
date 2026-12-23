@@ -108,8 +108,29 @@ class ConstContentsExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
+    # ConstContentsExcel
+    def VoiceMailBgmVolumePercent(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # ConstContentsExcel
+    def VoiceMailVoiceVolumePercent(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # ConstContentsExcel
+    def VoiceMailSfxVolumePercent(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
 def ConstContentsExcelStart(builder):
-    builder.StartObject(12)
+    builder.StartObject(15)
 
 def Start(builder):
     ConstContentsExcelStart(builder)
@@ -186,6 +207,24 @@ def ConstContentsExcelAddPermanentMiniGameInitials(builder, permanentMiniGameIni
 def AddPermanentMiniGameInitials(builder, permanentMiniGameInitials):
     ConstContentsExcelAddPermanentMiniGameInitials(builder, permanentMiniGameInitials)
 
+def ConstContentsExcelAddVoiceMailBgmVolumePercent(builder, voiceMailBgmVolumePercent):
+    builder.PrependInt32Slot(12, voiceMailBgmVolumePercent, 0)
+
+def AddVoiceMailBgmVolumePercent(builder, voiceMailBgmVolumePercent):
+    ConstContentsExcelAddVoiceMailBgmVolumePercent(builder, voiceMailBgmVolumePercent)
+
+def ConstContentsExcelAddVoiceMailVoiceVolumePercent(builder, voiceMailVoiceVolumePercent):
+    builder.PrependInt32Slot(13, voiceMailVoiceVolumePercent, 0)
+
+def AddVoiceMailVoiceVolumePercent(builder, voiceMailVoiceVolumePercent):
+    ConstContentsExcelAddVoiceMailVoiceVolumePercent(builder, voiceMailVoiceVolumePercent)
+
+def ConstContentsExcelAddVoiceMailSfxVolumePercent(builder, voiceMailSfxVolumePercent):
+    builder.PrependInt32Slot(14, voiceMailSfxVolumePercent, 0)
+
+def AddVoiceMailSfxVolumePercent(builder, voiceMailSfxVolumePercent):
+    ConstContentsExcelAddVoiceMailSfxVolumePercent(builder, voiceMailSfxVolumePercent)
+
 def ConstContentsExcelEnd(builder):
     return builder.EndObject()
 
@@ -210,6 +249,9 @@ class ConstContentsExcelT(object):
         characterUsageAggregateCycleInHours = 0,
         voiceMailCharacterCoolTimeDay = 0,
         permanentMiniGameInitials = None,
+        voiceMailBgmVolumePercent = 0,
+        voiceMailVoiceVolumePercent = 0,
+        voiceMailSfxVolumePercent = 0,
     ):
         self.useSearchFieldOptimize = useSearchFieldOptimize  # type: bool
         self.searchUpdateTime = searchUpdateTime  # type: float
@@ -223,6 +265,9 @@ class ConstContentsExcelT(object):
         self.characterUsageAggregateCycleInHours = characterUsageAggregateCycleInHours  # type: int
         self.voiceMailCharacterCoolTimeDay = voiceMailCharacterCoolTimeDay  # type: int
         self.permanentMiniGameInitials = permanentMiniGameInitials  # type: Optional[str]
+        self.voiceMailBgmVolumePercent = voiceMailBgmVolumePercent  # type: int
+        self.voiceMailVoiceVolumePercent = voiceMailVoiceVolumePercent  # type: int
+        self.voiceMailSfxVolumePercent = voiceMailSfxVolumePercent  # type: int
 
     @classmethod
     def InitFromBuf(cls, buf, pos):
@@ -257,6 +302,9 @@ class ConstContentsExcelT(object):
         self.characterUsageAggregateCycleInHours = constContentsExcel.CharacterUsageAggregateCycleInHours()
         self.voiceMailCharacterCoolTimeDay = constContentsExcel.VoiceMailCharacterCoolTimeDay()
         self.permanentMiniGameInitials = constContentsExcel.PermanentMiniGameInitials()
+        self.voiceMailBgmVolumePercent = constContentsExcel.VoiceMailBgmVolumePercent()
+        self.voiceMailVoiceVolumePercent = constContentsExcel.VoiceMailVoiceVolumePercent()
+        self.voiceMailSfxVolumePercent = constContentsExcel.VoiceMailSfxVolumePercent()
 
     # ConstContentsExcelT
     def Pack(self, builder):
@@ -276,9 +324,12 @@ class ConstContentsExcelT(object):
         ConstContentsExcelAddVoiceMailCharacterCoolTimeDay(builder, self.voiceMailCharacterCoolTimeDay)
         if self.permanentMiniGameInitials is not None:
             ConstContentsExcelAddPermanentMiniGameInitials(builder, permanentMiniGameInitials)
+        ConstContentsExcelAddVoiceMailBgmVolumePercent(builder, self.voiceMailBgmVolumePercent)
+        ConstContentsExcelAddVoiceMailVoiceVolumePercent(builder, self.voiceMailVoiceVolumePercent)
+        ConstContentsExcelAddVoiceMailSfxVolumePercent(builder, self.voiceMailSfxVolumePercent)
         constContentsExcel = ConstContentsExcelEnd(builder)
         return constContentsExcel
 
 # plana-flatbuffer: object-api conversion
 from FlatData._conversion import install_object_api as _install_object_api
-_install_object_api(ConstContentsExcelT, 'ConstContentsExcel', (('searchUpdateTime', 'float32', False), ('lobbyDayTimeFrom', 'int32', False), ('lobbyNightTimeFrom', 'int32', False), ('characterUsageRaidRecentSeason', 'int32', False), ('characterUsageEliminateRaidRecentSeason', 'int32', False), ('characterUsageMinSampleDifficulty', 'int32', False), ('characterUsageMinAccountSampleCount', 'int32', False), ('characterUsageRawDataRetentionInDays', 'int32', False), ('characterUsageAggregateCycleInHours', 'int32', False), ('voiceMailCharacterCoolTimeDay', 'int64', False), ('permanentMiniGameInitials', 'string', False)))
+_install_object_api(ConstContentsExcelT, 'ConstContentsExcel', (('searchUpdateTime', 'float32', False), ('lobbyDayTimeFrom', 'int32', False), ('lobbyNightTimeFrom', 'int32', False), ('characterUsageRaidRecentSeason', 'int32', False), ('characterUsageEliminateRaidRecentSeason', 'int32', False), ('characterUsageMinSampleDifficulty', 'int32', False), ('characterUsageMinAccountSampleCount', 'int32', False), ('characterUsageRawDataRetentionInDays', 'int32', False), ('characterUsageAggregateCycleInHours', 'int32', False), ('voiceMailCharacterCoolTimeDay', 'int64', False), ('permanentMiniGameInitials', 'string', False), ('voiceMailBgmVolumePercent', 'int32', False), ('voiceMailVoiceVolumePercent', 'int32', False), ('voiceMailSfxVolumePercent', 'int32', False)))

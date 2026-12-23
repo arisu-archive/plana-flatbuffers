@@ -14,15 +14,28 @@ type MiniGameRoadPuzzleVoiceExcelDto struct {
 	UniqueID       int64                    `json:"unique_id"`
 	VoiceCondition RoadPuzzleVoiceCondition `json:"voice_condition"`
 	VoiceClip      uint32                   `json:"voice_clip"`
+	SkillUniqueID  int64                    `json:"skill_unique_id"`
+	AnimationName  string                   `json:"animation_name"`
+	LocalizeKr     string                   `json:"localize_kr"`
+	LocalizeJp     string                   `json:"localize_jp"`
+	Duration       int64                    `json:"duration"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
 func (t *MiniGameRoadPuzzleVoiceExcelDto) MarshalModel(b *flatbuffers.Builder) flatbuffers.UOffsetT {
+	animationNameOffset := b.CreateString(t.AnimationName)
+	localizeKrOffset := b.CreateString(t.LocalizeKr)
+	localizeJpOffset := b.CreateString(t.LocalizeJp)
 	MiniGameRoadPuzzleVoiceExcelStart(b)
 	MiniGameRoadPuzzleVoiceExcelAddEventContentId(b, t.EventContentID)
 	MiniGameRoadPuzzleVoiceExcelAddUniqueId(b, t.UniqueID)
 	MiniGameRoadPuzzleVoiceExcelAddVoiceCondition(b, t.VoiceCondition)
 	MiniGameRoadPuzzleVoiceExcelAddVoiceClip(b, t.VoiceClip)
+	MiniGameRoadPuzzleVoiceExcelAddSkillUniqueId(b, t.SkillUniqueID)
+	MiniGameRoadPuzzleVoiceExcelAddAnimationName(b, animationNameOffset)
+	MiniGameRoadPuzzleVoiceExcelAddLocalizeKr(b, localizeKrOffset)
+	MiniGameRoadPuzzleVoiceExcelAddLocalizeJp(b, localizeJpOffset)
+	MiniGameRoadPuzzleVoiceExcelAddDuration(b, t.Duration)
 	return MiniGameRoadPuzzleVoiceExcelEnd(b)
 }
 
@@ -39,6 +52,11 @@ func (t *MiniGameRoadPuzzleVoiceExcelDto) UnmarshalMessage(e *MiniGameRoadPuzzle
 	t.UniqueID = e.UniqueId()
 	t.VoiceCondition = e.VoiceCondition()
 	t.VoiceClip = e.VoiceClip()
+	t.SkillUniqueID = e.SkillUniqueId()
+	t.AnimationName = string(e.AnimationName())
+	t.LocalizeKr = string(e.LocalizeKr())
+	t.LocalizeJp = string(e.LocalizeJp())
+	t.Duration = e.Duration()
 	return nil
 }
 

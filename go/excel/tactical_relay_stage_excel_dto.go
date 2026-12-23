@@ -10,41 +10,37 @@ import (
 // TacticalRelayStageExcelDto represents a FlatBuffers table.
 type TacticalRelayStageExcelDto struct {
 	fbsutils.FlatBuffer
-	ID                            int64                  `json:"id"`
-	Name                          string                 `json:"name"`
-	SeasonID                      int64                  `json:"season_id"`
-	StageType                     TacticalRelayStageType `json:"stage_type"`
-	StageNumber                   string                 `json:"stage_number"`
-	StageDifficulty               Difficulty             `json:"stage_difficulty"`
-	WavesPerSections              []int32                `json:"waves_per_sections"`
-	BattleDuration                int64                  `json:"battle_duration"`
-	RecommandLevel                int32                  `json:"recommand_level"`
-	RecommandLevelGapForGuide     int32                  `json:"recommand_level_gap_for_guide"`
-	MinEquipmentTierForGuide      []int64                `json:"min_equipment_tier_for_guide"`
-	MinSkillLevelForGuide         []int64                `json:"min_skill_level_for_guide"`
-	PrevStageID                   int64                  `json:"prev_stage_id"`
-	GroundID                      int64                  `json:"ground_id"`
-	StageTopography               StageTopography        `json:"stage_topography"`
-	EnemyArmorType                ArmorType              `json:"enemy_armor_type"`
-	EnemySubArmorType             ArmorType              `json:"enemy_sub_armor_type"`
-	StageEnterCostType            ParcelType             `json:"stage_enter_cost_type"`
-	StageEnterCostID              int64                  `json:"stage_enter_cost_id"`
-	StageEnterCostAmount          int32                  `json:"stage_enter_cost_amount"`
-	TacticRewardExp               int64                  `json:"tactic_reward_exp"`
-	StageRewardIDEgo              int64                  `json:"stage_reward_id_ego"`
-	StageRewardIDConscious        int64                  `json:"stage_reward_id_conscious"`
-	StageRewardIDUnconscious      int64                  `json:"stage_reward_id_unconscious"`
-	StageRewardLocalizePrefabId01 uint32                 `json:"stage_reward_localize_prefab_id01"`
-	StageRewardLocalizePrefabId02 uint32                 `json:"stage_reward_localize_prefab_id02"`
-	StageRewardLocalizePrefabId03 uint32                 `json:"stage_reward_localize_prefab_id03"`
-	EchelonCount                  int32                  `json:"echelon_count"`
-	ApcSlotDefineID               int64                  `json:"apc_slot_define_id"`
-	FavorCollectionScoreBonusID   int64                  `json:"favor_collection_score_bonus_id"`
-	EchelonExtensionType          EchelonExtensionType   `json:"echelon_extension_type"`
-	AssistSlot                    int32                  `json:"assist_slot"`
-	StageHint                     uint32                 `json:"stage_hint"`
-	WaveInfoTipIconPath           []string               `json:"wave_info_tip_icon_path"`
-	WaveInfoTipLocalizeEtcID      []uint32               `json:"wave_info_tip_localize_etc_id"`
+	ID                          int64                  `json:"id"`
+	Name                        string                 `json:"name"`
+	SeasonID                    int64                  `json:"season_id"`
+	StageType                   TacticalRelayStageType `json:"stage_type"`
+	StageNumber                 string                 `json:"stage_number"`
+	StageDifficulty             Difficulty             `json:"stage_difficulty"`
+	WavesPerSections            []int32                `json:"waves_per_sections"`
+	BattleDuration              int64                  `json:"battle_duration"`
+	RecommandLevel              int32                  `json:"recommand_level"`
+	RecommandLevelGapForGuide   int32                  `json:"recommand_level_gap_for_guide"`
+	MinEquipmentTierForGuide    []int64                `json:"min_equipment_tier_for_guide"`
+	MinSkillLevelForGuide       []int64                `json:"min_skill_level_for_guide"`
+	PrevStageID                 int64                  `json:"prev_stage_id"`
+	GroundID                    int64                  `json:"ground_id"`
+	StageTopography             StageTopography        `json:"stage_topography"`
+	EnemyArmorType              ArmorType              `json:"enemy_armor_type"`
+	EnemySubArmorType           ArmorType              `json:"enemy_sub_armor_type"`
+	StageEnterCostType          ParcelType             `json:"stage_enter_cost_type"`
+	StageEnterCostID            int64                  `json:"stage_enter_cost_id"`
+	StageEnterCostAmount        int32                  `json:"stage_enter_cost_amount"`
+	TacticRewardExp             int64                  `json:"tactic_reward_exp"`
+	StageRewardID               int64                  `json:"stage_reward_id"`
+	EchelonCount                int32                  `json:"echelon_count"`
+	ApcSlotDefineID             int64                  `json:"apc_slot_define_id"`
+	FavorCollectionScoreBonusID int64                  `json:"favor_collection_score_bonus_id"`
+	EchelonExtensionType        EchelonExtensionType   `json:"echelon_extension_type"`
+	AssistSlot                  int32                  `json:"assist_slot"`
+	DungeonBgImagePath          string                 `json:"dungeon_bg_image_path"`
+	StageHint                   uint32                 `json:"stage_hint"`
+	WaveInfoTipIconPath         []string               `json:"wave_info_tip_icon_path"`
+	WaveInfoTipLocalizeEtcID    []uint32               `json:"wave_info_tip_localize_etc_id"`
 }
 
 // MarshalModel marshals the struct into a FlatBuffers offset.
@@ -66,6 +62,7 @@ func (t *TacticalRelayStageExcelDto) MarshalModel(b *flatbuffers.Builder) flatbu
 		b.PrependInt64(t.MinSkillLevelForGuide[i])
 	}
 	minSkillLevelForGuideOffset := b.EndVector(len(t.MinSkillLevelForGuide))
+	dungeonBgImagePathOffset := b.CreateString(t.DungeonBgImagePath)
 	var waveInfoTipIconPathOffset flatbuffers.UOffsetT
 	waveInfoTipIconPathOffsets := make([]flatbuffers.UOffsetT, len(t.WaveInfoTipIconPath))
 	for i := range t.WaveInfoTipIconPath {
@@ -103,17 +100,13 @@ func (t *TacticalRelayStageExcelDto) MarshalModel(b *flatbuffers.Builder) flatbu
 	TacticalRelayStageExcelAddStageEnterCostId(b, t.StageEnterCostID)
 	TacticalRelayStageExcelAddStageEnterCostAmount(b, t.StageEnterCostAmount)
 	TacticalRelayStageExcelAddTacticRewardExp(b, t.TacticRewardExp)
-	TacticalRelayStageExcelAddStageRewardIdEgo(b, t.StageRewardIDEgo)
-	TacticalRelayStageExcelAddStageRewardIdConscious(b, t.StageRewardIDConscious)
-	TacticalRelayStageExcelAddStageRewardIdUnconscious(b, t.StageRewardIDUnconscious)
-	TacticalRelayStageExcelAddStageRewardLocalizePrefabId01(b, t.StageRewardLocalizePrefabId01)
-	TacticalRelayStageExcelAddStageRewardLocalizePrefabId02(b, t.StageRewardLocalizePrefabId02)
-	TacticalRelayStageExcelAddStageRewardLocalizePrefabId03(b, t.StageRewardLocalizePrefabId03)
+	TacticalRelayStageExcelAddStageRewardId(b, t.StageRewardID)
 	TacticalRelayStageExcelAddEchelonCount(b, t.EchelonCount)
 	TacticalRelayStageExcelAddApcSlotDefineId(b, t.ApcSlotDefineID)
 	TacticalRelayStageExcelAddFavorCollectionScoreBonusId(b, t.FavorCollectionScoreBonusID)
 	TacticalRelayStageExcelAddEchelonExtensionType(b, t.EchelonExtensionType)
 	TacticalRelayStageExcelAddAssistSlot(b, t.AssistSlot)
+	TacticalRelayStageExcelAddDungeonBgImagePath(b, dungeonBgImagePathOffset)
 	TacticalRelayStageExcelAddStageHint(b, t.StageHint)
 	TacticalRelayStageExcelAddWaveInfoTipIconPath(b, waveInfoTipIconPathOffset)
 	TacticalRelayStageExcelAddWaveInfoTipLocalizeEtcId(b, waveInfoTipLocalizeEtcIDOffset)
@@ -159,17 +152,13 @@ func (t *TacticalRelayStageExcelDto) UnmarshalMessage(e *TacticalRelayStageExcel
 	t.StageEnterCostID = e.StageEnterCostId()
 	t.StageEnterCostAmount = e.StageEnterCostAmount()
 	t.TacticRewardExp = e.TacticRewardExp()
-	t.StageRewardIDEgo = e.StageRewardIdEgo()
-	t.StageRewardIDConscious = e.StageRewardIdConscious()
-	t.StageRewardIDUnconscious = e.StageRewardIdUnconscious()
-	t.StageRewardLocalizePrefabId01 = e.StageRewardLocalizePrefabId01()
-	t.StageRewardLocalizePrefabId02 = e.StageRewardLocalizePrefabId02()
-	t.StageRewardLocalizePrefabId03 = e.StageRewardLocalizePrefabId03()
+	t.StageRewardID = e.StageRewardId()
 	t.EchelonCount = e.EchelonCount()
 	t.ApcSlotDefineID = e.ApcSlotDefineId()
 	t.FavorCollectionScoreBonusID = e.FavorCollectionScoreBonusId()
 	t.EchelonExtensionType = e.EchelonExtensionType()
 	t.AssistSlot = e.AssistSlot()
+	t.DungeonBgImagePath = string(e.DungeonBgImagePath())
 	t.StageHint = e.StageHint()
 	t.WaveInfoTipIconPath = make([]string, e.WaveInfoTipIconPathLength())
 	for i := 0; i < e.WaveInfoTipIconPathLength(); i++ {

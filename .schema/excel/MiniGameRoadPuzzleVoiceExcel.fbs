@@ -7,6 +7,11 @@ table MiniGameRoadPuzzleVoiceExcel {
     unique_id: long;
     voice_condition: FlatData.RoadPuzzleVoiceCondition;
     voice_clip: uint;
+    skill_unique_id: long;
+    animation_name: string;
+    localize_kr: string;
+    localize_jp: string;
+    duration: long;
 }
 
 root_type MiniGameRoadPuzzleVoiceExcel;

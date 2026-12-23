@@ -5,3 +5,4 @@
 class BattleUIPart(object):
     None_ = 0
     CostGauge = 1
+    RaidSet = 2

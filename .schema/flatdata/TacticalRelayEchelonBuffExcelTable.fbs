@@ -1,0 +1,9 @@
+include "TacticalRelayEchelonBuffExcel.fbs";
+
+namespace FlatData;
+
+table TacticalRelayEchelonBuffExcelTable {
+    data_list: [TacticalRelayEchelonBuffExcel];
+}
+
+root_type TacticalRelayEchelonBuffExcelTable;

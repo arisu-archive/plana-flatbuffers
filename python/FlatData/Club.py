@@ -64,3 +64,4 @@ class Club(object):
     DivingClub = 58
     Class183 = 59
     AssemblyOfArts = 60
+    GardeningClub = 61

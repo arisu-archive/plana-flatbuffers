@@ -9,16 +9,19 @@ type BattleUIPart int32
 const (
 	BattleUIPartNone      BattleUIPart = 0
 	BattleUIPartCostGauge BattleUIPart = 1
+	BattleUIPartRaidSet   BattleUIPart = 2
 )
 
 var EnumNamesBattleUIPart = map[BattleUIPart]string{
 	BattleUIPartNone:      "None",
 	BattleUIPartCostGauge: "CostGauge",
+	BattleUIPartRaidSet:   "RaidSet",
 }
 
 var EnumValuesBattleUIPart = map[string]BattleUIPart{
 	"None":      BattleUIPartNone,
 	"CostGauge": BattleUIPartCostGauge,
+	"RaidSet":   BattleUIPartRaidSet,
 }
 
 func (v BattleUIPart) String() string {

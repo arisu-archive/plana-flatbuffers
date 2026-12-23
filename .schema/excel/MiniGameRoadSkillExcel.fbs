@@ -1,0 +1,17 @@
+include "../flatdata/RoadPuzzleSkillType.fbs";
+
+namespace MX.Data.Excel;
+
+table MiniGameRoadSkillExcel {
+    event_content_id: long;
+    unique_id: long;
+    group_id: long;
+    skill_type: FlatData.RoadPuzzleSkillType;
+    use_count_per_round: int;
+    spine_resource_name: string;
+    skill_icon: string;
+    skill_name: uint;
+    skill_desc: uint;
+}
+
+root_type MiniGameRoadSkillExcel;
