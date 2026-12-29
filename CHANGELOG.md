@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.0](https://github.com/arisu-archive/plana-flatbuffers/compare/v0.21.0...v0.22.0) (2026-12-29)
+
+
+### Features
+
+* **apk:** generate schema for 1.76.490871 ([#91](https://github.com/arisu-archive/plana-flatbuffers/issues/91)) ([9c6310f](https://github.com/arisu-archive/plana-flatbuffers/commit/9c6310f6037b084d333f61bdfbb52d2e153adf2b))
+
 ## [0.21.0](https://github.com/arisu-archive/plana-flatbuffers/compare/v0.20.0...v0.21.0) (2026-12-23)
 
 
